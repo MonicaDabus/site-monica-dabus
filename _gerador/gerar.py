@@ -155,19 +155,19 @@ def fotos(lst, root, cls="fotos"):
     return f'<ul class="{cls}">{li}</ul>'
 
 # viagens: (chave, país, livro, slug do livro ou None, fotos de capa do cartão)
-VIAGENS = [("egito", "Egito", "O Príncipe e o Profeta", "o-principe-e-o-profeta", [5, 0, 2]),
-           ("china", "China", "Ecos do Rio Li", None, [0, 4, 5])]
+VIAGENS = [("china", "China", "Ecos do Rio Li", None, [0, 4, 5], "Em revisão"),
+           ("egito", "Egito", "O Príncipe e o Profeta", "o-principe-e-o-profeta", [5, 0, 2], "Em revisão"),
+           ("praga", "Praga", "O Sol da Verdade", "o-sol-da-verdade", [0, 1, 7], "Publicado em 2025")]
 
 def viagens_cards(root):
     out = []
-    for k, pais, livro, slug, idx in VIAGENS:
+    for k, pais, livro, slug, idx, sub in VIAGENS:
         imgs = "".join(f'<img src="{root}{viag[k][i][0]}" alt="" width="{viag[k][i][2]}" height="{viag[k][i][3]}" loading="lazy" decoding="async">' for i in idx)
-        sub = "Em revisão"
         out.append(f'<li><a href="{root}caminhos/index.html#{k}"><span class="mos">{imgs}</span><span class="label">{e(pais)}</span><b>{e(livro)}</b><span class="muted small">{sub} · {len(viag[k])} fotos</span></a></li>')
     return '<ul class="trips">' + "".join(out) + "</ul>"
 
 # viagens ligadas a cada livro (fotos em viagens.json)
-VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito"}
+VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito", "o-sol-da-verdade": "praga"}
 LANCAMENTO_LIVRO = {"o-sol-da-verdade": [0]}
 
 PESSOA = {"@context": "https://schema.org", "@type": "Person", "name": "Mônica Dabus",
@@ -396,22 +396,29 @@ body = f'''
  <div class="head"><h1>Pelos caminhos da Liz</h1><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances da Liz. Cada viagem está ligada ao livro que ela inspirou, começando pelas mais recentes.</p></div>
  {viagens_cards(R)}
 </div></section>
-<section class="sec tight paper" id="egito" aria-labelledby="eg"><div class="wrap trip">
- <a class="tripbook" href="../livros/o-principe-e-o-profeta/index.html">{cover(por_titulo["O Príncipe e o Profeta"], R)}<span class="more">Conhecer o livro</span></a>
- <div>
-  <span class="label">O Príncipe e o Profeta</span><h2 id="eg">Egito</h2><p class="lede">Os templos de Ramsés II, o Vale dos Reis e o Nilo, cenários da jornada de Ramsés e Moisés.</p>
-  {fotos(viag["egito"], R)}
- </div>
-</div></section>
-<section class="sec tight" id="china" aria-labelledby="ch"><div class="wrap trip">
+<section class="sec tight paper" id="china" aria-labelledby="ch"><div class="wrap trip">
  <div class="tripbook"><span class="cover text"><b>Ecos do Rio Li</b><i>Em revisão</i></span></div>
  <div>
-  <span class="label">Ecos do Rio Li · em revisão</span><h2 id="ch">China</h2><p class="lede">O Rio Li, os jardins clássicos e a antiga Xi'an, onde nasce o novo romance da Liz.</p>
+  <span class="label">Ecos do Rio Li · em revisão</span><h2 id="ch">China</h2><p class="lede">O Rio Li, os jardins clássicos e a antiga Xi'an, cenários do novo romance da Liz.</p>
   {fotos(viag["china"], R)}
  </div>
 </div></section>
+<section class="sec tight" id="egito" aria-labelledby="eg"><div class="wrap trip">
+ <a class="tripbook" href="../livros/o-principe-e-o-profeta/index.html">{cover(por_titulo["O Príncipe e o Profeta"], R)}<span class="more">Conhecer o livro</span></a>
+ <div>
+  <span class="label">O Príncipe e o Profeta · em revisão</span><h2 id="eg">Egito</h2><p class="lede">Os templos de Ramsés II, o Vale dos Reis e o Nilo, cenários da jornada de Ramsés e Moisés.</p>
+  {fotos(viag["egito"], R)}
+ </div>
+</div></section>
+<section class="sec tight paper" id="praga" aria-labelledby="pr"><div class="wrap trip">
+ <a class="tripbook" href="../livros/o-sol-da-verdade/index.html">{cover(por_titulo["O Sol da Verdade"], R)}<span class="more">Conhecer o livro</span></a>
+ <div>
+  <span class="label">O Sol da Verdade</span><h2 id="pr">Praga</h2><p class="lede">A Capela de Belém, onde Jan Hus pregava, e as ruas da velha Praga, cenários de O Sol da Verdade.</p>
+  {fotos(viag["praga"], R)}
+ </div>
+</div></section>
 {ORN}
-<section class="sec tight"><div class="wrap"><p class="muted">Em breve, mais fotos das viagens dos outros livros: Grécia, França, Irlanda, Kiev, Praga e Brasil.</p></div></section>
+<section class="sec tight"><div class="wrap"><p class="muted">Em breve, mais fotos das viagens dos outros livros: Grécia, França, Irlanda, Kiev e Brasil.</p></div></section>
 '''
 page("caminhos/index.html", "Pelos caminhos da Liz: fotos das viagens · Mônica Dabus",
      "Fotos das viagens de Mônica Dabus aos lugares onde acontecem os romances do Espírito Liz: Egito e China.",
