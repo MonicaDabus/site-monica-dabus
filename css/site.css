@@ -67,6 +67,9 @@ em,i{font-style:italic}
 .menu a{font:400 17px var(--serif);color:var(--soft);text-decoration:none;padding:10px 14px;border-bottom:1px solid transparent}
 .menu a:hover{color:var(--wine2)}
 .menu a[aria-current=page]{color:var(--wine);border-bottom-color:var(--gold)}
+.menu a{white-space:nowrap}
+.brand{white-space:nowrap}
+@media(max-width:960px){.menu{gap:0}.menu a{font-size:16px;padding:10px 9px}}
 
 /* barra inferior do celular */
 .tabbar{display:none}
