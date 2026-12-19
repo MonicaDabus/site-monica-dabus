@@ -13,7 +13,7 @@ import json, html, os, pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 AQUI = pathlib.Path(__file__).resolve().parent
 # Endereço público do site (usado só na prévia do WhatsApp/Google). Trocar quando o domínio próprio estiver no ar.
-BASE = "https://monicadabus.github.io/site-monica-dabus/"
+BASE = "https://monicadabus.com.br/"
 ANO = "2026"
 # Marca: lírio em botão (escolhido pela Mônica em 19/12/2026)
 LIRIO = '<svg class="lirio" viewBox="16 2 68 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M50 6 C 59 20, 61 40, 50 60 C 39 40, 41 20, 50 6 Z"></path><path d="M48 60 C 33 56, 22 42, 20 20 C 30 30, 40 42, 48 60 Z"></path><path d="M52 60 C 67 56, 78 42, 80 20 C 70 30, 60 42, 52 60 Z"></path><path d="M50 84 C 42 82, 36 76, 33 68 C 42 70, 47 76, 50 84 Z"></path><path d="M50 84 C 58 82, 64 76, 67 68 C 58 70, 53 76, 50 84 Z"></path></g><path d="M50 60 V94" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>'
@@ -24,6 +24,7 @@ base = json.load(open(AQUI / "livros-base.json", encoding="utf-8"))
 est = json.load(open(AQUI / "estudos-base.json", encoding="utf-8"))
 imprensa = json.load(open(RAIZ / "dados/imprensa.json", encoding="utf-8"))
 palestras = json.load(open(RAIZ / "dados/palestras.json", encoding="utf-8"))
+viag = json.load(open(AQUI / "viagens.json", encoding="utf-8"))
 msg = json.load(open(RAIZ / "dados/mensagem-da-semana.json", encoding="utf-8"))
 
 SLUG = {"Grécia": "grecia", "França": "franca", "Os Druidas": "os-druidas", "Laços de Amor": "lacos-de-amor",
@@ -146,6 +147,18 @@ def video_list(lst):
 DIALOG = '''<dialog id="rd" aria-labelledby="rdt"><button class="close" id="rdx" type="button" aria-label="Fechar">×</button>
 <div class="txt"><div id="rdm"></div><span class="label" id="rdk"></span><h2 id="rdt"></h2><div class="body" id="rdb"></div></div></dialog>'''
 
+FOTO_DLG = '''<dialog id="ft" class="ft" aria-label="Foto ampliada"><button class="close" id="ftx" type="button" aria-label="Fechar">×</button>
+<figure><img id="fti" alt=""><figcaption id="ftc"></figcaption></figure>
+<button class="nav pv" id="ftp" type="button" aria-label="Foto anterior">‹</button><button class="nav nx" id="ftn" type="button" aria-label="Próxima foto">›</button></dialog>'''
+
+def fotos(lst, root, cls="fotos"):
+    li = "".join(f'<li><a href="{root}{f}" data-foto><img src="{root}{f}" alt="{e(leg)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a><span>{e(leg)}</span></li>' for f, leg, w, h in lst)
+    return f'<ul class="{cls}">{li}</ul>'
+
+# viagens ligadas a cada livro (fotos em viagens.json)
+VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito"}
+LANCAMENTO_LIVRO = {"o-sol-da-verdade": [0]}
+
 PESSOA = {"@context": "https://schema.org", "@type": "Person", "name": "Mônica Dabus",
           "description": "Médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP). Psicografou os romances do Espírito Liz.",
           "url": BASE, "image": BASE + "img/monica-sobre.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Bauru", "addressRegion": "SP", "addressCountry": "BR"}}
@@ -191,6 +204,12 @@ body = f'''
  {shelf(romances + [por_titulo["Fragmentos da Minha Mediunidade"]], R)}
 </div></section>
 
+<section class="sec tight paper" aria-labelledby="cam"><div class="wrap">
+ <div class="head"><h2 id="cam">Pelos caminhos da Liz</h2><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances da Liz. Algumas paisagens do Egito e da China, cenários dos livros mais novos.</p></div>
+ {fotos([viag["egito"][5], viag["china"][0], viag["egito"][2], viag["china"][4]], R, "fotos quatro")}
+ <p style="margin-top:26px"><a class="more" href="caminhos/index.html">Ver as fotos das viagens</a></p>
+</div></section>
+
 {ORN}
 
 <section class="sec tight" aria-labelledby="mon"><div class="wrap split">
@@ -225,6 +244,7 @@ body = f'''
  </div>
 </div></section>
 
+{FOTO_DLG}
 <section class="sec wine" aria-labelledby="fale"><div class="wrap split">
  <div><h2 id="fale">Fale com a Mônica</h2><p class="lede">Convites para palestras em centros espíritas, mensagens de leitores e pedidos de livros.</p></div>
  <div><a class="btn light" href="contato/index.html">Escrever para a Mônica</a></div>
@@ -263,6 +283,12 @@ body = f'''
   <ol class="time">{"".join(tl)}</ol>
  </div>
 </div></section>
+
+<section class="sec tight" aria-labelledby="cam"><div class="wrap split">
+ <div><h2 id="cam">Pelos caminhos da Liz</h2><p>A Mônica viajou aos lugares onde acontecem quase todos os romances. Veja as fotos das viagens ao Egito e à China.</p><p><a class="more" href="../caminhos/index.html">Ver as fotos das viagens</a></p></div>
+ {fotos([viag["egito"][5], viag["china"][1]], R, "fotos dois")}
+</div></section>
+{FOTO_DLG}
 
 <section class="sec tight" aria-labelledby="propria"><div class="wrap feature">
  <a href="fragmentos-da-minha-mediunidade/index.html" aria-hidden="true" tabindex="-1">{cover(por_titulo["Fragmentos da Minha Mediunidade"], R)}</a>
@@ -312,6 +338,18 @@ for idx, b in enumerate(seq):
         ld["datePublished"] = b["y"]
     if b.get("img"):
         ld["image"] = BASE + f"img/capa-{b['img']}.jpg"
+    extra = ""
+    if b["slug"] in VIAGEM_LIVRO:
+        extra += f'''<section class="sec tight" aria-labelledby="cam"><div class="wrap">
+ <div class="head"><h2 id="cam">Pelos caminhos da Liz</h2><p class="lede">Lugares que a Mônica visitou, cenários deste livro.</p></div>
+ {fotos(viag[VIAGEM_LIVRO[b["slug"]]], R)}
+ <p style="margin-top:26px"><a class="more" href="{R}caminhos/index.html">Ver todas as viagens</a></p>
+</div></section>'''
+    if b["slug"] in LANCAMENTO_LIVRO:
+        extra += f'''<section class="sec tight" aria-labelledby="lan"><div class="wrap">
+ <div class="head"><h2 id="lan">No lançamento</h2><p class="lede">Encontros com os leitores na noite de autógrafos.</p></div>
+ {fotos([viag["lancamentos"][i] for i in LANCAMENTO_LIVRO[b["slug"]]], R, "fotos solo")}
+</div></section>'''
     nome_busca = b["t"].split(" Minha")[0] if b["proprio"] else b["t"]
     body = f'''
 <section class="sec"><div class="wrap">
@@ -333,14 +371,38 @@ for idx, b in enumerate(seq):
  <div class="head"><h2 id="bm">Lançamento e entrevistas</h2><p class="lede">Vídeos e matérias sobre este livro.</p></div>
  <ul class="list" id="book-media-list"></ul>
 </div></section>
+{extra}
 {ORN}
 <section class="sec tight"><div class="wrap">{pager}</div></section>
 {DIALOG}
+{FOTO_DLG if extra else ""}
 '''
     og = f"img/capa-{b['img']}.jpg" if b.get("img") else "img/og-monica-dabus.jpg"
     titulo = f"{b['t']}: {b['s']}" if not b["proprio"] else b["t"]
     page(f"livros/{b['slug']}/index.html", f"{titulo} · Mônica Dabus",
          (b["d"][:155].rsplit(" ", 1)[0] + "…"), body, "livros", R, og_img=og, jsonld=ld, og_type="book")
+
+# ---------------------------------------------------------------- PELOS CAMINHOS DA LIZ
+R = "../"
+body = f'''
+<section class="sec"><div class="wrap">
+ <div class="head"><h1>Pelos caminhos da Liz</h1><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances da Liz. Aqui estão algumas fotos dessas viagens, começando pelas mais recentes.</p></div>
+ <div class="head" style="margin-top:56px"><span class="label">O Príncipe e o Profeta</span><h2 id="eg">Egito</h2><p class="lede">Os templos de Ramsés II, o Vale dos Reis e o Nilo, cenários da jornada de Ramsés e Moisés.</p></div>
+ {fotos(viag["egito"], R)}
+ <p style="margin-top:26px"><a class="more" href="../livros/o-principe-e-o-profeta/index.html">Conhecer O Príncipe e o Profeta</a></p>
+</div></section>
+{ORN}
+<section class="sec tight" aria-labelledby="ch"><div class="wrap">
+ <div class="head"><span class="label">Ecos do Rio Li · em preparação</span><h2 id="ch">China</h2><p class="lede">O Rio Li, os jardins clássicos e a antiga Xi'an, onde nasce o novo romance da Liz.</p></div>
+ {fotos(viag["china"], R)}
+</div></section>
+{ORN}
+<section class="sec tight"><div class="wrap"><p class="muted">Em breve, mais fotos das viagens dos outros livros: Grécia, França, Irlanda, Kiev, Praga e Brasil.</p></div></section>
+{FOTO_DLG}
+'''
+page("caminhos/index.html", "Pelos caminhos da Liz: fotos das viagens · Mônica Dabus",
+     "Fotos das viagens de Mônica Dabus aos lugares onde acontecem os romances do Espírito Liz: Egito e China.",
+     body, "livros", R, og_img=viag["egito"][5][0])
 
 # ---------------------------------------------------------------- A MÔNICA E A LIZ
 R = "../"
