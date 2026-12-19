@@ -313,7 +313,7 @@ dialog .body blockquote{border-left:2px solid var(--gold);margin:1em 0;padding:.
 .carrossel li>em{margin-top:0}
 
 /* Pelos caminhos da Liz: viagens ligadas aos livros */
-.trips{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,340px));gap:28px}
+.trips{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;max-width:1080px}
 .trips li{margin:0}
 .trips a{display:block;color:var(--ink);text-decoration:none}
 .trips .mos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:3/2;overflow:hidden;margin-bottom:12px;background:var(--blush)}
