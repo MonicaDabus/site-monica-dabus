@@ -42,7 +42,8 @@ romances = [b for b in livros if not b["proprio"]]
 publicados = [b for b in romances if not b["breve"]]
 por_titulo = {b["t"]: b for b in livros}
 
-ORN = '<p class="orn" aria-hidden="true"><svg viewBox="0 0 84 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 8h30M54 8h30"/><path d="M42 2c-3 3-3 9 0 12 3-3 3-9 0-12z"/><circle cx="35" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="49" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></p>'
+LIRIO_P = LIRIO.replace('class="lirio"', 'class="lirio-p"')
+ORN = '<p class="orn" aria-hidden="true"><svg viewBox="0 0 160 30"><path d="M0 18h60M100 18h60" fill="none" stroke="currentColor" stroke-width="1"></path><circle cx="54" cy="18" r="1.6" fill="currentColor"></circle><circle cx="106" cy="18" r="1.6" fill="currentColor"></circle><g transform="translate(66.5 -1) scale(.34)"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M50 6 C 59 20, 61 40, 50 60 C 39 40, 41 20, 50 6 Z"></path><path d="M48 60 C 33 56, 22 42, 20 20 C 30 30, 40 42, 48 60 Z"></path><path d="M52 60 C 67 56, 78 42, 80 20 C 70 30, 60 42, 52 60 Z"></path><path d="M50 84 C 42 82, 36 76, 33 68 C 42 70, 47 76, 50 84 Z"></path><path d="M50 84 C 58 82, 64 76, 67 68 C 58 70, 53 76, 50 84 Z"></path></g><path d="M50 60 V94" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></g></svg></p>'
 
 ICONS = {
  "inicio": '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
@@ -208,6 +209,7 @@ body = f'''
 </div></section>
 
 <section class="sec blush center" aria-labelledby="msgh"><div class="wrap">
+ {LIRIO_P}
  <h2 class="label" id="msgh" style="font-size:16px">Mensagem da semana</h2>
  <p class="quote" id="msg-t">{e(msg_t)}</p>
  <span class="cite" id="msg-f">{e(msg.get("fonte"))}</span>
@@ -331,6 +333,7 @@ for idx, b in enumerate(seq):
  <div class="head"><h2 id="bm">Lançamento e entrevistas</h2><p class="lede">Vídeos e matérias sobre este livro.</p></div>
  <ul class="list" id="book-media-list"></ul>
 </div></section>
+{ORN}
 <section class="sec tight"><div class="wrap">{pager}</div></section>
 {DIALOG}
 '''

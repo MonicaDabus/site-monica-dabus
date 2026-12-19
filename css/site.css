@@ -40,7 +40,8 @@ em,i{font-style:italic}
 
 /* ornamento entre partes */
 .orn{display:flex;justify-content:center;margin:0;padding:clamp(28px,5vw,48px) 0;color:var(--gold)}
-.orn svg{width:84px;height:16px}
+.orn svg{width:160px;height:30px}
+.lirio-p{display:block;width:22px;height:31px;margin:0 auto 14px;color:var(--gold)}
 
 /* botões: retangulares e sóbrios */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:10px 26px;border:1px solid var(--wine);background:var(--wine);color:#fff;font:600 17px/1.2 var(--serif);text-decoration:none;border-radius:2px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
@@ -193,7 +194,7 @@ em,i{font-style:italic}
 /* linha do tempo (vertical) */
 .time{list-style:none;margin:0;padding:0;border-left:1px solid var(--gold);margin-left:8px}
 .time li{position:relative;padding:0 0 26px 28px}
-.time li::before{content:"";position:absolute;left:-6px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
+.time li::before{content:"";position:absolute;left:-8px;top:6px;width:15px;height:21px;background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2216%202%2068%2096%22%3E%3Cg%20fill%3D%22%23C9A96E%22%3E%3Cpath%20d%3D%22M50%206%20C%2059%2020%2C%2061%2040%2C%2050%2060%20C%2039%2040%2C%2041%2020%2C%2050%206%20Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M48%2060%20C%2033%2056%2C%2022%2042%2C%2020%2020%20C%2030%2030%2C%2040%2042%2C%2048%2060%20Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M52%2060%20C%2067%2056%2C%2078%2042%2C%2080%2020%20C%2070%2030%2C%2060%2042%2C%2052%2060%20Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M50%2084%20C%2042%2082%2C%2036%2076%2C%2033%2068%20C%2042%2070%2C%2047%2076%2C%2050%2084%20Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M50%2084%20C%2058%2082%2C%2064%2076%2C%2067%2068%20C%2058%2070%2C%2053%2076%2C%2050%2084%20Z%22%3E%3C/path%3E%3C/g%3E%3Cpath%20d%3D%22M50%2060%20V94%22%20fill%3D%22none%22%20stroke%3D%22%23C9A96E%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%3C/path%3E%3C/svg%3E") center/contain no-repeat}
 .time .when{display:block;font-size:16px;color:var(--rose);font-weight:600}
 .time a,.time b{font:500 24px/1.25 var(--display);color:var(--ink)}
 .time a{text-decoration:none}
