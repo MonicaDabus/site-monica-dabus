@@ -106,7 +106,7 @@ def page(path, title, desc, body, active, root, og_img="img/og-monica-dabus.jpg"
 </main>
 <footer class="foot"><div class="wrap">
  <div><a class="logo" href="{root}index.html">{LIRIO}<b>Mônica Dabus</b><span>romances do Espírito Liz</span></a>
- <p style="margin:14px 0 0;max-width:46ch">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p></div>
+ <p style="margin:14px 0 0;max-width:46ch">A renda obtida com a venda dos livros é integralmente revertida em benefício de entidades assistenciais, apoiando seus projetos e ações sociais.</p></div>
  <nav aria-label="Rodapé">{foot}</nav>
  <small>© {ANO} Mônica Dabus · Editora CEAC · Bauru, SP · Livros à venda na <a href="https://www.candeia.com/" target="_blank" rel="noopener">Candeia</a></small>
 </div></footer>
@@ -227,7 +227,7 @@ body = f'''
  <div>
   <h2 id="mon">A médium e a autora espiritual</h2>
   <p>Mônica Dabus é médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP). Há mais de uma década recebe os romances do Espírito Liz, que conduzem o leitor por diferentes épocas para mostrar que a alma é imortal e que cada existência é uma oportunidade de aprender a amar.</p>
-  <p class="give">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p>
+  <p class="give">A renda obtida com a venda dos livros é integralmente revertida em benefício de entidades assistenciais, apoiando seus projetos e ações sociais.</p>
   <div class="actions"><a class="more" href="sobre/index.html">Conhecer a Mônica e a Liz</a></div>
  </div>
 </div></section>
@@ -308,7 +308,7 @@ body = f'''
  <figure class="foto-livros"><img src="../img/monica-livros.jpg" alt="Mônica Dabus sorrindo e estendendo uma pilha com os seus livros" width="854" height="1280" loading="lazy"></figure>
  <div><h2 id="pub">Publicados pela Editora CEAC</h2>
  <p>Os livros da Liz são editados pela Editora CEAC, a editora do Centro Espírita Amor e Caridade.</p>
- <p class="give">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p></div>
+ <p class="give">A renda obtida com a venda dos livros é integralmente revertida em benefício de entidades assistenciais, apoiando seus projetos e ações sociais.</p></div>
 </div></section>
 
 <section class="sec tight" aria-labelledby="propria"><div class="wrap feature">
@@ -384,7 +384,7 @@ for idx, b in enumerate(seq):
    <h2 class="label" style="font-size:16px">Sinopse</h2>
    <p>{e(b["d"])}</p>
    {buy}
-   <p class="muted small" style="margin-top:22px">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p>
+   <p class="muted small" style="margin-top:22px">A renda obtida com a venda dos livros é integralmente revertida em benefício de entidades assistenciais, apoiando seus projetos e ações sociais.</p>
   </div>
  </article>
 </div></section>
@@ -465,7 +465,7 @@ body = f'''
   <p>Também é autora de <a href="../livros/fragmentos-da-minha-mediunidade/index.html"><i>Fragmentos da minha mediunidade</i></a>, em que conta, com simplicidade e sinceridade, como a mediunidade foi se desenvolvendo em sua vida, sob a orientação da Liz.</p>
   <p>Mãe de Daniele, Mariana e Gabriel e avó de Laura e Lívia, Mônica criou este espaço para que os livros da Liz cheguem a mais pessoas e para que cada leitor encontre, nessas histórias, um convite a estudar, refletir e amar mais.</p>
   <div class="stats"><div><b>2013</b>primeiro romance</div><div><b>7</b>romances da Liz</div><div><b>8</b>livros publicados</div></div>
-  <p class="give">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p>
+  <p class="give">A renda obtida com a venda dos livros é integralmente revertida em benefício de entidades assistenciais, apoiando seus projetos e ações sociais.</p>
  </div>
 </div></section>
 
@@ -495,7 +495,7 @@ body = f'''
    <li><div><h3>A escrita</h3><p>Liz transmite a narrativa e Mônica escreve, em sessões regulares, ao longo de meses.</p></div></li>
    <li><div><h3>Pesquisa e viagem</h3><p>Mônica visita os lugares das histórias e estuda a cultura de cada época.</p></div></li>
    <li><div><h3>Revisão e estudo</h3><p>O texto é revisado com cuidado e confrontado com os princípios da Codificação.</p></div></li>
-   <li><div><h3>Publicação</h3><p>A obra é editada pela Editora CEAC, e 100% da renda é revertida para o CEAC e para as obras assistenciais.</p></div></li>
+   <li><div><h3>Publicação</h3><p>A obra é editada pela Editora CEAC. A renda obtida com a venda dos livros é integralmente revertida em benefício de entidades assistenciais, apoiando seus projetos e ações sociais.</p></div></li>
   </ol>
   <p><a class="more" href="../estudar/index.html#perguntas">Dúvidas sobre mediunidade</a></p>
  </div>
