@@ -1,29 +1,12 @@
 [
   {
-    "titulo": "O que a viagem ensina sobre a alma",
-    "tema": "Reflexão",
-    "data": "2026-12-01",
-    "resumo": "Caminhar pelos lugares onde uma história aconteceu desperta lembranças que não são só nossas. Um convite a olhar cada lugar como uma página viva.",
-    "foto": "",
-    "texto": "",
-    "exemplo": true
-  },
-  {
-    "titulo": "A disciplina por trás da psicografia",
-    "tema": "Mediunidade",
-    "data": "2026-12-01",
-    "resumo": "A mediunidade pede rotina, estudo e humildade. Notas sobre o compromisso diário de quem se coloca a serviço.",
-    "foto": "",
-    "texto": "",
-    "exemplo": true
-  },
-  {
     "titulo": "Escutar antes de responder",
     "tema": "Atendimento fraterno",
-    "data": "2026-12-01",
-    "resumo": "No atendimento fraterno, o primeiro gesto de caridade é ouvir. Uma reflexão sobre acolhimento.",
+    "data": "2026-12-19",
+    "resumo": "No atendimento fraterno, o primeiro gesto de acolhimento é ouvir. Um rascunho de exemplo, só para mostrar como as reflexões vão aparecer.",
     "foto": "",
-    "texto": "",
-    "exemplo": true
+    "texto": "<p><em>Este é um rascunho de exemplo, preparado só para mostrar como as reflexões vão aparecer no site. Ainda não é um texto da Mônica.</em></p><p>Quem chega a uma casa espírita em busca de ajuda quase sempre traz uma história que precisa ser contada antes de qualquer conselho. No atendimento fraterno, o primeiro gesto de acolhimento é ouvir com calma, sem pressa de responder.</p><p>Escutar de verdade pede silêncio por dentro. É deixar de lado a vontade de explicar, de corrigir ou de comparar, para que a pessoa sinta que tem espaço para dizer o que sente. Muitas vezes, ao se ouvir falando, ela mesma começa a encontrar o caminho.</p><p>Depois da escuta vem a palavra de consolo e de esclarecimento, sempre com delicadeza. Mas é a escuta atenta que abre a porta para que essa palavra seja recebida.</p>",
+    "exemplo": false,
+    "rascunho": true
   }
 ]

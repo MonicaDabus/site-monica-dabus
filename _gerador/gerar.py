@@ -55,9 +55,11 @@ ICONS = {
  "sobre": '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
  "estudar": '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>',
  "contato": '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
+ "reflexoes": '<path d="M19 4c-7 1-12 6-13 14"/><path d="M6 18 4 21"/><path d="M8 14c5 0 9-3 11-10"/>',
 }
 MENU = [("inicio", "Início", "index.html"), ("livros", "Livros", "livros/index.html"),
-        ("sobre", "A Mônica e a Liz", "sobre/index.html"), ("estudar", "Sugestões de estudo", "estudar/index.html"),
+        ("sobre", "A Mônica e a Liz", "sobre/index.html"), ("reflexoes", "Reflexões", "reflexoes/index.html"),
+        ("estudar", "Sugestões de estudo", "estudar/index.html"),
         ("contato", "Entre em contato", "contato/index.html")]
 TAB_CURTO = {"sobre": "A Mônica"}
 
@@ -593,7 +595,7 @@ body = f'''
 <section class="sec tight" aria-labelledby="reflexoes-h"><div class="wrap narrow">
  <h2 id="reflexoes-h">Reflexões</h2>
  <ul class="list" id="reflexoes" hidden></ul>
- <div class="invite" id="reflexoes-convite" style="margin-top:16px"><p>Aqui a Mônica vai publicar reflexões sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os livros. A primeira está sendo preparada.</p><a class="more" href="#palestras-h">Enquanto isso, assista às palestras</a></div>
+ <div class="invite" id="reflexoes-convite" style="margin-top:16px"><p>Aqui a Mônica vai publicar reflexões sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os livros. A primeira está sendo preparada.</p><a class="more" href="../reflexoes/index.html">Conhecer a página de Reflexões</a></div>
 </div></section>
 
 <section class="sec tight paper" id="temas" aria-labelledby="temash"><div class="wrap">
@@ -610,6 +612,20 @@ body = f'''
 page("estudar/index.html", "Estudar o Espiritismo · Mônica Dabus",
      "Trilhas de leitura, consolo para quem perdeu alguém, perguntas frequentes sobre mediunidade com citações de Kardec e palestras de Mônica Dabus.",
      body, "estudar", R)
+
+# Reflexões (blog): conteúdo vem de dados/reflexoes.json, editado no painel
+R = "../"
+body = f'''
+<section class="sec"><div class="wrap">
+ <div id="ref-capa" class="head"><h1>Reflexões</h1><p class="lede">Textos da Mônica sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os livros da Liz.</p></div>
+ <ul class="refs" id="ref-lista" hidden></ul>
+ <div class="invite" id="ref-convite"><h3>A primeira reflexão está sendo preparada</h3><p>Em breve, a Mônica vai publicar aqui textos para ler com calma, sobre os temas que ela estuda e vive no dia a dia do CEAC.</p><a class="more" href="{R}estudar/index.html#palestras-h">Enquanto isso, assista às palestras</a></div>
+ <article class="ref-ler wrap narrow" id="ref-ler" hidden></article>
+</div></section>
+'''
+page("reflexoes/index.html", "Reflexões · Mônica Dabus",
+     "Reflexões de Mônica Dabus sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os romances do Espírito Liz.",
+     body, "reflexoes", R)
 
 # ---------------------------------------------------------------- CONTATO
 body = '''

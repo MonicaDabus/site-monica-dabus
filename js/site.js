@@ -53,12 +53,21 @@ Promise.all(["mensagem-da-semana","reflexoes","palestras","agenda","imprensa","c
   const V=P?P.filter(hit):[],I=imp?recentes(vivos(imp)).filter(hit):[];
   if(V.length||I.length){const ul=$("book-media-list");ul.innerHTML=V.map(videoItem).join("")+I.map(pressItem).join("");ligaVideos(ul,V);bm.hidden=false}}
 
- if(ref&&$("reflexoes")){const L=recentes(vivos(ref).filter(r=>!r.exemplo));
-  if(L.length){const ul=$("reflexoes");
-   ul.innerHTML=L.map((r,i)=>`<li><span class="meta">${esc([r.tema,dt(r.data)].filter(Boolean).join(" · "))}</span><div><button class="t" type="button" data-r="${i}">${esc(r.titulo)}</button>${r.resumo?`<p>${esc(r.resumo)}</p>`:""}</div></li>`).join("");
-   ul.addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=L[+b.dataset.r];
-    abrir({k:[r.tema||"Reflexão",dt(r.data)].filter(Boolean).join(" · "),t:r.titulo,foto:img(r.foto),html:r.texto?fixHtml(r.texto):`<p>${esc(r.resumo)}</p>`})});
-   ul.hidden=false;$("reflexoes-convite").hidden=true}}
+ /* reflexões: lista curta na página de estudo e página própria (blog) */
+ const DEMO=document.documentElement.dataset.demo==="1";
+ const slug=t=>norm(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const REF=ref?recentes(vivos(ref).filter(r=>DEMO||!r.exemplo)):[];
+ if($("reflexoes")&&REF.length){const ul=$("reflexoes");
+  ul.innerHTML=REF.map(r=>`<li><span class="meta">${esc([r.rascunho?"Rascunho":r.tema,dt(r.data)].filter(Boolean).join(" · "))}</span><div><a class="t" href="${ROOT}reflexoes/index.html?r=${slug(r.titulo)}">${esc(r.titulo)}</a>${r.resumo?`<p>${esc(r.resumo)}</p>`:""}</div></li>`).join("");
+  ul.hidden=false;$("reflexoes-convite").hidden=true}
+ if($("ref-lista")&&REF.length){
+  const q=new URLSearchParams(location.search).get("r"),r=q&&REF.find(x=>slug(x.titulo)===q);
+  if(r){const a=$("ref-ler"),f=img(r.foto);
+   a.innerHTML=`<a class="voltar" href="index.html">&larr; Todas as reflexões</a><span class="label">${esc([r.rascunho?"Rascunho":"",r.tema||"Reflexão",dt(r.data)].filter(Boolean).join(" · "))}</span><h1>${esc(r.titulo)}</h1>${f?`<img class="ref-foto" src="${esc(f)}" alt="">`:""}<div class="ref-txt">${r.texto?fixHtml(r.texto):`<p>${esc(r.resumo)}</p>`}</div>${r.rascunho||r.exemplo?`<p class="ref-demo">Rascunho: este texto é só um modelo para mostrar como as reflexões vão aparecer. Ainda não foi escrito pela Mônica.</p>`:""}<a class="voltar" href="index.html">&larr; Todas as reflexões</a>`;
+   document.title=r.titulo+" · Reflexões · Mônica Dabus";$("ref-capa").hidden=true;$("ref-convite").hidden=true;a.hidden=false;window.scrollTo(0,0)}
+  else{const ul=$("ref-lista");
+   ul.innerHTML=REF.map(r=>{const f=img(r.foto);return `<li><a href="?r=${slug(r.titulo)}"><span class="ref-img">${f?`<img src="${esc(f)}" alt="" loading="lazy">`:`<span class="ref-ph">${esc(r.tema||"Reflexão")}</span>`}</span><span class="label">${esc([r.tema||"Reflexão",dt(r.data)].filter(Boolean).join(" · "))}</span><b>${esc(r.titulo)}</b>${r.resumo?`<span class="muted">${esc(r.resumo)}</span>`:""}${r.rascunho||r.exemplo?`<i class="ref-tag">Rascunho</i>`:""}</a></li>`}).join("");
+   ul.hidden=false;$("ref-convite").hidden=true}}
 
  if(ag&&$("agenda")){const L=vivos(ag).filter(e=>!e.data||String(e.data).slice(0,10)>=hoje).sort((x,y)=>String(x.data||"").localeCompare(String(y.data||"")));
   if(L.length){$("agenda").innerHTML=L.map(e=>`<li><span class="meta">${esc([dt(e.data),e.horario].filter(Boolean).join(", "))}</span><div><b>${esc(e.titulo)}</b>${e.local?`<p>${esc(e.local)}</p>`:""}${e.descricao?`<p>${esc(e.descricao)}</p>`:""}${url(e.link)?`<p><a href="${esc(url(e.link))}" target="_blank" rel="noopener">Mais informações</a></p>`:""}</div></li>`).join("");$("agenda").hidden=false;$("agenda-convite").hidden=true}}
