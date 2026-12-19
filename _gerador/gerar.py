@@ -150,6 +150,12 @@ def video_list(lst):
 DIALOG = '''<dialog id="rd" aria-labelledby="rdt"><button class="close" id="rdx" type="button" aria-label="Fechar">×</button>
 <div class="txt"><div id="rdm"></div><span class="label" id="rdk"></span><h2 id="rdt"></h2><div class="body" id="rdb"></div></div></dialog>'''
 
+import unicodedata as _ud
+def slug_tema(k):
+    import re
+    k = _ud.normalize("NFD", k).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", k).strip("-")
+
 def fotos(lst, root, cls="fotos"):
     li = "".join(f'<li><button type="button" class="fz" aria-label="Ampliar a foto: {e(leg)}"><img src="{root}{f}" alt="{e(leg)}" width="{w}" height="{h}" loading="lazy" decoding="async"></button><span>{e(leg)}</span></li>' for f, leg, w, h in lst)
     return f'<ul class="{cls}">{li}</ul>'
@@ -193,12 +199,8 @@ body = f'''
 
 <section class="sec tight paper" aria-labelledby="portas"><div class="wrap">
  <div class="head"><h2 id="portas">Por onde você quer começar?</h2></div>
- <ul class="doors">
-  <li><a href="estudar/index.html#perda"><b>Estou passando por uma perda</b><span>Leituras de consolo e um lugar para ser ouvido.</span></a></li>
-  <li><a href="sobre/index.html#mediunidade"><b>Quero entender a mediunidade</b><span>O que é a psicografia, explicado à luz de Kardec.</span></a></li>
-  <li><a href="estudar/index.html#trilhas"><b>Quero começar a estudar o Espiritismo</b><span>Caminhos de leitura, perguntas frequentes e palestras.</span></a></li>
-  <li><a href="livros/index.html"><b>Quero conhecer os romances da Liz</b><span>Oito livros, da Grécia antiga ao Brasil Imperial.</span></a></li>
- </ul>
+ <ul class="temas-ini">{"".join(f'<li><a href="estudar/index.html#tema-{slug_tema(t["k"])}"><b>{e(t["k"])}</b><span>{e(t["f"])}</span></a></li>' for t in est["temas"])}</ul>
+ <p class="more-l"><a href="estudar/index.html">Ver todas as sugestões de estudo</a> · <a href="livros/index.html">Conhecer os romances da Liz</a></p>
 </div></section>
 
 <section class="sec" aria-labelledby="ultimo"><div class="wrap feature">
@@ -550,7 +552,7 @@ def trail(t, idattr=""):
 faqs = "".join(f'<details{"" if i else " open"}><summary>{e(q)}</summary><div class="ans"><p style="margin:0">{e(a)}</p><q>{e(c)}</q><small>Texto da obra: {e(r)}</small></div></details>' for i, (q, a, c, r) in enumerate(est["faqs"]))
 def tema_q(t):
     return f'<p class="tip"><q>{e(t["q"])}</q> <small>— Mônica</small></p>' if t.get("q") else ""
-temas = "".join(f'<article><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p>{tema_q(t)}{carrossel(t["l"], False, "Livros sobre " + t["k"])}</article>' for t in est["temas"])
+temas = "".join(f'<article id="tema-{slug_tema(t["k"])}"><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p>{tema_q(t)}{carrossel(t["l"], False, "Livros sobre " + t["k"])}</article>' for t in est["temas"])
 refs = "".join(f'<li><span class="meta">{e(a)}</span><div><b>{e(t)}</b><p>{e(d.split(". ")[0])}.</p></div></li>' for t, a, d in est["refs"])
 vids = sorted([p for p in palestras if p.get("titulo") and not p.get("exemplo")], key=lambda p: p.get("data", ""), reverse=True)
 body = f'''

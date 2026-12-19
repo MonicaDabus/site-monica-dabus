@@ -357,3 +357,14 @@ dialog .body blockquote{border-left:2px solid var(--gold);margin:1em 0;padding:.
 .lb.so .lbp,.lb.so .lbn,.lb.so small{display:none}
 @media(max-width:700px){.lb figure{padding:60px 12px 84px}.lb .lbp,.lb .lbn{top:auto;bottom:18px;transform:none}.lb .lbp{left:calc(50% - 60px)}.lb .lbn{right:calc(50% - 60px)}.lb figcaption{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){.lb img,.fz img{transition:none}}
+/* temas de estudo no Início */
+.temas-ini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);border-top:1px solid var(--line)}
+.temas-ini li{border-bottom:1px solid var(--line)}
+.temas-ini a{display:block;padding:20px 0;text-decoration:none;color:var(--ink);height:100%}
+.temas-ini b{display:block;font:500 clamp(22px,2vw,25px)/1.2 var(--display);color:var(--wine);margin-bottom:5px}
+.temas-ini span{display:block;color:var(--soft);font-size:16px;line-height:1.5}
+.temas-ini a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.more-l{margin:22px 0 0;font-size:17px}
+@media(max-width:960px){.temas-ini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.temas-ini{grid-template-columns:minmax(0,1fr)}.temas-ini a{padding:16px 0}.temas-ini span{font-size:15.5px}}
+[id^="tema-"]{scroll-margin-top:96px}
