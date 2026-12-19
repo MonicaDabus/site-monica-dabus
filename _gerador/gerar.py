@@ -81,13 +81,13 @@ def page(path, title, desc, body, active, root, og_img="img/og-monica-dabus.jpg"
 <meta property="og:url" content="{e(url)}">
 <meta property="og:image" content="{e(BASE + og_img)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}img/icone.svg" type="image/svg+xml">
-<link rel="icon" href="{root}img/icone-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="{root}img/icone-180.png">
+<link rel="icon" href="{root}img/icone.svg?v=lirio" type="image/svg+xml">
+<link rel="icon" href="{root}img/icone-32.png?v=lirio" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{root}img/icone-180.png?v=lirio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}css/site.css">{ld}
+<link rel="stylesheet" href="{root}css/site.css?v=lirio">{ld}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
