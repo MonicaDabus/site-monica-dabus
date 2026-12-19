@@ -88,12 +88,12 @@ def page(path, title, desc, body, active, root, og_img="img/og-monica-dabus.jpg"
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}css/site.css?v=lirio">{ld}
+<link rel="stylesheet" href="{root}css/site.css?v=lirio2">{ld}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top"><div class="wrap">
- <a class="logo" href="{root}index.html">{LIRIO}<b>Mônica Dabus</b><span>médium psicógrafa</span></a>
+ <a class="logo" href="{root}index.html">{LIRIO}<b>Mônica Dabus</b></a>
  <nav class="menu" aria-label="Principal">{menu}</nav>
 </div></header>
 <main id="conteudo">
