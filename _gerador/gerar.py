@@ -419,7 +419,9 @@ import re as _re, unicodedata as _ud
 def _slug(t):
     t = _ud.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
     return _re.sub(r"[^a-z0-9]+", "-", t).strip("-")
-CAPAS_FIXAS = {"Fragmentos da minha mediunidade": "capa-fragmentos.jpg"}
+CAPAS_FIXAS = {"Fragmentos da minha mediunidade": "capa-fragmentos.jpg",
+               "As obras de André Luiz": "leituras/nosso-lar.jpg",
+               "As obras de André Luiz, começando por Nosso Lar": "leituras/nosso-lar.jpg"}
 def capa(titulo, autor, i):
     f = CAPAS_FIXAS.get(titulo)
     if f is None and (RAIZ / "img/leituras" / (_slug(titulo) + ".jpg")).exists():
