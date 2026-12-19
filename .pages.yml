@@ -1,0 +1,164 @@
+# Painel de edição do site (Pages CMS: https://app.pagescms.org)
+# Cada item abaixo aparece no menu lateral do painel.
+
+media:
+  input: img/fotos
+  output: /img/fotos
+  categories: [image]
+  rename: safe
+  maxsize: 8MB
+
+content:
+  - name: mensagem
+    label: Mensagem da semana
+    type: file
+    path: dados/mensagem-da-semana.json
+    fields:
+      - name: texto
+        label: Texto da mensagem
+        type: text
+        required: true
+        description: Escreva só a frase, sem aspas. As aspas são colocadas pelo site.
+      - name: fonte
+        label: De onde vem (autor, obra, questão)
+        type: string
+        description: "Exemplo: Allan Kardec, O Livro dos Espíritos, questão 886"
+
+  - name: reflexoes
+    label: Reflexões
+    type: file
+    path: dados/reflexoes.json
+    list: true
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: tema
+        label: Tema
+        type: select
+        options:
+          values: [Reflexão, Mediunidade, Atendimento fraterno, Evangelho, Viagens, Livros da Liz]
+      - name: data
+        label: Data
+        type: date
+      - name: resumo
+        label: Resumo (aparece no cartão)
+        type: text
+        description: Duas ou três linhas que convidam a ler.
+      - name: foto
+        label: Foto (opcional)
+        type: image
+      - name: texto
+        label: Texto completo
+        type: rich-text
+        options:
+          format: html
+      - name: exemplo
+        label: É só um exemplo (desmarque quando for um texto seu)
+        type: boolean
+        default: false
+
+  - name: palestras
+    label: Palestras e vídeos
+    type: file
+    path: dados/palestras.json
+    list: true
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: tipo
+        label: Tipo
+        type: select
+        options:
+          values: [Palestra, Entrevista, Podcast, Programa de TV, Lançamento, Live, Estudo]
+      - name: formato
+        label: Formato
+        type: select
+        options:
+          values: [Vídeo, Áudio, Vídeo e áudio]
+      - name: data
+        label: Data
+        type: date
+      - name: link
+        label: Link do YouTube, Instagram ou Spotify
+        type: string
+        description: Cole o endereço completo. Vídeos do YouTube abrem dentro do próprio site.
+      - name: descricao
+        label: Descrição curta
+        type: text
+      - name: exemplo
+        label: É só um exemplo (desmarque quando for uma palestra sua)
+        type: boolean
+        default: false
+
+  - name: agenda
+    label: Agenda (próximos eventos)
+    type: file
+    path: dados/agenda.json
+    list: true
+    fields:
+      - name: titulo
+        label: Nome do evento
+        type: string
+        required: true
+      - name: data
+        label: Data
+        type: date
+        required: true
+        description: Depois que a data passa, o evento sai do site sozinho.
+      - name: horario
+        label: Horário
+        type: string
+        description: "Exemplo: 20h"
+      - name: local
+        label: Local
+        type: string
+        description: "Exemplo: CEAC, Bauru (SP)"
+      - name: descricao
+        label: Detalhes
+        type: text
+      - name: link
+        label: Link para inscrição ou transmissão (opcional)
+        type: string
+
+  - name: imprensa
+    label: Imprensa e entrevistas
+    type: file
+    path: dados/imprensa.json
+    list: true
+    fields:
+      - name: titulo
+        label: Título da matéria ou programa
+        type: string
+        required: true
+      - name: veiculo
+        label: Jornal, revista, canal ou podcast
+        type: string
+      - name: data
+        label: Data
+        type: date
+      - name: link
+        label: Link
+        type: string
+
+  - name: cartas
+    label: Cartas de leitores
+    type: file
+    path: dados/cartas.json
+    list: true
+    fields:
+      - name: nome
+        label: Nome do leitor
+        type: string
+        required: true
+      - name: cidade
+        label: Cidade
+        type: string
+      - name: texto
+        label: Trecho da carta
+        type: text
+        required: true
+        description: Publique somente com a autorização da pessoa.

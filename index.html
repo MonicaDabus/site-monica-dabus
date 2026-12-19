@@ -154,8 +154,8 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .dlg .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
 .dlg .meta span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--soft)}
 .dlg .txt p{font-size:16px;color:var(--soft)}
-#close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1;color:var(--ink);transition:transform .3s var(--ease)}
-#close:hover{transform:rotate(90deg)}
+#close,.rdclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1;color:var(--ink);transition:transform .3s var(--ease)}
+#close:hover,.rdclose:hover{transform:rotate(90deg)}
 
 /* mediunidade */
 .med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
@@ -388,7 +388,7 @@ footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
  .dlg .cvbig .fake{width:150px}
  .dlg .txt{max-height:none;overflow:visible;padding:4px 22px 32px}
  .dlg .txt .btn{width:100%;justify-content:center}
- #close{top:10px;right:12px;z-index:4}
+ #close,.rdclose{top:10px;right:12px;z-index:4}
  /* abas e filtros deslizam de lado */
  .tabs,.chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px}
  .tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
@@ -424,6 +424,30 @@ footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
  .btn:not(.fill):hover{color:inherit}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.hero .up,.hero h1 .ln span{opacity:1;transform:none}.heroimg{clip-path:none}.rv .rule,.rule.rv{transform:none}}
+/* painel: conteúdo vindo de dados/*.json */
+.post.open{cursor:pointer}
+.post .ph{margin:-28px -26px 6px;aspect-ratio:16/9;overflow:hidden;background:var(--blush)}
+.post .ph img{width:100%;height:100%;object-fit:cover}
+.alist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;flex:1}
+.alist li{border-top:1px solid var(--line);padding-top:12px}
+.alist li:first-child{border-top:0;padding-top:0}
+.alist .dt{font-size:13px;color:var(--rose);letter-spacing:.04em}
+.alist b{display:block;font:500 21px/1.2 "Cormorant Garamond",serif;color:var(--ink);margin:2px 0}
+.alist span,.alist p{font-size:14px;color:var(--soft);margin:0}
+.alist a{color:var(--rose)}
+.alist q{font:italic 18px/1.4 "Cormorant Garamond",serif;color:var(--ink);display:block}
+.alist q::before,.alist q::after{content:none}
+.rdlg .txt{padding:clamp(28px,5vw,56px);max-height:86vh;overflow:auto}
+.rdlg h3{font-size:clamp(32px,4vw,44px);color:var(--rose);margin:4px 0 18px}
+.rdlg .body{font-size:17px;line-height:1.75;color:var(--ink)}
+.rdlg .body p{margin:0 0 1em}
+.rdlg .body img{max-width:100%;height:auto;margin:10px 0}
+.rdlg .body h2,.rdlg .body h3{font-size:26px;color:var(--rose);margin:1.4em 0 .4em}
+.rdlg .body blockquote{border-left:3px solid var(--gold);margin:1em 0;padding:.2em 0 .2em 1em;font:italic 20px/1.5 "Cormorant Garamond",serif}
+.rdlg .hero-ph{width:100%;max-height:360px;object-fit:cover;margin-bottom:22px}
+.rdlg .vid{position:relative;aspect-ratio:16/9;background:#000;margin-bottom:22px}
+.rdlg .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:700px){.rdlg .txt{max-height:calc(92svh - 26px);overflow:auto;overscroll-behavior:contain;padding:4px 22px 36px}}
 </style>
 </head>
 <body>
@@ -513,6 +537,10 @@ footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
   <div class="tl" id="tl" tabindex="0" aria-label="Linha do tempo das obras"></div>
 </div></section>
 
+<dialog id="rd" class="rdlg" aria-labelledby="rdt"><div class="sheetbar" aria-hidden="true"></div>
+  <button class="rdclose" id="rdx" aria-label="Fechar">×</button>
+  <div class="txt"><div id="rdm"></div><p class="eyebrow" id="rdk"></p><h3 id="rdt"></h3><div class="body" id="rdb"></div></div>
+</dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="sheetbar" id="grab" aria-hidden="true"></div>
   <button id="close" aria-label="Fechar">×</button>
   <div class="dlg"><div class="cvbig" id="dcv"></div><div class="txt"><p class="eyebrow" id="dy"></p><h3 id="dt"></h3><p style="font:italic 19px 'Cormorant Garamond',serif;color:var(--soft);margin:6px 0 0" id="ds"></p><div class="meta" id="dm"></div><p id="dd"></p><div id="db" style="margin-top:22px"></div><div class="block"><h4>Por trás do livro</h4><p id="dbg"></p></div><div class="block"><h4>Leia um trecho</h4><p>As primeiras páginas do livro, para você conhecer o estilo da Liz antes de comprar. Em breve.</p></div></div></div>
@@ -572,17 +600,17 @@ footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 
 <section class="week" id="mensagem"><div class="wrap rv">
   <p class="eyebrow">Mensagem da semana</p>
-  <blockquote>“Benevolência para com todos, indulgência para com as imperfeições alheias e perdão das ofensas.”</blockquote>
-  <cite>Allan Kardec, O Livro dos Espíritos, questão 886, sobre o verdadeiro sentido da caridade</cite>
+  <blockquote id="msg-t">“Benevolência para com todos, indulgência para com as imperfeições alheias e perdão das ofensas.”</blockquote>
+  <cite id="msg-f">Allan Kardec, O Livro dos Espíritos, questão 886, sobre o verdadeiro sentido da caridade</cite>
   <form class="notify" id="nf2" novalidate><input id="nf2mail" type="email" placeholder="Seu e-mail" aria-label="Seu e-mail para receber a mensagem da semana" autocomplete="email" required><button class="btn fill" type="submit">Receber toda semana <span class="arr">→</span></button><span class="msgok" role="status">Obrigada! Esta é uma prévia: o envio por e-mail será ativado em breve. Nada foi enviado.</span></form>
 </div></section>
 
 <section id="agenda"><div class="wrap">
   <div class="rv"><p class="eyebrow">Agenda e imprensa</p><h2>Encontros, entrevistas e cartas</h2><hr class="rule"><p class="lede">Palestras em centros espíritas, lançamentos, entrevistas e as palavras de quem foi tocado pelas obras.</p></div>
   <div class="agrid">
-    <article class="empty rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Próximos eventos</h3><p>Nenhum evento agendado no momento. Lançamentos e palestras aparecem aqui assim que forem marcados.</p><a class="btn" href="#contato" data-subj="Convite para palestra">Convidar a Mônica</a></article>
-    <article class="empty rv" style="--d:.08s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5h13v14H5a1 1 0 0 1-1-1z"/><path d="M17 8h3v10a1 1 0 0 1-1 1h-2M7 9h7M7 12h7M7 15h4"/></svg></span><h3>Imprensa</h3><p>Entrevistas, matérias e participações em programas e podcasts serão reunidas aqui.</p><a class="btn" href="#contato" data-subj="Mensagem para a Mônica">Contato para imprensa</a></article>
-    <article class="empty rv" style="--d:.16s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></span><h3>Cartas de leitores</h3><p>Algum livro da Liz tocou a sua vida? Escreva para a Mônica. Com a sua autorização, a sua carta pode aparecer aqui.</p><a class="btn" href="#contato" data-subj="Carta de leitor">Enviar minha carta</a></article>
+    <article class="empty rv" id="ag-ev"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Próximos eventos</h3><p>Nenhum evento agendado no momento. Lançamentos e palestras aparecem aqui assim que forem marcados.</p><a class="btn" href="#contato" data-subj="Convite para palestra">Convidar a Mônica</a></article>
+    <article class="empty rv" id="ag-im" style="--d:.08s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5h13v14H5a1 1 0 0 1-1-1z"/><path d="M17 8h3v10a1 1 0 0 1-1 1h-2M7 9h7M7 12h7M7 15h4"/></svg></span><h3>Imprensa</h3><p>Entrevistas, matérias e participações em programas e podcasts serão reunidas aqui.</p><a class="btn" href="#contato" data-subj="Mensagem para a Mônica">Contato para imprensa</a></article>
+    <article class="empty rv" id="ag-ca" style="--d:.16s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></span><h3>Cartas de leitores</h3><p>Algum livro da Liz tocou a sua vida? Escreva para a Mônica. Com a sua autorização, a sua carta pode aparecer aqui.</p><a class="btn" href="#contato" data-subj="Carta de leitor">Enviar minha carta</a></article>
   </div>
 </div></section>
 
@@ -785,6 +813,62 @@ form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())
 
 requestAnimationFrame(()=>document.body.classList.add("ready"));
 }
+</script>
+<script>
+/* Conteúdo editável pelo painel (Pages CMS). Lê os arquivos em dados/.
+   Se não conseguir ler (por exemplo, abrindo o arquivo direto do computador), o site mostra o conteúdo que já está escrito acima. */
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>{u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:""};
+const img=u=>{u=String(u||"").trim();if(!u)return"";if(/^https?:\/\//i.test(u))return u;return u.replace(/^\/+/,"")};
+const fixHtml=h=>String(h||"").replace(/(src|href)="\/(?!\/)/g,'$1="').replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+="[^"]*"/gi,"");
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const dt=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?`${+m[3]} de ${MES[m[2]-1]} de ${m[1]}`:""};
+const hoje=new Date().toISOString().slice(0,10);
+const get=f=>fetch("dados/"+f+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+const minutos=h=>Math.max(1,Math.round(String(h||"").replace(/<[^>]+>/g," ").split(/\s+/).filter(Boolean).length/200));
+const playIco='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.5v15l13-7.5z"/></svg>';
+const yt=u=>{const m=/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(u||"");return m?m[1]:""};
+
+/* janela de leitura */
+const rd=$("rd");
+const abrir=({k,t,foto,video,html})=>{
+ $("rdk").textContent=k||"";$("rdt").textContent=t||"";
+ $("rdm").innerHTML=video?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${video}" title="${esc(t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:(foto?`<img class="hero-ph" src="${esc(foto)}" alt="">`:"");
+ $("rdb").innerHTML=html;
+ if(rd.showModal)rd.showModal();else rd.setAttribute("open","");document.body.style.overflow="hidden";rd.querySelector(".txt").scrollTop=0};
+$("rdx").addEventListener("click",()=>rd.close());
+rd.addEventListener("click",e=>{if(e.target===rd)rd.close()});
+rd.addEventListener("close",()=>{document.body.style.overflow="";$("rdm").innerHTML=""});
+
+const vivos=a=>Array.isArray(a)?a.filter(x=>x&&(x.titulo||x.nome)):[];
+const recentes=a=>[...a].sort((x,y)=>String(y.data||"").localeCompare(String(x.data||"")));
+
+Promise.all(["mensagem-da-semana","reflexoes","palestras","agenda","imprensa","cartas"].map(get)).then(([msg,ref,pal,ag,imp,car])=>{
+ if(msg&&msg.texto){$("msg-t").textContent="“"+String(msg.texto).trim().replace(/^["“”]+|["“”]+$/g,"")+"”";$("msg-f").textContent=msg.fonte||""}
+
+ if(ref){const L=recentes(vivos(ref));
+  $("p-ref").innerHTML=L.length?L.map((r,i)=>`<article class="post open" tabindex="0" role="button" data-r="${i}">${r.foto?`<div class="ph"><img src="${esc(img(r.foto))}" alt="" loading="lazy"></div>`:""}<span class="k"><em>${esc(r.tema||"Reflexão")}</em>${r.texto?minutos(r.texto)+" min de leitura":esc(dt(r.data))}</span><h3>${esc(r.titulo)}</h3><p>${esc(r.resumo)}</p><span class="more">Ler reflexão <span class="arr">→</span></span></article>`).join(""):`<p class="soon">As reflexões da Mônica aparecem aqui em breve.</p>`;
+  $("p-ref").onclick=$("p-ref").onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest("[data-r]");if(!a)return;e.preventDefault();const r=L[+a.dataset.r];
+   abrir({k:[r.tema||"Reflexão",dt(r.data)].filter(Boolean).join(" · "),t:r.titulo,foto:img(r.foto),html:r.texto?fixHtml(r.texto):`<p>${esc(r.resumo)}</p><p style="color:var(--soft);font-style:italic">O texto completo será publicado em breve.</p>`})}}
+
+ if(pal){const L=recentes(vivos(pal));
+  $("p-pal").innerHTML=L.length?L.map((p,i)=>`<article class="post${url(p.link)?" open":""}" ${url(p.link)?`tabindex="0" role="button" data-p="${i}"`:""}><div class="media"><span class="play">${playIco}</span><div><span class="k"><em>${esc(p.tipo||"Palestra")}</em>${esc(p.formato||"")}${p.data?" · "+esc(dt(p.data)):""}</span><h3 style="margin-top:8px">${esc(p.titulo)}</h3></div></div><p>${esc(p.descricao)}</p>${url(p.link)?`<span class="more">${yt(p.link)?"Assistir":"Abrir"} <span class="arr">→</span></span>`:""}</article>`).join(""):`<p class="soon">As palestras da Mônica aparecem aqui em breve.</p>`;
+  $("p-pal").onclick=$("p-pal").onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest("[data-p]");if(!a)return;e.preventDefault();const p=L[+a.dataset.p],v=yt(p.link);
+   if(v)abrir({k:[p.tipo,dt(p.data)].filter(Boolean).join(" · "),t:p.titulo,video:v,html:`<p>${esc(p.descricao)}</p>`});else window.open(url(p.link),"_blank","noopener")}}
+
+ if(ref||pal){const ex=[...vivos(ref||[]),...vivos(pal||[])].some(x=>x.exemplo);const s=$("soon");if(s&&!ex)s.hidden=true}
+
+ const card=(id,html)=>{const a=$(id);if(!a||!html)return;const p=a.querySelector("p");if(p)p.outerHTML=html;a.classList.add("has")};
+ if(ag){const L=vivos(ag).filter(e=>!e.data||String(e.data).slice(0,10)>=hoje).sort((x,y)=>String(x.data||"").localeCompare(String(y.data||"")));
+  if(L.length)card("ag-ev",`<ul class="alist">${L.slice(0,4).map(e=>`<li><span class="dt">${esc([dt(e.data),e.horario].filter(Boolean).join(", "))}</span><b>${esc(e.titulo)}</b>${e.local?`<span>${esc(e.local)}</span>`:""}${e.descricao?`<p>${esc(e.descricao)}</p>`:""}${url(e.link)?`<p><a href="${esc(url(e.link))}" target="_blank" rel="noopener">Inscrição e detalhes →</a></p>`:""}</li>`).join("")}</ul>`)}
+ if(imp){const L=recentes(vivos(imp));
+  if(L.length)card("ag-im",`<ul class="alist">${L.slice(0,5).map(e=>`<li><span class="dt">${esc([e.veiculo,dt(e.data)].filter(Boolean).join(" · "))}</span><b>${url(e.link)?`<a href="${esc(url(e.link))}" target="_blank" rel="noopener">${esc(e.titulo)}</a>`:esc(e.titulo)}</b></li>`).join("")}</ul>`)}
+ if(car){const L=vivos(car);
+  if(L.length)card("ag-ca",`<ul class="alist">${L.slice(-3).reverse().map(e=>`<li><q>${esc(e.texto)}</q><span>${esc([e.nome,e.cidade].filter(Boolean).join(", "))}</span></li>`).join("")}</ul>`)}
+});
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
