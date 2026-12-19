@@ -334,3 +334,21 @@ dialog .body blockquote{border-left:2px solid var(--gold);margin:1em 0;padding:.
 @media(max-width:520px){.fotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.fotos li{font-size:12.5px}}
 .split.sobre{align-items:start}
 @media(min-width:821px){.split.sobre .portrait{position:sticky;top:110px}}
+/* foto ampliada (janela dentro do site) */
+.fz{display:block;width:100%;padding:0;margin:0 0 6px;border:0;background:none;cursor:zoom-in;border-radius:2px}
+.fz img{margin:0;transition:opacity .2s}
+.fz:hover img{opacity:.88}
+.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(32,24,24,.94);color:#fff;overflow:hidden}
+.lb::backdrop{background:rgba(32,24,24,.94)}
+.lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 72px 20px;box-sizing:border-box;touch-action:pan-y}
+.lb img{max-width:100%;max-height:calc(100% - 64px);object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;transition:transform .2s,opacity .2s}
+.lb figcaption{margin-top:14px;text-align:center;font:400 17px/1.45 var(--serif);max-width:60ch;color:#F4ECEA}
+.lb figcaption small{display:block;margin-top:4px;font-size:14px;color:#CBBDBA}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:400 28px/1 var(--serif);cursor:pointer;display:grid;place-items:center;padding:0}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb .lbx{top:12px;right:12px}
+.lb .lbp{left:14px;top:50%;transform:translateY(-50%)}
+.lb .lbn{right:14px;top:50%;transform:translateY(-50%)}
+.lb.so .lbp,.lb.so .lbn,.lb.so small{display:none}
+@media(max-width:700px){.lb figure{padding:60px 12px 84px}.lb .lbp,.lb .lbn{top:auto;bottom:18px;transform:none}.lb .lbp{left:calc(50% - 60px)}.lb .lbn{right:calc(50% - 60px)}.lb figcaption{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.lb img,.fz img{transition:none}}

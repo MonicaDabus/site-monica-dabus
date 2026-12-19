@@ -151,7 +151,7 @@ DIALOG = '''<dialog id="rd" aria-labelledby="rdt"><button class="close" id="rdx"
 <div class="txt"><div id="rdm"></div><span class="label" id="rdk"></span><h2 id="rdt"></h2><div class="body" id="rdb"></div></div></dialog>'''
 
 def fotos(lst, root, cls="fotos"):
-    li = "".join(f'<li><img src="{root}{f}" alt="{e(leg)}" width="{w}" height="{h}" loading="lazy" decoding="async"><span>{e(leg)}</span></li>' for f, leg, w, h in lst)
+    li = "".join(f'<li><button type="button" class="fz" aria-label="Ampliar a foto: {e(leg)}"><img src="{root}{f}" alt="{e(leg)}" width="{w}" height="{h}" loading="lazy" decoding="async"></button><span>{e(leg)}</span></li>' for f, leg, w, h in lst)
     return f'<ul class="{cls}">{li}</ul>'
 
 # viagens: (chave, país, livro, slug do livro ou None, fotos de capa do cartão)
