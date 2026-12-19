@@ -2,53 +2,130 @@
  "temas": [
   {
    "k": "Primeiros passos",
-   "f": "Para quem está começando a conhecer o Espiritismo.",
+   "f": "Para quem está chegando agora ao Espiritismo.",
+   "q": "Eu começaria pelas obras do Richard Simonetti, que são obras simples, básicas e de vasto alcance. As obras de Kardec são mais complexas: são uma segunda etapa.",
    "l": [
     [
-     "O Livro dos Espíritos",
-     "Allan Kardec"
+     "Uma razão para viver",
+     "Richard Simonetti",
+     "indico muito no atendimento fraterno"
     ],
     [
-     "O Evangelho Segundo o Espiritismo",
-     "Allan Kardec"
+     "Mediunidade, tudo o que você precisa saber",
+     "Richard Simonetti"
+    ],
+    [
+     "Depois, as Obras Básicas",
+     "Allan Kardec",
+     "O Evangelho Segundo o Espiritismo, O Livro dos Espíritos, O Livro dos Médiuns, O Céu e o Inferno e A Gênese, nesta ordem"
+    ]
+   ]
+  },
+  {
+   "k": "Quem somos, de onde viemos, para onde vamos",
+   "f": "Para quem busca o sentido da existência e as grandes perguntas da vida.",
+   "q": "Léon Denis é um dos autores de que eu mais gosto. É realmente maravilhoso.",
+   "l": [
+    [
+     "O Problema do Ser, do Destino e da Dor",
+     "Léon Denis",
+     "eu recomendo muito: a evolução do pensamento, a vida no mundo espiritual, provas históricas da reencarnação, a lei dos destinos, as potências da alma"
+    ],
+    [
+     "O Grande Enigma",
+     "Léon Denis",
+     "os porquês da existência do homem e a lei do destino; muito bom nas horas de dificuldade"
+    ],
+    [
+     "O Porquê da Vida",
+     "Léon Denis",
+     "o dever e a liberdade, espírito e matéria, vidas sucessivas, justiça e progresso"
     ]
    ]
   },
   {
    "k": "Mediunidade",
-   "f": "Para quem percebe a própria sensibilidade e quer educá-la com segurança.",
+   "f": "Para quem quer estudar a mediunidade, mesmo sem ser espírita.",
+   "q": "Tem muita coisa sobre mediunidade que é importante.",
    "l": [
+    [
+     "Mediunidade, tudo o que você precisa saber",
+     "Richard Simonetti"
+    ],
+    [
+     "Fragmentos da minha mediunidade",
+     "Mônica Dabus"
+    ],
     [
      "O Livro dos Médiuns",
      "Allan Kardec"
     ],
     [
-     "Fragmentos da minha mediunidade",
-     "Mônica Dabus"
+     "No Invisível",
+     "Léon Denis",
+     "um livro maravilhoso e muito importante sobre as questões mediúnicas"
     ]
    ]
   },
   {
    "k": "Luto e saudade",
-   "f": "Para quem perdeu alguém querido e busca consolo e compreensão.",
+   "f": "Para quem perdeu alguém querido.",
+   "q": "A gente tem que oferecer o acolhimento, a consolação, a compreensão da continuidade da vida, a esperança no reencontro.",
    "l": [
     [
-     "O Céu e o Inferno",
-     "Allan Kardec"
+     "Enxugando Lágrimas",
+     "Chico Xavier",
+     "a minha primeira indicação"
     ],
     [
      "O Evangelho Segundo o Espiritismo",
-     "Allan Kardec"
+     "Allan Kardec",
+     "sempre"
+    ],
+    [
+     "Nosso Lar",
+     "Espírito André Luiz, psicografia de Chico Xavier"
+    ],
+    [
+     "E a Vida Continua",
+     "Espírito André Luiz, psicografia de Chico Xavier",
+     "muito importante nessa área"
+    ],
+    [
+     "Estamos Vivos",
+     "Chico Xavier"
+    ],
+    [
+     "Entre Duas Vidas",
+     "Chico Xavier"
+    ],
+    [
+     "Vencendo a Dor da Morte",
+     "Célia Diniz",
+     "a história de uma mãe que perdeu um filho"
     ]
    ]
   },
   {
-   "k": "Reencarnação",
+   "k": "Reencarnação e imortalidade",
    "f": "Para entender as vidas sucessivas e a justiça divina.",
    "l": [
     [
+     "As obras de André Luiz",
+     "Espírito André Luiz, psicografia de Chico Xavier"
+    ],
+    [
+     "Reencarnação no Brasil",
+     "Hernani Guimarães Andrade"
+    ],
+    [
      "O Livro dos Espíritos",
      "Allan Kardec"
+    ],
+    [
+     "Reencarnação e Imortalidade",
+     "Hermínio C. Miranda",
+     "excelente"
     ],
     [
      "Os romances da Liz",
@@ -57,12 +134,65 @@
    ]
   },
   {
+   "k": "Vida no mundo espiritual",
+   "f": "Para conhecer como é a vida depois da morte do corpo.",
+   "l": [
+    [
+     "As obras de André Luiz, começando por Nosso Lar",
+     "Espírito André Luiz, psicografia de Chico Xavier"
+    ],
+    [
+     "O Céu e o Inferno",
+     "Allan Kardec"
+    ]
+   ]
+  },
+  {
    "k": "Sofrimento e esperança",
    "f": "Para atravessar momentos difíceis com fé e serenidade.",
    "l": [
     [
-     "O Evangelho Segundo o Espiritismo",
-     "Allan Kardec"
+     "Uma razão para viver",
+     "Richard Simonetti"
+    ]
+   ]
+  },
+  {
+   "k": "Obsessão e desobsessão",
+   "f": "Para compreender as influências espirituais e o caminho da libertação.",
+   "l": [
+    [
+     "Desobsessão",
+     "Espírito André Luiz, psicografia de Chico Xavier"
+    ],
+    [
+     "Nos Bastidores da Obsessão",
+     "Espírito Manoel Philomeno de Miranda, psicografia de Divaldo Franco"
+    ],
+    [
+     "Obsessão/Desobsessão",
+     "Suely Caldas Schubert",
+     "fantástico"
+    ],
+    [
+     "Transtornos Mentais",
+     "Suely Caldas Schubert"
+    ],
+    [
+     "Condomínio Espiritual",
+     "Hermínio C. Miranda",
+     "as obras do Hermínio têm muita coisa excelente"
+    ]
+   ]
+  },
+  {
+   "k": "A mente e as emoções",
+   "f": "Para entender a consciência, os pensamentos e os sentimentos.",
+   "l": [
+    [
+     "Os Poderes da Mente",
+     "Suely Caldas Schubert",
+     "o que é a mente, o enigma da consciência, a memória, como produzimos os pensamentos, as emoções e os sentimentos; um livro fantástico"
     ]
    ]
   },
@@ -71,8 +201,54 @@
    "f": "Para quem gosta de unir razão, ciência e espiritualidade.",
    "l": [
     [
-     "A Gênese",
-     "Allan Kardec"
+     "Os livros de Hernani Guimarães Andrade",
+     "Hernani Guimarães Andrade",
+     "para a ciência"
+    ],
+    [
+     "As obras de Chico Xavier",
+     "Chico Xavier",
+     "para a fé"
+    ]
+   ]
+  },
+  {
+   "k": "História do Espiritismo",
+   "f": "Para conhecer as origens e o desenvolvimento da Doutrina.",
+   "l": [
+    [
+     "O Espírito e o Tempo",
+     "J. Herculano Pires",
+     "importantíssimo: da fase pré-histórica à histórica, a Doutrina Espírita e a parte prática. Herculano é um autor que admiro muito"
+    ]
+   ]
+  },
+  {
+   "k": "Passe e atendimento fraterno",
+   "f": "Para trabalhadores da casa espírita. São os livros que adotamos no CEAC.",
+   "l": [
+    [
+     "Terapia pelos Passes",
+     "Projeto Manoel Philomeno de Miranda"
+    ],
+    [
+     "Os livros do Projeto Manoel Philomeno de Miranda",
+     "Projeto Manoel Philomeno de Miranda",
+     "para o atendimento fraterno"
+    ]
+   ]
+  },
+  {
+   "k": "Para quem faz parte da casa espírita",
+   "f": "Leituras importantes para quem trabalha num centro espírita.",
+   "l": [
+    [
+     "Aconteceu na Casa Espírita",
+     "Espírito Nora, psicografia de Emanuel Cristiano"
+    ],
+    [
+     "Contra os Príncipes e as Potestades",
+     "Richard Simonetti"
     ]
    ]
   }
@@ -80,59 +256,79 @@
  "trilhas": [
   {
    "k": "Para quem está começando",
-   "f": "Um caminho tranquilo para conhecer as bases da Doutrina Espírita.",
+   "f": "Primeiro, leituras simples que respondem às dúvidas mais comuns. Depois, as Obras Básicas de Kardec.",
    "l": [
     [
-     "O Livro dos Espíritos",
-     "as perguntas sobre Deus, a alma e a vida após a morte"
+     "Uma razão para viver",
+     "Richard Simonetti"
+    ],
+    [
+     "Mediunidade, tudo o que você precisa saber",
+     "Richard Simonetti"
     ],
     [
      "O Evangelho Segundo o Espiritismo",
-     "a moral do Cristo para o dia a dia"
+     "Allan Kardec: a segunda etapa começa aqui"
     ],
     [
-     "Um romance da Liz",
-     "para ver esses princípios vividos numa história"
+     "O Livro dos Espíritos",
+     "Allan Kardec"
     ],
     [
-     "Um grupo de estudo",
-     "como o estudo do CEAC, para seguir acompanhado"
+     "O Livro dos Médiuns",
+     "Allan Kardec"
+    ],
+    [
+     "O Céu e o Inferno",
+     "Allan Kardec"
+    ],
+    [
+     "A Gênese",
+     "Allan Kardec"
     ]
    ]
   },
   {
    "k": "Médiuns em formação",
-   "f": "Para quem percebe a própria sensibilidade e deseja educá-la com segurança.",
+   "f": "Para quem quer estudar a mediunidade com segurança, mesmo sem ser espírita.",
    "l": [
     [
-     "O Livro dos Médiuns",
-     "o estudo da mediunidade e das comunicações"
+     "Mediunidade, tudo o que você precisa saber",
+     "Richard Simonetti"
     ],
     [
      "Fragmentos da minha mediunidade",
      "a experiência da Mônica, da infância à psicografia"
     ],
     [
-     "Disciplina e prece",
-     "rotina, estudo e conduta moral"
+     "O Livro dos Médiuns",
+     "Allan Kardec"
     ],
     [
-     "Trabalho na casa espírita",
-     "a mediunidade a serviço do próximo"
+     "No Invisível",
+     "Léon Denis"
     ]
    ]
   },
   {
    "k": "Quem passa por uma perda",
-   "f": "Leituras de consolo e esperança para atravessar o luto.",
+   "f": "Acolhimento, consolação, a continuidade da vida e a esperança no reencontro.",
    "l": [
     [
-     "O Céu e o Inferno",
-     "os relatos sobre a vida após a morte"
+     "Enxugando Lágrimas",
+     "Chico Xavier: a primeira indicação"
     ],
     [
      "O Evangelho Segundo o Espiritismo",
-     "as consolações diante das aflições"
+     "Allan Kardec"
+    ],
+    [
+     "Nosso Lar",
+     "André Luiz, por Chico Xavier"
+    ],
+    [
+     "E a Vida Continua",
+     "André Luiz, por Chico Xavier"
     ],
     [
      "Atendimento fraterno",

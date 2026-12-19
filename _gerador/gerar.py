@@ -414,7 +414,13 @@ def trail(t, idattr=""):
     lis = "".join(f'<li><b>{e(a)}</b><span>{e(c)}</span></li>' for a, c in t["l"])
     return f'<article class="trail"{idattr}><h3>{e(t["k"])}</h3><p class="for">{e(t["f"])}</p><ol>{lis}</ol></article>'
 faqs = "".join(f'<details{"" if i else " open"}><summary>{e(q)}</summary><div class="ans"><p style="margin:0">{e(a)}</p><q>{e(c)}</q><small>Texto da obra: {e(r)}</small></div></details>' for i, (q, a, c, r) in enumerate(est["faqs"]))
-temas = "".join(f'<article><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p><ul>{"".join(f"<li><i>{e(x)}</i>, {e(y)}</li>" for x, y in t["l"])}</ul></article>' for t in est["temas"])
+def tema_li(it):
+    x, y = it[0], it[1]
+    c = f' <span class="muted">— {e(it[2])}</span>' if len(it) > 2 else ""
+    return f"<li><i>{e(x)}</i>, {e(y)}{c}</li>"
+def tema_q(t):
+    return f'<p class="tip"><q>{e(t["q"])}</q> <small>— Mônica</small></p>' if t.get("q") else ""
+temas = "".join(f'<article><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p>{tema_q(t)}<ul>{"".join(tema_li(it) for it in t["l"])}</ul></article>' for t in est["temas"])
 refs = "".join(f'<li><span class="meta">{e(a)}</span><div><b>{e(t)}</b><p>{e(d.split(". ")[0])}.</p></div></li>' for t, a, d in est["refs"])
 vids = sorted([p for p in palestras if p.get("titulo") and not p.get("exemplo")], key=lambda p: p.get("data", ""), reverse=True)
 body = f'''
@@ -459,7 +465,7 @@ body = f'''
 </div></section>
 
 <section class="sec tight paper" id="temas" aria-labelledby="temash"><div class="wrap">
- <div class="head"><h2 id="temash">Leituras por tema</h2><p class="lede">As Obras Básicas de Allan Kardec organizadas pelos temas que mais trazem as pessoas ao Espiritismo. As indicações comentadas da Mônica serão acrescentadas aos poucos.</p></div>
+ <div class="head"><h2 id="temash">Leituras por tema</h2><p class="lede">Os livros que a Mônica indica para cada tema, com os comentários dela. Uma primeira seleção, que vai crescer com o tempo.</p></div>
  <div class="themes">{temas}</div>
 </div></section>
 
