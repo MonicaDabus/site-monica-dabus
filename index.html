@@ -1,875 +1,119 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mônica Dabus, médium psicógrafa: romances espíritas do Espírito Liz</title>
+<meta name="description" content="Mônica Dabus, médium psicógrafa do CEAC de Bauru (SP). Romances espíritas históricos do Espírito Liz, publicados pela Editora CEAC.">
 <meta name="theme-color" content="#FCF9F6">
-<title>Mônica Dabus</title>
-<meta name="claude:search" content="Site de autora com lançamentos, livros, linha do tempo das obras, mediunidade, estudos, agenda e contato. O visitante conhece a médium e a autora espiritual, abre cada livro para ler a sinopse completa e ir à loja, navega por reflexões, palestras e livros de referência, e envia uma mensagem pelo formulário. Visual delicado em off-white, rosé e dourado suave, com títulos serifados e animações discretas. Página de escritora, portfólio literário.">
-<meta name="description" content="Mônica Dabus, médium psicógrafa. Romances espíritas históricos do Espírito Liz, publicados pela Editora CEAC.">
+<link rel="canonical" href="https://monicadabus.github.io/site-monica-dabus/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Mônica Dabus">
+<meta property="og:title" content="Mônica Dabus, médium psicógrafa: romances espíritas do Espírito Liz">
+<meta property="og:description" content="Mônica Dabus, médium psicógrafa do CEAC de Bauru (SP). Romances espíritas históricos do Espírito Liz, publicados pela Editora CEAC.">
+<meta property="og:url" content="https://monicadabus.github.io/site-monica-dabus/">
+<meta property="og:image" content="https://monicadabus.github.io/site-monica-dabus/img/og-monica-dabus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;
---bg:#FCF9F6;--ink:#3B2E2E;--soft:#6E5D5B;--rose:#9A6670;--rose2:#C7979C;--blush:#F5E4E2;--band:#A26E77;--deep:#7E4F58;
---gold:#C9A96E;--card:#FFFFFF;--line:rgba(201,169,110,.45);--ease:cubic-bezier(.2,.7,.2,1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
-h2{font-size:clamp(38px,5vw,54px);color:var(--rose)}
-h3{font-size:26px}
-p{margin:0 0 1em}
-a{color:inherit}
-img{display:block;max-width:100%}
-::selection{background:var(--blush)}
-.wrap{max-width:1180px;margin:auto;padding:0 clamp(20px,4vw,40px)}
-section{padding:clamp(72px,11vw,130px) 0;position:relative}
-.eyebrow{font-size:14px;color:var(--rose);display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
-.rule{width:72px;height:1px;background:var(--gold);margin:22px 0 30px;border:0;transform-origin:left;transition:transform 1.2s var(--ease) .2s}
-.lede{font-size:19px;color:var(--soft);max-width:60ch}
-.note{font-size:13px;color:var(--soft);font-style:italic;margin-top:20px}
-
-/* buttons */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--gold);border-radius:999px;text-decoration:none;font:400 15px Jost,sans-serif;letter-spacing:.02em;cursor:pointer;background:none;color:inherit;transition:color .4s var(--ease),border-color .4s,transform .3s var(--ease),box-shadow .4s}
-.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1;border-radius:inherit}
-.btn{isolation:isolate}
-.btn:hover::before{transform:none}
-.btn:hover{color:#3B2E2E;border-color:var(--gold);box-shadow:0 10px 24px -14px rgba(126,79,88,.6)}
-.btn:active{transform:scale(.97)}
-.btn.fill{background:var(--rose);border-color:var(--rose);color:#fff}
-.btn .arr{transition:transform .35s var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
-@keyframes rip{to{transform:scale(4);opacity:0}}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* progress + header */
-#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--rose2),var(--gold));transform-origin:left;transform:scaleX(0);z-index:30}
-header{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
-header.solid{background:rgba(252,249,246,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;transition:height .4s}
-header.solid .wrap{height:64px}
-.logo{font:500 26px "Cormorant Garamond",serif;text-decoration:none;color:var(--rose);letter-spacing:.01em}
-.logo span{display:block;font:400 11px Jost,sans-serif;color:var(--soft);letter-spacing:.08em;margin-top:-2px}
-nav{display:flex;gap:6px}
-nav a{position:relative;text-decoration:none;font-size:15px;padding:10px 14px;color:var(--soft);transition:color .3s}
-nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .4s var(--ease)}
-nav a:hover,nav a.on{color:var(--rose)}
-nav a:hover::after,nav a.on::after{transform:none}
-#menu{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;position:relative}
-#menu i{position:absolute;left:13px;right:13px;height:1px;background:var(--ink);transition:transform .35s var(--ease),opacity .2s}
-#menu i:nth-child(1){top:18px}#menu i:nth-child(2){top:23px}#menu i:nth-child(3){top:28px}
-body.open #menu i:nth-child(1){transform:translateY(5px) rotate(45deg)}
-body.open #menu i:nth-child(2){opacity:0}
-body.open #menu i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
-
-/* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;background:radial-gradient(ellipse at 78% 35%,var(--blush),transparent 62%),radial-gradient(ellipse at 10% 90%,#FBEFEA,transparent 50%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;width:100%}
-.hero h1{font-size:clamp(44px,6.2vw,80px);font-weight:400}
-.hero h1 em{color:var(--rose);font-style:italic}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
-.ready .hero h1 .ln span{transform:none}
-.hero h1 .ln:nth-child(2) span{transition-delay:.12s}.hero h1 .ln:nth-child(3) span{transition-delay:.24s}
-.hero .up{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.ready .hero .up{opacity:1;transform:none}
-.hero .d1{transition-delay:.45s}.hero .d2{transition-delay:.6s}.hero .d3{transition-delay:.75s}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.heroimg{margin:0;position:relative;clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease) .2s}
-.ready .heroimg{clip-path:inset(-60px -80px -80px -80px)}
-.heroimg .frame{overflow:hidden;border-radius:2px;aspect-ratio:4/5}
-.heroimg img{width:100%;height:115%;object-fit:cover;object-position:45% 40%;transform:scale(1.08);transition:transform 2.4s var(--ease)}
-.ready .heroimg img{transform:scale(1)}
-.heroimg::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.75);pointer-events:none}
-.heroimg figcaption{position:absolute;left:-28px;bottom:36px;background:var(--card);padding:16px 22px;box-shadow:0 18px 40px -22px rgba(126,79,88,.5);font:italic 19px/1.3 "Cormorant Garamond",serif;color:var(--rose);max-width:250px}
-.heroimg figcaption b{display:block;font:500 34px/1 "Cormorant Garamond",serif;font-style:normal;color:var(--ink)}
-.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(var(--gold),transparent);overflow:hidden}
-.scrollcue::after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:var(--rose);animation:cue 2.2s var(--ease) infinite}
-@keyframes cue{to{top:46px}}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-.rv .rule,.rule.rv{transform:scaleX(0)}
-.rv.in .rule,.rule.rv.in{transform:scaleX(1)}
-
-/* sobre */
-.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.photo{margin:0;position:relative}
-.photo .frame{aspect-ratio:4/5;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;transition:transform 1.2s var(--ease)}
-.photo:hover img{transform:scale(1.04)}
-.photo::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold);z-index:-1}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
-.facts b{display:block;font:500 clamp(34px,4vw,44px)/1 "Cormorant Garamond",serif;color:var(--rose)}
-.facts span{font-size:14px;color:var(--soft)}
-.liz{margin-top:clamp(72px,10vw,110px);background:linear-gradient(135deg,var(--band),var(--deep));color:#fff;padding:clamp(34px,6vw,72px);position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.liz::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,169,110,.6);pointer-events:none}
-.liz::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,220,.28),transparent 65%);pointer-events:none}
-.liz .mark{font:italic 400 clamp(90px,14vw,170px)/.8 "Cormorant Garamond",serif;color:#F3D9B8;opacity:.95}
-.liz h3{color:#FFF3E2;font-size:clamp(32px,4vw,44px);margin-bottom:14px}
-.liz p{color:#FFF3EF;max-width:64ch}
-
-/* livros */
-.books-band{background:linear-gradient(var(--blush),var(--bg) 60%)}
-.bookhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:clamp(22px,3vw,40px) clamp(18px,2.5vw,32px);margin-top:48px}
-.book{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:14px;text-align:left}
-.book .cv{position:relative;aspect-ratio:2/3;background:linear-gradient(160deg,#FFF,var(--blush));display:grid;place-items:center;padding:18px;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 2px 0 var(--line)}
-.book .cv img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain;filter:drop-shadow(0 14px 18px rgba(80,40,45,.22));transition:transform .6s var(--ease)}
-.book:hover .cv,.book:focus-visible .cv{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(126,79,88,.55)}
-.book:hover .cv img{transform:scale(1.03)}
-.book:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
-.book .peek{position:absolute;left:50%;bottom:16px;transform:translate(-50%,10px);opacity:0;background:var(--card);color:var(--rose);font-size:13px;padding:8px 16px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(0,0,0,.3);transition:opacity .4s,transform .4s var(--ease);white-space:nowrap}
-.book:hover .peek,.book:focus-visible .peek{opacity:1;transform:translate(-50%,0)}
-.fake{width:78%;aspect-ratio:2/3;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px;text-align:center;position:relative;box-shadow:0 14px 22px -10px rgba(80,40,45,.35)}
-.fake::after{content:"";position:absolute;inset:7px;border:1px solid rgba(243,217,184,.8)}
-.fake b{font:500 24px/1.05 "Cormorant Garamond",serif}
-.fake i{font:italic 14px/1.2 "Cormorant Garamond",serif;opacity:.9}
-.tag{position:absolute;top:14px;left:14px;background:var(--gold);color:#3B2E2E;font-size:12px;padding:4px 12px;border-radius:999px;z-index:1}
-.book .yr{font-size:13px;color:var(--rose)}
-.book h3{font-size:24px;transition:color .3s}
-.book:hover h3{color:var(--rose)}
-.book .sub{font:italic 16px/1.3 "Cormorant Garamond",serif;color:var(--soft);margin:4px 0 0}
-.section-sub{margin-top:84px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.section-sub .grid{margin:0;grid-template-columns:minmax(0,260px)}
-
-/* modal */
-dialog{border:0;padding:0;max-width:min(940px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 40px 90px -30px rgba(60,30,35,.55)}
-dialog::backdrop{background:rgba(59,46,46,.45);backdrop-filter:blur(4px)}
-dialog[open]{animation:pop .5s var(--ease)}
-dialog[open]::backdrop{animation:fade .4s ease}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
-@keyframes fade{from{opacity:0}}
-.dlg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.dlg .cvbig{background:linear-gradient(160deg,#fff,var(--blush));display:grid;place-items:center;padding:36px}
-.dlg .cvbig img{max-height:440px;width:auto;filter:drop-shadow(0 20px 24px rgba(80,40,45,.25))}
-.dlg .cvbig .fake{width:220px}
-.dlg .txt{padding:clamp(28px,4vw,48px);max-height:86vh;overflow:auto}
-.dlg .txt h3{font-size:clamp(32px,4vw,42px);color:var(--rose)}
-.dlg .meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
-.dlg .meta span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--soft)}
-.dlg .txt p{font-size:16px;color:var(--soft)}
-#close,.rdclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1;color:var(--ink);transition:transform .3s var(--ease)}
-#close:hover,.rdclose:hover{transform:rotate(90deg)}
-
-/* mediunidade */
-.med{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
-.steps{list-style:none;padding:0;margin:0;position:relative}
-.steps::before{content:"";position:absolute;left:24px;top:24px;bottom:24px;width:1px;background:var(--line)}
-.steps li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:28px;position:relative}
-.steps span{width:50px;height:50px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:500 20px "Cormorant Garamond",serif;color:var(--rose);background:var(--bg);transition:background .5s,color .5s}
-.steps li.in span{background:var(--rose);color:#fff;border-color:var(--rose)}
-.steps h3{font-size:23px;margin:10px 0 4px}
-.steps p{font-size:16px;color:var(--soft);margin:0}
-blockquote{margin:32px 0 0;padding:26px 28px;border-left:1px solid var(--gold);font:italic 22px/1.45 "Cormorant Garamond",serif;color:var(--rose);background:var(--card)}
-
-
-/* estudos */
-.study{background:var(--card)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:40px 0 36px;border-bottom:1px solid var(--line);position:relative}
-.tabs button{all:unset;cursor:pointer;padding:14px 18px;font-size:16px;color:var(--soft);transition:color .3s;position:relative}
-.tabs button[aria-selected=true]{color:var(--rose)}
-.tabs button:focus-visible{outline:2px solid var(--gold)}
-#ink{position:absolute;bottom:-1px;height:2px;background:var(--rose);transition:left .45s var(--ease),width .45s var(--ease)}
-.panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(18px,2.5vw,28px)}
-.panel[hidden]{display:none!important}
-.panel.show>*{animation:pop .6s var(--ease) both}
-.panel.show>*:nth-child(2){animation-delay:.07s}.panel.show>*:nth-child(3){animation-delay:.14s}.panel.show>*:nth-child(4){animation-delay:.21s}.panel.show>*:nth-child(5){animation-delay:.28s}.panel.show>*:nth-child(6){animation-delay:.35s}
-.post{background:var(--bg);border:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column;gap:10px;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s}
-.post:hover{transform:translateY(-6px);box-shadow:0 26px 44px -30px rgba(126,79,88,.55);border-color:var(--gold)}
-.post .k{font-size:13px;color:var(--rose);display:flex;gap:10px;align-items:center}
-.post .k em{font-style:normal;background:var(--blush);padding:2px 10px;border-radius:999px}
-.post h3{font-size:25px}
-.post p{font-size:15px;color:var(--soft);margin:0;flex:1}
-.post .more{font-size:14px;color:var(--rose);display:flex;gap:8px;align-items:center}
-.media{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start}
-.play{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--rose);transition:background .4s,color .4s,transform .4s var(--ease)}
-.post:hover .play{background:var(--rose);color:#fff;transform:scale(1.06)}
-.play svg{width:20px;height:20px;margin-left:3px}
-.refbook{border-left:3px solid var(--rose2)}
-.refbook .yr{font:italic 16px "Cormorant Garamond",serif;color:var(--soft)}
-.soon{margin-top:28px;font-size:14px;color:var(--soft);font-style:italic}
-
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.chips button{all:unset;cursor:pointer;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:15px;color:var(--soft);transition:background .35s,color .35s,border-color .35s}
-.chips button:hover{border-color:var(--rose2);color:var(--rose)}
-.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
-.chips button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(18px,2.5vw,28px)}
-.theme{background:var(--bg);border:1px solid var(--line);padding:28px 26px;animation:pop .5s var(--ease) both}
-.theme h3{font-size:26px;color:var(--rose)}
-.theme .for{font-size:15px;color:var(--soft);margin:6px 0 16px}
-.theme ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.theme li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:15px}
-.theme li::before{content:"";width:10px;height:1px;background:var(--gold);margin-top:13px}
-.theme li b{font:500 18px "Cormorant Garamond",serif}
-.theme li span{display:block;color:var(--soft);font-size:14px}
-.theme .tip{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font:italic 16px "Cormorant Garamond",serif;color:var(--rose)}
-
-/* lançamentos */
-.launch{background:var(--card);padding:clamp(56px,8vw,96px) 0}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(18px,3vw,32px);margin-top:36px}
-.lcard{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;padding:28px;background:linear-gradient(135deg,#FFF,var(--blush));border:1px solid var(--line);overflow:hidden}
-.lcard .fake{width:120px}
-.lcard .st{display:inline-block;font-size:12px;background:var(--gold);color:#3B2E2E;border-radius:999px;padding:3px 12px;margin-bottom:10px}
-.lcard h3{font-size:28px}
-.lcard p{font-size:15px;color:var(--soft);margin:8px 0 0}
-.notify{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;align-items:center}
-.notify input{font:16px Jost,sans-serif;min-height:50px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);flex:1 1 240px;max-width:380px}
-.notify input:focus{outline:none;border-color:var(--gold)}
-.msgok{display:none;font-size:14px;color:var(--rose);flex-basis:100%}
-/* linha do tempo */
-.tl{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 4px 20px;margin-top:20px;scrollbar-width:thin}
-.tl article{flex:0 0 clamp(220px,24vw,260px);scroll-snap-align:start;position:relative;padding:40px 22px 0 0}
-.tl article::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:var(--line)}
-.tl article::after{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);transition:background .4s}
-.tl article:hover::after{background:var(--rose)}
-.tl .when{font:500 24px "Cormorant Garamond",serif;color:var(--rose)}
-.tl h3{font-size:21px;margin:6px 0}
-.tl p{font-size:14px;color:var(--soft);margin:0}
-.tl button{all:unset;cursor:pointer;font-size:13px;color:var(--rose);margin-top:10px;display:inline-block;border-bottom:1px solid var(--line)}
-.tlnav{display:flex;gap:10px;justify-content:flex-end}
-.tlnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--rose);font-size:18px;transition:background .3s,color .3s}
-.tlnav button:hover{background:var(--rose);color:#fff}
-/* página do livro */
-.dlg .block{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-.dlg .block h4{font:500 22px "Cormorant Garamond",serif;color:var(--rose);margin:0 0 6px}
-.dlg .block p{font-size:15px}
-/* trilhas */
-.trail{background:var(--bg);border:1px solid var(--line);padding:28px 26px}
-.trail h3{font-size:26px;color:var(--rose)}
-.trail .for{font-size:15px;color:var(--soft);margin:6px 0 18px}
-.trail ol{list-style:none;counter-reset:t;padding:0;margin:0;display:grid;gap:14px}
-.trail li{counter-increment:t;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;font-size:15px}
-.trail li::before{content:counter(t);width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:500 17px "Cormorant Garamond",serif;color:var(--rose)}
-.trail li b{font-weight:500}
-.trail li span{display:block;color:var(--soft);font-size:14px}
-/* faq */
-.faq{margin-top:clamp(64px,9vw,100px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
-details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;position:relative;font:500 22px/1.25 "Cormorant Garamond",serif;transition:color .3s}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:16px;font:300 28px Jost,sans-serif;color:var(--rose);transition:transform .4s var(--ease)}
-details[open] summary::after{transform:rotate(45deg)}
-summary:hover{color:var(--rose)}
-details .ans{padding:0 0 22px;color:var(--soft);font-size:16px;animation:pop .45s var(--ease)}
-details .ans q{display:block;font:italic 19px/1.45 "Cormorant Garamond",serif;color:var(--rose);margin:10px 0;quotes:"“" "”"}
-details .ans small{font-size:13px;color:var(--soft)}
-/* mensagem da semana */
-.week{background:linear-gradient(var(--blush),var(--bg));text-align:center}
-.week blockquote{all:unset;display:block;max-width:820px;margin:20px auto 12px;font:italic 400 clamp(28px,4vw,44px)/1.25 "Cormorant Garamond",serif;color:var(--ink)}
-.week cite{font-style:normal;font-size:14px;color:var(--soft)}
-.week .notify{justify-content:center}
-.week .eyebrow{justify-content:center}
-.week .eyebrow::after{content:"";width:28px;height:1px;background:var(--gold)}
-/* agenda, imprensa, cartas */
-.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,32px);margin-top:44px}
-.empty{border:1px dashed var(--rose2);padding:32px 28px;background:var(--card);display:flex;flex-direction:column;gap:12px}
-.empty h3{font-size:27px;color:var(--rose)}
-.empty p{font-size:15px;color:var(--soft);margin:0;flex:1}
-.empty .ico{width:52px;height:52px;border-radius:50%;background:var(--blush);display:grid;place-items:center;color:var(--rose)}
-.empty .ico svg{width:24px;height:24px}
-@media(max-width:860px){.faq,.agrid{grid-template-columns:minmax(0,1fr)}.lcard{grid-template-columns:90px minmax(0,1fr)}.lcard .fake{width:90px}}
-/* contato */
-.contact{background:linear-gradient(135deg,var(--band),var(--deep));color:#fff;overflow:hidden}
-.contact::after{content:"";position:absolute;width:640px;height:640px;left:-240px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,220,.22),transparent 65%);pointer-events:none}
-.contact h2{color:#fff}
-.contact .lede{color:#FFF1EE}
-.contact .eyebrow{color:#F3D9B8}
-.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);position:relative;z-index:1}
-.ways{display:grid;gap:0;margin-top:30px}
-.ways div{border-top:1px solid rgba(201,169,110,.5);padding:14px 0;display:flex;gap:14px;align-items:center;font-size:16px}
-.ways div::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
-#form{display:grid;gap:18px;background:rgba(255,255,255,.07);border:1px solid rgba(201,169,110,.45);padding:clamp(22px,4vw,40px)}
-.f{position:relative}
-.f input,.f textarea,.f select{font:16px Jost,sans-serif;width:100%;padding:22px 14px 8px;min-height:56px;border:0;border-bottom:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:0;transition:border-color .3s}
-.f select{padding-top:22px;appearance:none;cursor:pointer}
-.f select option{color:#3B2E2E}
-.f textarea{min-height:130px;resize:vertical}
-.f label{position:absolute;left:14px;top:17px;font-size:16px;color:#F6DCDC;pointer-events:none;transition:transform .3s var(--ease),font-size .3s,color .3s;transform-origin:left}
-.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--gold)}
-.f input:focus+label,.f input:not(:placeholder-shown)+label,.f textarea:focus+label,.f textarea:not(:placeholder-shown)+label,.f.sel label{transform:translateY(-12px);font-size:12px;color:#F3D9B8}
-.f .bar{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s var(--ease)}
-.f :focus~.bar{transform:none}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-#form .btn{color:#fff;justify-self:start}
-#form .btn.busy{pointer-events:none;opacity:.8}
-#ok{display:none;border:1px solid var(--gold);padding:16px 18px;font-size:15px;animation:pop .5s var(--ease)}
-
-/* footer */
-footer{padding:56px 0 40px;background:var(--bg)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-footer nav{flex-wrap:wrap}
-footer small{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:var(--soft);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-#top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--rose);cursor:pointer;font-size:18px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s,transform .4s var(--ease);z-index:15;box-shadow:0 10px 24px -14px rgba(126,79,88,.6)}
-#top.show{opacity:1;transform:none;pointer-events:auto}
-
-@media(max-width:860px){
- .hero .wrap,.about,.med,.cgrid,.liz,.dlg,.section-sub{grid-template-columns:minmax(0,1fr)}
- .hero{padding-top:100px;min-height:auto}
- .heroimg{max-width:460px}.heroimg figcaption{left:12px}
- .photo{max-width:440px;margin-left:18px}
- #menu{display:block}
- header nav{position:fixed;inset:64px 0 auto;flex-direction:column;background:rgba(252,249,246,.97);backdrop-filter:blur(12px);padding:12px 20px 24px;box-shadow:0 20px 30px -20px rgba(0,0,0,.2);clip-path:inset(0 0 100% 0);transition:clip-path .5s var(--ease)}
- body.open header nav{clip-path:inset(0)}
- header nav a{font-size:20px;font-family:"Cormorant Garamond",serif;padding:12px 4px}
- header,header.solid{background:rgba(252,249,246,.97);backdrop-filter:none}
- header .wrap,header.solid .wrap{height:64px}
- .dlg .cvbig img{max-height:300px}
- footer .wrap{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}.facts b{font-size:32px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.book h3{font-size:20px}}
-
-/* ===== celular ===== */
-#tabbar{display:none}
-.sheetbar{display:none}
-@media(max-width:860px){
- section{padding:64px 0}
- .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
- h2{font-size:clamp(34px,9vw,42px)}
- .lede{font-size:17px}
- body{font-size:16px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- /* hero: foto primeiro */
- .hero{padding:84px 0 48px;min-height:auto}
- .hero .wrap{gap:26px}
- .heroimg{order:-1;max-width:none;margin:0 -20px}
- .heroimg .frame{aspect-ratio:auto;height:min(58svh,520px);border-radius:0}
- .heroimg img{height:118%}
- .heroimg::after{inset:10px}
- .heroimg figcaption{left:auto;right:16px;bottom:18px;padding:12px 18px;font-size:16px}
- .heroimg figcaption b{font-size:28px}
- .hero h1{font-size:clamp(40px,11.5vw,52px)}
- .hero .eyebrow{margin-top:10px}
- .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
- .actions .btn{justify-content:center;padding:0 14px}
- .scrollcue{display:none}
- /* menu em tela cheia */
- header nav{inset:0;height:100svh;justify-content:center;padding:80px 32px calc(100px + env(safe-area-inset-bottom));gap:4px;background:rgba(252,249,246,.98);clip-path:circle(0 at calc(100% - 43px) 32px);transition:clip-path .6s var(--ease);box-shadow:none;z-index:-1}
- body.open header nav{clip-path:circle(150% at calc(100% - 43px) 32px)}
- header nav a{font-size:36px;padding:10px 0;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s var(--ease),color .3s}
- header nav a::after{display:none}
- body.open header nav a{opacity:1;transform:none}
- body.open header nav a:nth-child(2){transition-delay:.05s}body.open header nav a:nth-child(3){transition-delay:.1s}body.open header nav a:nth-child(4){transition-delay:.15s}body.open header nav a:nth-child(5){transition-delay:.2s}body.open header nav a:nth-child(6){transition-delay:.25s}
- body.open{overflow:hidden}
- /* sobre */
- .photo{margin:0 0 0 14px}
- .photo .frame{aspect-ratio:1/1}
- .facts{gap:8px}
- .liz{padding:34px 26px}
- .liz .mark{font-size:84px}
- /* livros */
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:32px}
- .book .cv{padding:12px}
- .book .cv img{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
- .book h3{font-size:19px}
- .book .sub{font-size:14px}
- .fake b{font-size:clamp(15px,4.6vw,22px)}
- .fake i{font-size:12px}
- .section-sub{margin-top:56px}
- .section-sub .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .lcard{padding:20px;gap:18px}
- .lcard h3{font-size:24px}
- .notify .btn{width:100%;justify-content:center}
- .notify input{max-width:none}
- /* janela do livro vira folha que sobe */
- dialog{max-width:100vw;width:100vw;max-height:92svh;margin:auto 0 0;border-radius:22px 22px 0 0;overflow:hidden}
- dialog[open]{animation:sheet .5s var(--ease)}
- .sheetbar{display:block;position:sticky;top:0;height:26px;z-index:3;background:linear-gradient(var(--bg),transparent);touch-action:none}
- .sheetbar::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;border-radius:9px;background:rgba(59,46,46,.22);transform:translateX(-50%)}
- .dlg{max-height:calc(92svh - 26px);overflow:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
- .dlg .cvbig{padding:8px 24px 24px}
- .dlg .cvbig img{max-height:260px}
- .dlg .cvbig .fake{width:150px}
- .dlg .txt{max-height:none;overflow:visible;padding:4px 22px 32px}
- .dlg .txt .btn{width:100%;justify-content:center}
- #close,.rdclose{top:10px;right:12px;z-index:4}
- /* abas e filtros deslizam de lado */
- .tabs,.chips{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px}
- .tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
- .tabs button,.chips button{flex:none;scroll-snap-align:start;white-space:nowrap}
- .tabs{margin-top:28px;margin-bottom:26px}
- .tl{margin:10px -20px 0;padding:34px 20px 16px;scroll-padding:0 20px}
- .tl article{flex-basis:72vw}
- .tlnav{display:none}
- .faq{margin-top:64px}
- summary{font-size:20px}
- .agrid{gap:14px}
- .empty{padding:26px 22px}
- /* barra de navegação inferior */
- #tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:18;background:rgba(252,249,246,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));transition:transform .4s var(--ease)}
- #tabbar.hide{transform:translateY(110%)}
- #tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;text-decoration:none;font-size:11.5px;color:var(--soft);border-radius:14px;transition:color .3s,background .3s}
- #tabbar a svg{width:22px;height:22px;transition:transform .35s var(--ease)}
- #tabbar a.on{color:var(--rose)}
- #tabbar a.on svg{transform:translateY(-2px)}
- #tabbar a:active{background:var(--blush)}
- #top{display:none}
- #form .btn{width:100%;justify-content:center}
- footer{padding-bottom:28px}
-}
-@keyframes sheet{from{transform:translateY(100%)}}
-@media(hover:none){
- .book .peek{opacity:1;transform:translate(-50%,0);font-size:12px;padding:6px 12px;bottom:10px}
- .book:active .cv{transform:scale(.97)}
- .post:active,.theme:active,.trail:active{transform:scale(.985)}
- .post:hover{transform:none;box-shadow:none}
- .btn:hover::before{transform:translateY(101%)}
- .btn.fill:hover{color:#fff}
- .btn:not(.fill):hover{color:inherit}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.hero .up,.hero h1 .ln span{opacity:1;transform:none}.heroimg{clip-path:none}.rv .rule,.rule.rv{transform:none}}
-/* painel: conteúdo vindo de dados/*.json */
-.post.open{cursor:pointer}
-.post .ph{margin:-28px -26px 6px;aspect-ratio:16/9;overflow:hidden;background:var(--blush)}
-.post .ph img{width:100%;height:100%;object-fit:cover}
-.alist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;flex:1}
-.alist li{border-top:1px solid var(--line);padding-top:12px}
-.alist li:first-child{border-top:0;padding-top:0}
-.alist .dt{font-size:13px;color:var(--rose);letter-spacing:.04em}
-.alist b{display:block;font:500 21px/1.2 "Cormorant Garamond",serif;color:var(--ink);margin:2px 0}
-.alist span,.alist p{font-size:14px;color:var(--soft);margin:0}
-.alist a{color:var(--rose)}
-.alist q{font:italic 18px/1.4 "Cormorant Garamond",serif;color:var(--ink);display:block}
-.alist q::before,.alist q::after{content:none}
-.rdlg .txt{padding:clamp(28px,5vw,56px);max-height:86vh;overflow:auto}
-.rdlg h3{font-size:clamp(32px,4vw,44px);color:var(--rose);margin:4px 0 18px}
-.rdlg .body{font-size:17px;line-height:1.75;color:var(--ink)}
-.rdlg .body p{margin:0 0 1em}
-.rdlg .body img{max-width:100%;height:auto;margin:10px 0}
-.rdlg .body h2,.rdlg .body h3{font-size:26px;color:var(--rose);margin:1.4em 0 .4em}
-.rdlg .body blockquote{border-left:3px solid var(--gold);margin:1em 0;padding:.2em 0 .2em 1em;font:italic 20px/1.5 "Cormorant Garamond",serif}
-.rdlg .hero-ph{width:100%;max-height:360px;object-fit:cover;margin-bottom:22px}
-.rdlg .vid{position:relative;aspect-ratio:16/9;background:#000;margin-bottom:22px}
-.rdlg .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(max-width:700px){.rdlg .txt{max-height:calc(92svh - 26px);overflow:auto;overscroll-behavior:contain;padding:4px 22px 36px}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Mônica Dabus", "description": "Médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP). Psicografou os romances do Espírito Liz.", "url": "https://monicadabus.github.io/site-monica-dabus/", "image": "https://monicadabus.github.io/site-monica-dabus/img/monica-sobre.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Bauru", "addressRegion": "SP", "addressCountry": "BR"}}</script>
 </head>
 <body>
-<div id="progress"></div>
-<header id="hdr"><div class="wrap">
-  <a class="logo" href="#inicio">Mônica Dabus<span>médium psicógrafa</span></a>
-  <nav id="nav" aria-label="Seções">
-    <a href="#sobre">Sobre</a><a href="#livros">Livros</a><a href="#mediunidade">Mediunidade</a><a href="#estudos">Estudos</a><a href="#agenda">Agenda</a><a href="#contato">Contato</a>
-  </nav>
-  <button id="menu" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><div class="wrap">
+ <a class="logo" href="index.html"><b>Mônica Dabus</b><span>médium psicógrafa</span></a>
+ <nav class="menu" aria-label="Principal"><a href="livros/index.html">Livros</a><a href="sobre/index.html">A Mônica e a Liz</a><a href="estudar/index.html">Estudar</a><a href="contato/index.html">Contato</a></nav>
 </div></header>
+<main id="conteudo">
 
-<section class="hero" id="inicio"><div class="wrap">
-  <div>
-    <p class="eyebrow up">Romances espíritas históricos pelo Espírito Liz</p>
-    <h1><span class="ln"><span>Histórias que</span></span><span class="ln"><span>atravessam <em>o tempo</em></span></span><span class="ln"><span>para falar à alma</span></span></h1>
-    <hr class="rule up d1" style="transform:none">
-    <p class="lede up d1">Da Grécia dos deuses ao Egito dos faraós, cada romance psicografado por Mônica Dabus convida a olhar a vida pela lente da imortalidade, do amor e da reencarnação.</p>
-    <div class="actions up d2">
-      <a class="btn fill" href="#livros">Conhecer os livros <span class="arr">→</span></a>
-      <a class="btn" href="#contato">Falar com a Mônica</a>
-    </div>
-  </div>
-  <figure class="heroimg">
-    <div class="frame"><img id="heroimg" src="img/monica-contato.jpg" alt="Mônica Dabus sorrindo, sentada ao lado de uma pilha com os livros da Liz"></div>
-    <figcaption class="up d3"><b>8 livros</b>publicados pela Editora CEAC</figcaption>
-  </figure>
-</div><span class="scrollcue" aria-hidden="true"></span></section>
-
-<section id="sobre"><div class="wrap">
-  <div class="about">
-    <figure class="photo rv"><div class="frame"><img src="img/monica-sobre.jpg" alt="Mônica Dabus segurando o livro O Sol da Verdade" loading="lazy"></div></figure>
-    <div class="rv" style="--d:.15s">
-      <p class="eyebrow">Sobre</p>
-      <h2>Mônica Dabus</h2>
-      <hr class="rule">
-      <p class="lede">Médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP), onde se dedica ao estudo da Doutrina Espírita, ao passe e ao atendimento fraterno.</p>
-      <p>Há mais de uma década ela recebe os romances históricos do Espírito Liz. Para dar vida a cada obra, viaja aos lugares onde as histórias se passam, da Grécia ao Egito, da França à China, e caminha pelas ruas, templos e paisagens que inspiram as páginas.</p>
-      <p>É também autora de <em>Fragmentos da minha mediunidade</em>, em que conta, com simplicidade, como a mediunidade se desenvolveu em sua vida.</p>
-      <div class="facts">
-        <div><b data-count="2013">2013</b><span>primeiro romance</span></div>
-        <div><b data-count="7">7</b><span>romances da Liz</span></div>
-        <div><b data-count="8">8</b><span>livros publicados</span></div>
-      </div>
-      <p class="note">Texto de apresentação provisório, para a Mônica revisar.</p>
-    </div>
-  </div>
-  <div class="liz rv">
-    <div class="mark" aria-hidden="true">Liz</div>
-    <div>
-      <h3>A autora espiritual</h3>
-      <p>Liz é o Espírito que assina os romances. Por meio da psicografia, ela conduz o leitor a diferentes épocas e civilizações, mostrando que a alma é imortal e que cada existência é uma oportunidade de aprender a amar.</p>
-      <p>Suas histórias unem pesquisa histórica, emoção e os princípios da Codificação de Allan Kardec, publicadas pela Editora CEAC.</p>
-    </div>
-  </div>
+<section class="hero"><div class="wrap split">
+ <div class="fade">
+  <span class="label">Romances espíritas históricos pelo Espírito Liz</span>
+  <h1>Histórias que atravessam <em>o tempo</em> para falar à alma</h1>
+  <p class="lede">Da Grécia dos deuses ao Brasil Imperial, cada romance psicografado por Mônica Dabus convida a olhar a vida pela lente da imortalidade, do amor e da reencarnação.</p>
+  <div class="actions"><a class="btn" href="livros/index.html">Conhecer os livros</a><a class="btn ghost" href="sobre/index.html">Quem é a Mônica</a></div>
+ </div>
+ <figure class="fade d2"><img src="img/monica-contato.jpg" alt="Mônica Dabus sorrindo, sentada ao lado de uma pilha com os livros da Liz" width="1100" height="733" fetchpriority="high"><figcaption>Mônica Dabus com os romances da Liz, publicados pela Editora CEAC.</figcaption></figure>
 </div></section>
 
-<section class="launch" id="lancamentos"><div class="wrap">
-  <div class="rv"><p class="eyebrow">Próximos lançamentos</p><h2>Novas obras a caminho</h2><hr class="rule"></div>
-  <div class="lgrid">
-    <article class="lcard rv"><div class="fake" style="--c:#C7979C"><b style="font-size:17px">O Príncipe e o Profeta</b></div><div><span class="st">Em breve</span><h3>O Príncipe e o Profeta</h3><p>A jornada espiritual de Ramsés e Moisés, dois destinos entrelaçados no Egito dos faraós. Pela Editora CEAC.</p></div></article>
-    <article class="lcard rv" style="--d:.1s"><div class="fake" style="--c:#B5857A"><b style="font-size:17px">Ecos do Rio Li</b></div><div><span class="st">Em preparação</span><h3>Ecos do Rio Li</h3><p>Um novo romance da Liz ambientado na China, entre a cultura milenar e as vidas passadas de seus personagens.</p></div></article>
-  </div>
-  <form class="notify rv" id="nf1" novalidate><input id="nf1mail" type="email" placeholder="Seu e-mail para ser avisado" aria-label="Seu e-mail para ser avisado dos lançamentos" autocomplete="email" required><button class="btn fill" type="submit">Quero ser avisado <span class="arr">→</span></button><span class="msgok" role="status">Obrigada! Esta é uma prévia: o aviso por e-mail será ativado em breve. Nada foi enviado.</span></form>
+<section class="sec tight paper" aria-labelledby="portas"><div class="wrap">
+ <div class="head"><h2 id="portas">Por onde você quer começar?</h2></div>
+ <ul class="doors">
+  <li><a href="estudar/index.html#perda"><b>Estou passando por uma perda</b><span>Leituras de consolo e um lugar para ser ouvido.</span></a></li>
+  <li><a href="sobre/index.html#mediunidade"><b>Quero entender a mediunidade</b><span>O que é a psicografia, explicado à luz de Kardec.</span></a></li>
+  <li><a href="estudar/index.html#trilhas"><b>Quero começar a estudar o Espiritismo</b><span>Caminhos de leitura, perguntas frequentes e palestras.</span></a></li>
+  <li><a href="livros/index.html"><b>Quero conhecer os romances da Liz</b><span>Oito livros, da Grécia antiga ao Brasil Imperial.</span></a></li>
+ </ul>
 </div></section>
 
-<section class="books-band" id="livros"><div class="wrap">
-  <div class="bookhead rv">
-    <div>
-      <p class="eyebrow">Obras</p>
-      <h2>Os livros da Liz</h2>
-      <hr class="rule">
-      <p class="lede">Romances psicografados por Mônica Dabus e publicados pela Editora CEAC. Clique em um livro para ler a sinopse completa.</p>
-    </div>
-  </div>
-  <div class="grid" id="romances"></div>
-  <div class="section-sub">
-    <div class="rv"><p class="eyebrow">Da própria Mônica</p><h3 style="font-size:clamp(30px,4vw,40px)">Um relato sobre a mediunidade</h3></div>
-    <div class="grid" id="proprio"></div>
-  </div>
-  <p class="note">Grécia e Os Druidas estão esgotados nas lojas e podem ser encontrados em sebos. A capa de O Príncipe e o Profeta ainda é ilustrativa.</p>
+<section class="sec" aria-labelledby="ultimo"><div class="wrap feature">
+ <a href="livros/o-sol-da-verdade/index.html" aria-hidden="true" tabindex="-1"><span class="cover"><img src="img/capa-sol.jpg" alt="Capa do livro O Sol da Verdade" width="600" height="900" loading=lazy></span></a>
+ <div>
+  <span class="label">Romance mais recente · 2025</span>
+  <h2 id="ultimo">O Sol da Verdade</h2>
+  <p class="muted" style="font-style:italic;font-size:20px;margin-top:-6px">um romance no tempo de Jan Hus</p>
+  <p>Na Praga do início do século XV, um pequeno grupo se reúne na casa de Elizabeth e Manuel para estudar o Evangelho com Jan Hus, o pregador que encanta multidões na Capela de Belém. Entre eles está Helena, jovem humilde que guarda um segredo: vê e ouve os Espíritos. O núcleo protege antigos manuscritos chamados &quot;O Sol da…</p>
+  <div class="actions"><a class="btn" href="livros/o-sol-da-verdade/index.html">Ler sobre o livro</a><a class="btn ghost" href="https://www.candeia.com/sol-da-verdade" target="_blank" rel="noopener">Comprar na Candeia</a></div>
+ </div>
 </div></section>
 
-<section id="tempo"><div class="wrap">
-  <div class="bookhead rv"><div><p class="eyebrow">Linha do tempo</p><h2>Uma família de Espíritos através dos séculos</h2><hr class="rule"><p class="lede">Os romances da Liz acompanham Espíritos que se reencontram em diferentes épocas para aprender, reparar e amar. Percorra as histórias na ordem em que aconteceram.</p></div>
-  <div class="tlnav"><button id="tlp" aria-label="Voltar na linha do tempo">←</button><button id="tln" aria-label="Avançar na linha do tempo">→</button></div></div>
-  <div class="tl" id="tl" tabindex="0" aria-label="Linha do tempo das obras"></div>
+<section class="sec tight" aria-labelledby="todos"><div class="wrap">
+ <div class="head"><h2 id="todos">Os livros da Liz</h2><p class="lede">Romances psicografados por Mônica Dabus, publicados pela Editora CEAC.</p></div>
+ <ul class="shelf"><li><a href="livros/grecia/index.html"><span class="cover"><span class="flag">esgotado</span><img src="img/capa-grecia.jpg" alt="Capa do livro Grécia" width="600" height="900" loading=lazy></span><span class="yr">2013</span><h3>Grécia</h3><span class="sub">um romance no tempo dos deuses</span></a></li><li><a href="livros/franca/index.html"><span class="cover"><img src="img/capa-franca.jpg" alt="Capa do livro França" width="600" height="900" loading=lazy></span><span class="yr">2014</span><h3>França</h3><span class="sub">um romance no tempo dos cátaros</span></a></li><li><a href="livros/os-druidas/index.html"><span class="cover"><span class="flag">esgotado</span><img src="img/capa-druidas.jpg" alt="Capa do livro Os Druidas" width="600" height="900" loading=lazy></span><span class="yr">2015</span><h3>Os Druidas</h3><span class="sub">no limiar da era cristã</span></a></li><li><a href="livros/lacos-de-amor/index.html"><span class="cover"><img src="img/capa-lacos.jpg" alt="Capa do livro Laços de Amor" width="600" height="900" loading=lazy></span><span class="yr">2017</span><h3>Laços de Amor</h3><span class="sub">um romance no Principado de Kiev</span></a></li><li><a href="livros/os-misterios-sagrados-do-amor/index.html"><span class="cover"><img src="img/capa-misterios.jpg" alt="Capa do livro Os Mistérios Sagrados do Amor" width="600" height="900" loading=lazy></span><span class="yr">2018</span><h3>Os Mistérios Sagrados do Amor</h3><span class="sub">um romance no Egito antigo</span></a></li><li><a href="livros/janelas-do-infinito/index.html"><span class="cover"><img src="img/capa-janelas.jpg" alt="Capa do livro Janelas do Infinito" width="600" height="900" loading=lazy></span><span class="yr">2019</span><h3>Janelas do Infinito</h3><span class="sub">um romance no Brasil Imperial</span></a></li><li><a href="livros/o-sol-da-verdade/index.html"><span class="cover"><img src="img/capa-sol.jpg" alt="Capa do livro O Sol da Verdade" width="600" height="900" loading=lazy></span><span class="yr">2025</span><h3>O Sol da Verdade</h3><span class="sub">um romance no tempo de Jan Hus</span></a></li><li><a href="livros/o-principe-e-o-profeta/index.html"><span class="cover text"><b>O Príncipe e o Profeta</b><i>a jornada espiritual de Ramsés e Moisés</i></span><span class="yr">Em breve</span><h3>O Príncipe e o Profeta</h3><span class="sub">a jornada espiritual de Ramsés e Moisés</span></a></li><li><a href="livros/fragmentos-da-minha-mediunidade/index.html"><span class="cover"><img src="img/capa-fragmentos.jpg" alt="Capa do livro Fragmentos da Minha Mediunidade" width="600" height="900" loading=lazy></span><span class="yr">2022</span><h3>Fragmentos da Minha Mediunidade</h3><span class="sub">por Mônica Dabus</span></a></li></ul>
 </div></section>
 
-<dialog id="rd" class="rdlg" aria-labelledby="rdt"><div class="sheetbar" aria-hidden="true"></div>
-  <button class="rdclose" id="rdx" aria-label="Fechar">×</button>
-  <div class="txt"><div id="rdm"></div><p class="eyebrow" id="rdk"></p><h3 id="rdt"></h3><div class="body" id="rdb"></div></div>
-</dialog>
-<dialog id="dlg" aria-labelledby="dt"><div class="sheetbar" id="grab" aria-hidden="true"></div>
-  <button id="close" aria-label="Fechar">×</button>
-  <div class="dlg"><div class="cvbig" id="dcv"></div><div class="txt"><p class="eyebrow" id="dy"></p><h3 id="dt"></h3><p style="font:italic 19px 'Cormorant Garamond',serif;color:var(--soft);margin:6px 0 0" id="ds"></p><div class="meta" id="dm"></div><p id="dd"></p><div id="db" style="margin-top:22px"></div><div class="block"><h4>Por trás do livro</h4><p id="dbg"></p></div><div class="block"><h4>Leia um trecho</h4><p>As primeiras páginas do livro, para você conhecer o estilo da Liz antes de comprar. Em breve.</p></div></div></div>
-</dialog>
+<p class="orn" aria-hidden="true"><svg viewBox="0 0 84 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 8h30M54 8h30"/><path d="M42 2c-3 3-3 9 0 12 3-3 3-9 0-12z"/><circle cx="35" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="49" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></p>
 
-<section id="mediunidade"><div class="wrap">
-  <div class="med">
-    <div class="rv">
-      <p class="eyebrow">Mediunidade</p>
-      <h2>A psicografia</h2>
-      <hr class="rule">
-      <p class="lede">Para o Espiritismo, a mediunidade é uma faculdade natural do ser humano, que permite perceber a influência dos Espíritos e servir de intermediário para suas comunicações.</p>
-      <p>A psicografia é a forma de mediunidade em que o Espírito se comunica pela escrita, usando a mão do médium. Allan Kardec estudou esse fenômeno em <em>O Livro dos Médiuns</em>, mostrando que ele acontece segundo leis naturais, sem nada de sobrenatural ou milagroso.</p>
-      <p>O médium não é autor das ideias, mas também não é uma máquina: seu preparo, seu estudo e sua conduta moral influenciam a qualidade da comunicação. Por isso, a psicografia séria pede disciplina, humildade e estudo constante.</p>
-      <blockquote>“Toda pessoa que sente num grau qualquer a influência dos Espíritos é — por isso mesmo — um médium. Esta faculdade é inerente ao homem e, por conseguinte, não é um privilégio exclusivo.”<br><cite style="font:13px Jost,sans-serif;color:var(--soft);font-style:normal">Allan Kardec, O Livro dos Médiuns, item 159</cite></blockquote>
-    </div>
-    <div>
-      <h3 class="rv" style="margin-bottom:30px;color:var(--rose);font-size:30px">Como o trabalho acontece</h3>
-      <ol class="steps" id="steps">
-        <li class="rv"><span>I</span><div><h3>Preparação</h3><p>Prece, harmonização e um ambiente sereno abrem cada momento de escrita.</p></div></li>
-        <li class="rv"><span>II</span><div><h3>A escrita</h3><p>Liz transmite a narrativa e Mônica escreve, em sessões regulares, ao longo de meses.</p></div></li>
-        <li class="rv"><span>III</span><div><h3>Pesquisa e viagem</h3><p>Mônica visita os lugares das histórias e estuda a cultura de cada época.</p></div></li>
-        <li class="rv"><span>IV</span><div><h3>Revisão e estudo</h3><p>O texto é revisado com cuidado e confrontado com os princípios da Codificação.</p></div></li>
-        <li class="rv"><span>V</span><div><h3>Publicação</h3><p>A obra é editada pela Editora CEAC, levando a mensagem da Liz a novos leitores.</p></div></li>
-      </ol>
-      <p class="note">Etapas descritas de forma provisória, para a Mônica ajustar ao seu processo real.</p>
-    </div>
-  </div>
+<section class="sec tight" aria-labelledby="mon"><div class="wrap split">
+ <figure class="portrait" style="max-width:440px"><img src="img/monica-sobre.jpg" alt="Mônica Dabus segurando o livro O Sol da Verdade" width="1100" height="733" loading="lazy"></figure>
+ <div>
+  <h2 id="mon">A médium e a autora espiritual</h2>
+  <p>Mônica Dabus é médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP). Há mais de uma década recebe os romances do Espírito Liz, que conduzem o leitor por diferentes épocas para mostrar que a alma é imortal e que cada existência é uma oportunidade de aprender a amar.</p>
+  <p class="give">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p>
+  <div class="actions"><a class="more" href="sobre/index.html">Conhecer a Mônica e a Liz</a></div>
+ </div>
 </div></section>
 
-<section class="study" id="estudos"><div class="wrap">
-  <div class="rv">
-    <p class="eyebrow">Estudos</p>
-    <h2>Um espaço para estudar</h2>
-    <hr class="rule">
-    <p class="lede">Reflexões, palestras e leituras comentadas pela Mônica, para quem deseja aprofundar o estudo da Doutrina Espírita e caminhar com mais consciência.</p>
-  </div>
-  <div class="tabs rv" role="tablist" aria-label="Tipos de conteúdo">
-    <button role="tab" id="t-tri" aria-controls="p-tri" aria-selected="true">Trilhas de estudo</button>
-    <button role="tab" id="t-ref" aria-controls="p-ref" aria-selected="false" tabindex="-1">Reflexões</button>
-    <button role="tab" id="t-pal" aria-controls="p-pal" aria-selected="false" tabindex="-1">Palestras e áudios</button>
-    <button role="tab" id="t-tem" aria-controls="p-tem" aria-selected="false" tabindex="-1">Leituras por tema</button>
-    <button role="tab" id="t-liv" aria-controls="p-liv" aria-selected="false" tabindex="-1">Livros de referência</button>
-    <span id="ink"></span>
-  </div>
-  <div class="panel show" id="p-tri" role="tabpanel" aria-labelledby="t-tri"></div>
-  <div class="panel" id="p-ref" role="tabpanel" aria-labelledby="t-ref" hidden></div>
-  <div class="panel" id="p-pal" role="tabpanel" aria-labelledby="t-pal" hidden></div>
-  <div class="panel" id="p-tem" role="tabpanel" aria-labelledby="t-tem" hidden style="display:block"><div class="chips" id="chips"></div><div class="themes" id="themes"></div></div>
-  <div class="panel" id="p-liv" role="tabpanel" aria-labelledby="t-liv" hidden></div>
-  <p class="soon" id="soon">Conteúdos de exemplo, para mostrar como a seção vai ficar. Os textos, gravações e comentários reais da Mônica entram aqui.</p>
-  <div class="faq">
-    <div class="rv"><p class="eyebrow">Perguntas frequentes</p><h2>Dúvidas sobre mediunidade</h2><hr class="rule"><p class="lede">Respostas simples, com a indicação de onde o tema aparece nas obras de Allan Kardec, para quem quiser aprofundar.</p><p class="note">Citações da tradução de Ery Lopes, conferidas nas obras.</p></div>
-    <div class="rv" id="faq" style="--d:.1s"></div>
-  </div>
+<section class="sec paper" aria-labelledby="imp"><div class="wrap">
+ <div class="head"><h2 id="imp">Na imprensa</h2><p class="lede">Entrevistas e matérias sobre a Mônica e os livros da Liz.</p></div>
+ <ul class="list" id="imprensa"><li><span class="meta">Social Bauru · 2025</span><div><a class="t" href="https://www.socialbauru.com.br/2025/04/07/escritora-romance-espirita-suspense/" target="_blank" rel="noopener">Escritora lança romance espírita de suspense</a></div></li><li><span class="meta">Clube do Livro Emmanuel / Jornal Momento Espírita · 2022</span><div><a class="t" href="https://clubedolivroemmanuel.com.br/index.php/blog/autores/280-entrevista-com-monica-dabus-intercambio-com-o-mundo-espiritual" target="_blank" rel="noopener">Intercâmbio com o mundo espiritual</a></div></li><li><span class="meta">Jornal Momento Espírita · 2019</span><div><a class="t" href="https://ceac.org.br/jornais/2019%20-%20compress/12%20-%20JME%20dez%2019-min.pdf" target="_blank" rel="noopener">Mentores do CEAC e entrevista sobre Janelas do Infinito</a></div></li><li><span class="meta">Revista Atenção · 2019</span><div><a class="t" href="https://revistaatencao.com.br/janelas-do-infinito-um-romance-no-brasil-imperial/" target="_blank" rel="noopener">Janelas do Infinito – um romance no Brasil Imperial</a></div></li><li><span class="meta">JCNET · 2014</span><div><a class="t" href="https://sampi.net.br/bauru/noticias/2318879/cultura/2014/05/cristaos-contra-cristaos" target="_blank" rel="noopener">Cristãos contra cristãos</a></div></li></ul>
 </div></section>
 
-<section class="week" id="mensagem"><div class="wrap rv">
-  <p class="eyebrow">Mensagem da semana</p>
-  <blockquote id="msg-t">“Benevolência para com todos, indulgência para com as imperfeições alheias e perdão das ofensas.”</blockquote>
-  <cite id="msg-f">Allan Kardec, O Livro dos Espíritos, questão 886, sobre o verdadeiro sentido da caridade</cite>
-  <form class="notify" id="nf2" novalidate><input id="nf2mail" type="email" placeholder="Seu e-mail" aria-label="Seu e-mail para receber a mensagem da semana" autocomplete="email" required><button class="btn fill" type="submit">Receber toda semana <span class="arr">→</span></button><span class="msgok" role="status">Obrigada! Esta é uma prévia: o envio por e-mail será ativado em breve. Nada foi enviado.</span></form>
+<section class="sec blush center" aria-labelledby="msgh"><div class="wrap">
+ <h2 class="label" id="msgh" style="font-size:16px">Mensagem da semana</h2>
+ <p class="quote" id="msg-t">“Benevolência para com todos, indulgência para com as imperfeições alheias e perdão das ofensas.”</p>
+ <span class="cite" id="msg-f">Allan Kardec, O Livro dos Espíritos, questão 886, sobre o verdadeiro sentido da caridade</span>
 </div></section>
 
-<section id="agenda"><div class="wrap">
-  <div class="rv"><p class="eyebrow">Agenda e imprensa</p><h2>Encontros, entrevistas e cartas</h2><hr class="rule"><p class="lede">Palestras em centros espíritas, lançamentos, entrevistas e as palavras de quem foi tocado pelas obras.</p></div>
-  <div class="agrid">
-    <article class="empty rv" id="ag-ev"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Próximos eventos</h3><p>Nenhum evento agendado no momento. Lançamentos e palestras aparecem aqui assim que forem marcados.</p><a class="btn" href="#contato" data-subj="Convite para palestra">Convidar a Mônica</a></article>
-    <article class="empty rv" id="ag-im" style="--d:.08s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5h13v14H5a1 1 0 0 1-1-1z"/><path d="M17 8h3v10a1 1 0 0 1-1 1h-2M7 9h7M7 12h7M7 15h4"/></svg></span><h3>Imprensa</h3><p>Entrevistas, matérias e participações em programas e podcasts serão reunidas aqui.</p><a class="btn" href="#contato" data-subj="Mensagem para a Mônica">Contato para imprensa</a></article>
-    <article class="empty rv" id="ag-ca" style="--d:.16s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></span><h3>Cartas de leitores</h3><p>Algum livro da Liz tocou a sua vida? Escreva para a Mônica. Com a sua autorização, a sua carta pode aparecer aqui.</p><a class="btn" href="#contato" data-subj="Carta de leitor">Enviar minha carta</a></article>
-  </div>
+<section class="sec tight" aria-labelledby="novos"><div class="wrap">
+ <div class="split" style="align-items:start">
+  <div><h2 id="novos">Novas obras a caminho</h2></div>
+  <ul class="list">
+   <li><span class="meta">Em breve</span><div><a class="t" href="livros/o-principe-e-o-profeta/index.html">O Príncipe e o Profeta</a><p>A jornada espiritual de Ramsés e Moisés, dois destinos entrelaçados no Egito dos faraós.</p></div></li>
+   <li><span class="meta">Em preparação</span><div><b>Ecos do Rio Li</b><p>Um novo romance da Liz ambientado na China, entre a cultura milenar e as vidas passadas de seus personagens.</p></div></li>
+  </ul>
+ </div>
 </div></section>
 
-<section class="contact" id="contato"><div class="wrap">
-  <div class="cgrid">
-    <div class="rv">
-      <p class="eyebrow">Contato</p>
-      <h2>Fale com a Mônica</h2>
-      <hr class="rule">
-      <p class="lede">Envie sua mensagem, convide a Mônica para uma palestra ou peça informações sobre os livros.</p>
-      <div class="ways"><div>Palestras em centros espíritas e eventos</div><div>Pedidos de livros e lançamentos</div><div>Mensagens de leitores</div></div>
-    </div>
-    <form id="form" class="rv" style="--d:.15s" novalidate>
-      <div class="row">
-        <div class="f"><input id="nome" name="nome" autocomplete="name" placeholder=" " required><label for="nome">Seu nome</label><i class="bar"></i></div>
-        <div class="f"><input id="email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="email">Seu e-mail</label><i class="bar"></i></div>
-      </div>
-      <div class="f sel"><select id="assunto" name="assunto"><option>Mensagem para a Mônica</option><option>Convite para palestra</option><option>Pedido de livros</option><option>Carta de leitor</option></select><label for="assunto">Assunto</label><i class="bar"></i></div>
-      <div class="f"><textarea id="mensagem" name="mensagem" placeholder=" " required></textarea><label for="mensagem">Sua mensagem</label><i class="bar"></i></div>
-      <button class="btn" type="submit" id="send">Enviar mensagem <span class="arr">→</span></button>
-      <p id="ok" role="status">Obrigada! Esta é uma prévia: o envio será ativado quando definirmos o e-mail ou WhatsApp que receberá as mensagens. Nada foi enviado.</p>
-    </form>
-  </div>
+<section class="sec wine" aria-labelledby="fale"><div class="wrap split">
+ <div><h2 id="fale">Fale com a Mônica</h2><p class="lede">Convites para palestras em centros espíritas, mensagens de leitores e pedidos de livros.</p></div>
+ <div><a class="btn light" href="contato/index.html">Escrever para a Mônica</a></div>
 </div></section>
 
-<footer><div class="wrap">
-  <div><a class="logo" href="#inicio">Mônica Dabus<span>romances do Espírito Liz</span></a></div>
-  <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#livros">Livros</a><a href="#estudos">Estudos</a><a href="#agenda">Agenda</a><a href="#contato">Contato</a></nav>
-  <small><span>© 2026 Mônica Dabus · Editora CEAC · Bauru, SP</span><span>Livros à venda na Candeia</span></small>
+</main>
+<footer class="foot"><div class="wrap">
+ <div><a class="logo" href="index.html"><b>Mônica Dabus</b><span>romances do Espírito Liz</span></a>
+ <p style="margin:14px 0 0;max-width:46ch">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p></div>
+ <nav aria-label="Rodapé"><a href="livros/index.html">Livros</a><a href="sobre/index.html">A Mônica e a Liz</a><a href="estudar/index.html">Estudar</a><a href="contato/index.html">Contato</a></nav>
+ <small>© 2026 Mônica Dabus · Editora CEAC · Bauru, SP · Livros à venda na <a href="https://www.candeia.com/" target="_blank" rel="noopener">Candeia</a></small>
 </div></footer>
-<button id="top" aria-label="Voltar ao topo">↑</button>
-<nav id="tabbar" aria-label="Navegação rápida">
- <a href="#inicio" data-s="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</a>
- <a href="#livros" data-s="livros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg>Livros</a>
- <a href="#estudos" data-s="estudos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>Estudos</a>
- <a href="#contato" data-s="contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Contato</a>
-</nav>
-
-
-<script>
-{
-const C="https://www.candeia.com/",E="https://www.estantevirtual.com.br/busca?q=";
-const books=[
- {t:"Grécia",s:"um romance no tempo dos deuses",y:"2013",img:"grecia",lugar:"Corinto, Grécia antiga, por volta de 600 a.C.",d:"Na Corinto dos deuses, encruzilhada de povos e de saberes, a menina Melissa cresce ao lado de Alcino, o jovem escravo que se torna seu amigo inseparável. Mas o destino a coloca diante de Periandro, tirano de grandes obras e de grandes delírios. Entre o amor e a paixão, a lucidez e a loucura, essa história mostra como os Espíritos, encarnados e desencarnados, influem na vida humana conforme a natureza dos nossos sentimentos. Primeiro volume da trilogia que segue uma família de Espíritos afins através dos séculos.",buy:[E+"grecia%20monica%20dabus","Procurar em sebos"]},
- {t:"França",s:"um romance no tempo dos cátaros",y:"2014",img:"franca",lugar:"Languedoc, sul da França, séculos XII e XIII",d:"No Languedoc medieval floresce a comunidade cátara, que busca viver o Evangelho em sua pureza primitiva, longe dos rituais e dos privilégios da Igreja. Annie, jovem sensível ao mundo espiritual, assume diante da irmã moribunda a promessa de cuidar da pequena Catherine, e um segredo de família passa a acompanhá-las. Enquanto o amor floresce, avança sobre a região uma cruzada sombria. Fé, renúncia, intrigas e lágrimas marcam a vida de quem decide permanecer fiel ao que acredita.",buy:[C+"franca-um-romance-do-tempo-dos-cataros","Comprar na Candeia"]},
- {t:"Os Druidas",s:"no limiar da era cristã",y:"2015",img:"druidas",lugar:"Irlanda celta, século I a.C.",d:"Na Irlanda dos celtas, onde a natureza é sagrada e o saber se transmite em segredo, a jovem Gwen cresce num lar de druidas, guardiões de uma sabedoria que já falava em imortalidade da alma e em vidas sucessivas. O amor desperta, e com ele o ciúme e as rivalidades. Enquanto isso, Roma avança sobre a Gália e ameaça o mundo celta. O que há em comum entre o Druidismo e a Doutrina Espírita? Terceiro volume da trilogia iniciada na Grécia.",buy:[E+"os%20druidas%20monica%20dabus","Procurar em sebos"]},
- {t:"Laços de Amor",s:"um romance no Principado de Kiev",y:"2017",img:"lacos",lugar:"Principado de Kiev, século X",d:"No reino ainda pagão de Kiev, a princesa Olga, primeira de sua dinastia a abraçar o cristianismo, torna-se luz para uma família espiritual marcada por conflitos antigos. No palácio, a jovem Malusha, que serve à princesa, chama a atenção de Sviatoslav, o filho de Olga, e um amor proibido pelas diferenças de posição começa a nascer. Entre disputas de poder e a ação das sombras, os laços de amor são postos à prova. Uma narrativa vibrante sobre os desbravadores que levaram o Evangelho ao leste europeu.",buy:[C+"lacos-de-amor","Comprar na Candeia"]},
- {t:"Os Mistérios Sagrados do Amor",s:"um romance no Egito antigo",y:"2018",img:"misterios",lugar:"Egito antigo, II dinastia",d:"Às margens do Nilo, na corte do faraó Raneb, dois irmãos crescem destinados a caminhos diferentes: Abel, o primogênito, e Ninetjer, o mais novo. Missionários do bem, comprometidos no plano espiritual, reencarnam para guiar seus tutelados, mas encontram forte resistência, inclusive de um Espírito obsessor que não esqueceu o passado. Entre amores, paixões, armadilhas mortais e provações, a narrativa abre ao leitor as chaves dos mistérios de uma civilização que até hoje fascina a humanidade.",buy:[C+"os-misterios-sagrados-do-amor","Comprar na Candeia"]},
- {t:"Janelas do Infinito",s:"um romance no Brasil Imperial",y:"2019",img:"janelas",lugar:"Petrópolis e Rio de Janeiro, a partir de 1837",d:"Numa noite de tempestade de 1837, nasce Carolina, filha do barão Luiz Felipe e de Cristina, numa rica fazenda perto de Petrópolis. Entre a casa-grande e a senzala, cresce um grupo de Espíritos que caminham juntos desde o Egito antigo e que, sob a orientação de Ismael, aceitaram renascer para ajudar a pátria do Cruzeiro a se libertar da escravidão. Do outro lado, forças das trevas se organizam para sabotar cada passo. Um romance sobre liberdade, perdão e as janelas que se abrem entre os dois planos da vida.",buy:[C+"janelas-do-infinito","Comprar na Candeia"]},
- {t:"O Sol da Verdade",s:"um romance no tempo de Jan Hus",y:"2025",img:"sol",lugar:"Praga, início do século XV",d:"Na Praga do início do século XV, um pequeno grupo se reúne na casa de Elizabeth e Manuel para estudar o Evangelho com Jan Hus, o pregador que encanta multidões na Capela de Belém. Entre eles está Helena, jovem humilde que guarda um segredo: vê e ouve os Espíritos. O núcleo protege antigos manuscritos chamados \"O Sol da Verdade\", e passa a ser perseguido por quem deseja manter essas verdades ocultas. Suspense, fé e coragem num tempo em que dizer a verdade podia custar a vida.",buy:[C+"sol-da-verdade","Comprar na Candeia"]},
- {t:"O Príncipe e o Profeta",s:"a jornada espiritual de Ramsés e Moisés",y:"Em breve",c:"#C7979C",tag:"Em breve",lugar:"Egito dos faraós",d:"A jornada espiritual de Ramsés e Moisés, dois destinos entrelaçados no Egito antigo. Em breve pela Editora CEAC."}
-];
-const proprio=[{t:"Fragmentos da Minha Mediunidade",s:"por Mônica Dabus",y:"2022",img:"fragmentos",autor:"Mônica Dabus",lugar:"Relato autobiográfico",d:"Desde menina, Mônica via cenas, lugares e pessoas que não sabia explicar. Neste relato sincero, ela reúne os fragmentos dessa caminhada: os primeiros espantos, as visões, os desdobramentos, as reuniões mediúnicas e os longos anos de estudo e disciplina até a primeira psicografia e o encontro com a Liz. Mais do que uma história de vida, é um roteiro de orientação para quem se descobre médium e quer educar a própria faculdade à luz da Doutrina Espírita.",buy:[C+"fragmentos-da-minha-mediunidade","Comprar na Candeia"]}];
-const all=[...books,...proprio];
-const cover=b=>b.img?`<img src="img/capa-${b.img}.jpg" alt="Capa de ${b.t}" loading="lazy">`:`<div class="fake" style="--c:${b.c}"><b>${b.t}</b><i>${b.s}</i></div>`;
-const card=(b,i)=>`<button class="book rv" style="--d:${(i%4)*.08}s" data-i="${all.indexOf(b)}" aria-label="Ver detalhes de ${b.t}">
- <div class="cv">${b.tag?`<span class="tag">${b.tag}</span>`:""}${cover(b)}<span class="peek">Ver sinopse</span></div>
- <div><span class="yr">${b.y}</span><h3>${b.t}</h3><p class="sub">${b.s}</p></div></button>`;
-document.getElementById("romances").innerHTML=books.map(card).join("");
-document.getElementById("proprio").innerHTML=proprio.map(card).join("");
-
-const dlg=document.getElementById("dlg"),$=id=>document.getElementById(id);
-const open=i=>{const b=all[i];$("dcv").innerHTML=cover(b);$("dy").textContent=b.y==="Em breve"?"Em breve":"Publicado em "+b.y;$("dt").textContent=b.t;$("ds").textContent=b.s;
- $("dm").innerHTML="";[b.autor?"Mônica Dabus":"Espírito Liz · psicografia de Mônica Dabus",b.lugar,"Editora CEAC"].forEach(x=>{const s=document.createElement("span");s.textContent=x;$("dm").append(s)});
- $("dd").textContent=b.d;$("dbg").textContent=b.lugar==="Relato autobiográfico"?"Um relato escrito pela própria Mônica, sob a orientação da Liz. Fotos e lembranças desta caminhada entrarão aqui.":"A história se passa em: "+b.lugar+". Aqui entrarão a pesquisa histórica, as fotos e o diário da viagem da Mônica aos lugares do livro.";$("db").innerHTML=b.buy?`<a class="btn fill" href="${b.buy[0]}" target="_blank" rel="noopener">${b.buy[1]} <span class="arr">→</span></a>`:"";
- if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");document.body.style.overflow="hidden";const sc=dlg.querySelector(".dlg");if(sc)sc.scrollTop=0};
-document.addEventListener("click",e=>{const b=e.target.closest(".book");if(b)open(+b.dataset.i)});
-$("close").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-
-/* ripple */
-document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn");if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement("span");sp.className="ripple";sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.append(sp);setTimeout(()=>sp.remove(),650)});
-
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);const n=e.target.querySelector("[data-count]");}}),{threshold:.15,rootMargin:"0px 0px -40px"});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-
-/* counters */
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,to=+el.dataset.count,from=to>1000?to-12:0,t0=performance.now();if(reduce)return;const step=t=>{const p=Math.min((t-t0)/1400,1),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
-document.querySelectorAll("[data-count]").forEach(el=>co.observe(el));
-
-/* header, progress, top, active nav, parallax */
-const hdr=$("hdr"),prog=$("progress"),top=$("top"),hero=$("heroimg"),links=[...document.querySelectorAll("#nav a")];
-const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
-let tick=false;
-const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
- hdr.classList.toggle("solid",y>30);prog.style.transform=`scaleX(${h>0?y/h:0})`;top.classList.toggle("show",y>innerHeight*.8);
- if(!reduce&&y<innerHeight*1.2)hero.style.translate=`0 ${-y*.08}px`;
- let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});links.forEach((a,i)=>a.classList.toggle("on",i===cur));tick=false};
-addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
-top.addEventListener("click",()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}));
-
-/* mobile menu */
-const menu=$("menu");
-menu.addEventListener("click",()=>{const o=document.body.classList.toggle("open");menu.setAttribute("aria-expanded",o);menu.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")});
-links.forEach(a=>a.addEventListener("click",()=>{document.body.classList.remove("open");menu.setAttribute("aria-expanded","false")}));
-
-
-/* estudos */
-const reflexoes=[
- ["Reflexão","5 min","O que a viagem ensina sobre a alma","Caminhar pelos lugares onde uma história aconteceu desperta lembranças que não são só nossas. Um convite a olhar cada lugar como uma página viva."],
- ["Mediunidade","6 min","A disciplina por trás da psicografia","A mediunidade pede rotina, estudo e humildade. Notas sobre o compromisso diário de quem se coloca a serviço."],
- ["Atendimento fraterno","4 min","Escutar antes de responder","No atendimento fraterno, o primeiro gesto de caridade é ouvir. Uma reflexão sobre acolhimento."]
-];
-const palestras=[
- ["Palestra","Vídeo","A reencarnação nos romances da Liz","Como as histórias de vidas sucessivas ajudam a compreender a justiça divina e o progresso do Espírito."],
- ["Podcast","Áudio","Bastidores de uma psicografia","Conversa sobre como nasce um romance mediúnico, da primeira página à publicação."],
- ["Palestra","Vídeo","Viagens de pesquisa: do Egito à China","Relato das viagens feitas para conhecer os cenários dos livros."]
-];
-const refs=[
- ["O Livro dos Espíritos","Allan Kardec, 1857","Base de toda a Doutrina Espírita. Aqui entram os principais aprendizados e reflexões da Mônica sobre a obra."],
- ["O Livro dos Médiuns","Allan Kardec, 1861","O estudo da mediunidade e das comunicações espíritas. Espaço para os comentários da Mônica sobre a prática mediúnica."],
- ["O Evangelho Segundo o Espiritismo","Allan Kardec, 1864","A moral do Cristo à luz do Espiritismo. Espaço para reflexões sobre a vivência do Evangelho."],
- ["O Céu e o Inferno","Allan Kardec, 1865","A justiça divina e a vida após a morte. Espaço para os aprendizados da Mônica sobre a obra."],
- ["A Gênese","Allan Kardec, 1868","Ciência, fé e as leis naturais. Espaço para os comentários da Mônica sobre a obra."]
-];
-const playIco='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.5v15l13-7.5z"/></svg>';
-$("p-ref").innerHTML=reflexoes.map(([k,tm,t,d])=>`<article class="post"><span class="k"><em>${k}</em>${tm} de leitura</span><h3>${t}</h3><p>${d}</p><span class="more">Ler reflexão <span class="arr">→</span></span></article>`).join("");
-$("p-pal").innerHTML=palestras.map(([k,f,t,d])=>`<article class="post"><div class="media"><span class="play">${playIco}</span><div><span class="k"><em>${k}</em>${f}</span><h3 style="margin-top:8px">${t}</h3></div></div><p>${d}</p></article>`).join("");
-$("p-liv").innerHTML=refs.map(([t,a,d])=>`<article class="post refbook"><h3>${t}</h3><span class="yr">${a}</span><p>${d}</p><span class="more">Ver comentários <span class="arr">→</span></span></article>`).join("");
-
-const temas=[
- {k:"Primeiros passos",f:"Para quem está começando a conhecer o Espiritismo.",l:[["O Livro dos Espíritos","Allan Kardec"],["O Evangelho Segundo o Espiritismo","Allan Kardec"]]},
- {k:"Mediunidade",f:"Para quem percebe a própria sensibilidade e quer educá-la com segurança.",l:[["O Livro dos Médiuns","Allan Kardec"],["Fragmentos da minha mediunidade","Mônica Dabus"]]},
- {k:"Luto e saudade",f:"Para quem perdeu alguém querido e busca consolo e compreensão.",l:[["O Céu e o Inferno","Allan Kardec"],["O Evangelho Segundo o Espiritismo","Allan Kardec"]]},
- {k:"Reencarnação",f:"Para entender as vidas sucessivas e a justiça divina.",l:[["O Livro dos Espíritos","Allan Kardec"],["Os romances da Liz","Mônica Dabus, pelo Espírito Liz"]]},
- {k:"Sofrimento e esperança",f:"Para atravessar momentos difíceis com fé e serenidade.",l:[["O Evangelho Segundo o Espiritismo","Allan Kardec"]]},
- {k:"Ciência e fé",f:"Para quem gosta de unir razão, ciência e espiritualidade.",l:[["A Gênese","Allan Kardec"]]}
-];
-const chips=$("chips"),themes=$("themes");let tsel="Todos";
-const drawT=()=>{chips.innerHTML=["Todos",...temas.map(t=>t.k)].map(k=>`<button aria-pressed="${k===tsel}">${k}</button>`).join("");
- themes.innerHTML=temas.filter(t=>tsel==="Todos"||t.k===tsel).map((t,i)=>`<article class="theme" style="animation-delay:${i*.06}s"><h3>${t.k}</h3><p class="for">${t.f}</p><ul>${t.l.map(([b,a])=>`<li><div><b>${b}</b><span>${a}</span></div></li>`).join("")}</ul><p class="tip">Em breve, as indicações e comentários da Mônica.</p></article>`).join("")};
-chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tsel=b.textContent;drawT()});drawT();
-
-/* trilhas */
-const trilhas=[
- {k:"Para quem está começando",f:"Um caminho tranquilo para conhecer as bases da Doutrina Espírita.",l:[["O Livro dos Espíritos","as perguntas sobre Deus, a alma e a vida após a morte"],["O Evangelho Segundo o Espiritismo","a moral do Cristo para o dia a dia"],["Um romance da Liz","para ver esses princípios vividos numa história"],["Um grupo de estudo","como o estudo do CEAC, para seguir acompanhado"]]},
- {k:"Médiuns em formação",f:"Para quem percebe a própria sensibilidade e deseja educá-la com segurança.",l:[["O Livro dos Médiuns","o estudo da mediunidade e das comunicações"],["Fragmentos da minha mediunidade","a experiência da Mônica, da infância à psicografia"],["Disciplina e prece","rotina, estudo e conduta moral"],["Trabalho na casa espírita","a mediunidade a serviço do próximo"]]},
- {k:"Quem passa por uma perda",f:"Leituras de consolo e esperança para atravessar o luto.",l:[["O Céu e o Inferno","os relatos sobre a vida após a morte"],["O Evangelho Segundo o Espiritismo","as consolações diante das aflições"],["Atendimento fraterno","um espaço de escuta e acolhimento na casa espírita"]]}
-];
-$("p-tri").innerHTML=trilhas.map(t=>`<article class="trail"><h3>${t.k}</h3><p class="for">${t.f}</p><ol>${t.l.map(([a,b])=>`<li><div><b>${a}</b><span>${b}</span></div></li>`).join("")}</ol></article>`).join("");
-
-/* faq (citações conferidas na tradução de Ery Lopes) */
-const faqs=[
- ["O que é um médium?","Para o Espiritismo, médium é toda pessoa que sente a influência dos Espíritos, em qualquer grau.","Toda pessoa que sente num grau qualquer a influência dos Espíritos é — por isso mesmo — um médium.","O Livro dos Médiuns, item 159"],
- ["Todo mundo é médium?","Kardec explica que a faculdade é natural do ser humano e quase todos têm algum grau dela. Na prática, porém, só se chama de médium quem tem essa faculdade bem marcada, com efeitos evidentes.","Pode-se então dizer que quase todo mundo é médium.","O Livro dos Médiuns, item 159"],
- ["O que é psicografia?","É a comunicação dos Espíritos pela escrita. Quando é feita pela própria mão do médium, Kardec a chama de psicografia direta ou manual. Ele a considerava a forma de comunicação mais completa.","De todas as formas de comunicação, a escrita manual é a mais simples, a mais cômoda e sobretudo a mais completa.","O Livro dos Médiuns, itens 157 e 178"],
- ["Os Espíritos influenciam nossos pensamentos?","Sim. Segundo os Espíritos, essa influência é maior do que imaginamos. Por isso, vigiar os próprios pensamentos e cultivar bons sentimentos é tão importante.","A esse respeito, a influência deles é maior do que vocês imaginam.","O Livro dos Espíritos, questão 459"],
- ["Depois da morte, continuamos sendo nós mesmos?","Sim. A alma conserva a sua individualidade depois da morte do corpo.","Sim, ela jamais a perde.","O Livro dos Espíritos, questão 150"],
- ["Por que reencarnamos?","Para continuar aprendendo. A alma que ainda não alcançou a perfeição se depura passando por novas existências.","Passando pela prova de uma nova existência.","O Livro dos Espíritos, questão 166"]
-];
-$("faq").innerHTML=faqs.map(([q,a,c,r],i)=>`<details${i?"":" open"}><summary>${q}</summary><div class="ans"><p style="margin:0">${a}</p><q>${c}</q><small>${r}</small></div></details>`).join("");
-
-/* linha do tempo */
-const tlData=[
- ["c. 2890 a.C.","Os Mistérios Sagrados do Amor","Egito antigo, II dinastia",4],
- ["séc. XIII a.C.","O Príncipe e o Profeta","Egito de Ramsés e Moisés",7],
- ["c. 600 a.C.","Grécia","Corinto, no governo de Periandro",0],
- ["séc. I a.C.","Os Druidas","Irlanda celta, no tempo de Júlio César",2],
- ["séc. X","Laços de Amor","Principado de Kiev",3],
- ["séc. XII e XIII","França","Languedoc, no tempo dos cátaros",1],
- ["séc. XV","O Sol da Verdade","Praga, no tempo de Jan Hus",6],
- ["1837","Janelas do Infinito","Brasil Imperial, Petrópolis e Rio",5],
- ["China","Ecos do Rio Li","Em preparação",-1]
-];
-const tlEl=$("tl");
-tlEl.innerHTML=tlData.map(([w,t,l,i])=>`<article><span class="when">${w}</span><h3>${t}</h3><p>${l}</p>${i>=0?`<button data-open="${i}">Ver o livro →</button>`:""}</article>`).join("");
-tlEl.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)open(+b.dataset.open)});
-const tlStep=d=>tlEl.scrollBy({left:d*tlEl.clientWidth*.8,behavior:reduce?"auto":"smooth"});
-$("tlp").addEventListener("click",()=>tlStep(-1));$("tln").addEventListener("click",()=>tlStep(1));
-tlEl.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();tlStep(1)}if(e.key==="ArrowLeft"){e.preventDefault();tlStep(-1)}});
-
-/* avisos por e-mail */
-["nf1","nf2"].forEach(id=>{const f=$(id);f.addEventListener("submit",e=>{e.preventDefault();if(!f.reportValidity())return;f.querySelector(".msgok").style.display="block";f.reset()})});
-/* botões que preenchem o assunto */
-document.querySelectorAll("[data-subj]").forEach(a=>a.addEventListener("click",()=>{$("assunto").value=a.dataset.subj}));
-const tabs=[...document.querySelectorAll('[role=tab]')],ink=$("ink");
-const moveInk=b=>{ink.style.left=b.offsetLeft+"px";ink.style.width=b.offsetWidth+"px"};
-const sel=b=>{tabs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;const p=$(x.getAttribute("aria-controls"));p.hidden=!on;p.classList.toggle("show",on)});moveInk(b)};
-tabs.forEach((b,i)=>{b.addEventListener("click",()=>sel(b));b.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})});
-moveInk(tabs[0]);addEventListener("resize",()=>moveInk(tabs.find(b=>b.getAttribute("aria-selected")==="true")));
-
-
-/* barra inferior do celular */
-const tb=$("tabbar"),tbl=[...tb.querySelectorAll("a")],tbs=tbl.map(a=>document.getElementById(a.dataset.s));
-let lastY=scrollY;
-addEventListener("scroll",()=>{const y=scrollY;tb.classList.toggle("hide",y>lastY+4&&y>400&&!document.body.classList.contains("open"));if(y<lastY-4)tb.classList.remove("hide");lastY=y;
- let c=0;tbs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)c=i});tbl.forEach((a,i)=>a.classList.toggle("on",i===c))},{passive:true});
-/* arrastar a folha do livro para baixo para fechar */
-let sy=null;const grab=$("grab");
-grab.addEventListener("touchstart",e=>{sy=e.touches[0].clientY},{passive:true});
-grab.addEventListener("touchmove",e=>{if(sy===null)return;const d=Math.max(0,e.touches[0].clientY-sy);dlg.style.transform=`translateY(${d}px)`},{passive:true});
-grab.addEventListener("touchend",e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;sy=null;dlg.style.transition="transform .3s";if(d>90){dlg.style.transform="translateY(100%)";setTimeout(()=>{dlg.close();dlg.style.transform="";dlg.style.transition=""},280)}else{dlg.style.transform="";setTimeout(()=>dlg.style.transition="",300)}});
-/* rolar a página ao abrir a janela fica travado */
-dlg.addEventListener("close",()=>document.body.style.overflow="");
-/* form */
-const form=$("form"),ok=$("ok"),send=$("send");
-form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;send.classList.add("busy");send.firstChild.textContent="Enviando… ";setTimeout(()=>{send.classList.remove("busy");send.firstChild.textContent="Enviar mensagem ";ok.style.display="block";form.reset()},700)});
-
-requestAnimationFrame(()=>document.body.classList.add("ready"));
-}
-</script>
-<script>
-/* Conteúdo editável pelo painel (Pages CMS). Lê os arquivos em dados/.
-   Se não conseguir ler (por exemplo, abrindo o arquivo direto do computador), o site mostra o conteúdo que já está escrito acima. */
-(()=>{
-const $=id=>document.getElementById(id);
-const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const url=u=>{u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:""};
-const img=u=>{u=String(u||"").trim();if(!u)return"";if(/^https?:\/\//i.test(u))return u;return u.replace(/^\/+/,"")};
-const fixHtml=h=>String(h||"").replace(/(src|href)="\/(?!\/)/g,'$1="').replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+="[^"]*"/gi,"");
-const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-const dt=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||"");return m?`${+m[3]} de ${MES[m[2]-1]} de ${m[1]}`:""};
-const hoje=new Date().toISOString().slice(0,10);
-const get=f=>fetch("dados/"+f+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
-const minutos=h=>Math.max(1,Math.round(String(h||"").replace(/<[^>]+>/g," ").split(/\s+/).filter(Boolean).length/200));
-const playIco='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.5v15l13-7.5z"/></svg>';
-const yt=u=>{const m=/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(u||"");return m?m[1]:""};
-
-/* janela de leitura */
-const rd=$("rd");
-const abrir=({k,t,foto,video,html})=>{
- $("rdk").textContent=k||"";$("rdt").textContent=t||"";
- $("rdm").innerHTML=video?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${video}" title="${esc(t)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:(foto?`<img class="hero-ph" src="${esc(foto)}" alt="">`:"");
- $("rdb").innerHTML=html;
- if(rd.showModal)rd.showModal();else rd.setAttribute("open","");document.body.style.overflow="hidden";rd.querySelector(".txt").scrollTop=0};
-$("rdx").addEventListener("click",()=>rd.close());
-rd.addEventListener("click",e=>{if(e.target===rd)rd.close()});
-rd.addEventListener("close",()=>{document.body.style.overflow="";$("rdm").innerHTML=""});
-
-const vivos=a=>Array.isArray(a)?a.filter(x=>x&&(x.titulo||x.nome)):[];
-const recentes=a=>[...a].sort((x,y)=>String(y.data||"").localeCompare(String(x.data||"")));
-
-Promise.all(["mensagem-da-semana","reflexoes","palestras","agenda","imprensa","cartas"].map(get)).then(([msg,ref,pal,ag,imp,car])=>{
- if(msg&&msg.texto){$("msg-t").textContent="“"+String(msg.texto).trim().replace(/^["“”]+|["“”]+$/g,"")+"”";$("msg-f").textContent=msg.fonte||""}
-
- if(ref){const L=recentes(vivos(ref));
-  $("p-ref").innerHTML=L.length?L.map((r,i)=>`<article class="post open" tabindex="0" role="button" data-r="${i}">${r.foto?`<div class="ph"><img src="${esc(img(r.foto))}" alt="" loading="lazy"></div>`:""}<span class="k"><em>${esc(r.tema||"Reflexão")}</em>${r.texto?minutos(r.texto)+" min de leitura":esc(dt(r.data))}</span><h3>${esc(r.titulo)}</h3><p>${esc(r.resumo)}</p><span class="more">Ler reflexão <span class="arr">→</span></span></article>`).join(""):`<p class="soon">As reflexões da Mônica aparecem aqui em breve.</p>`;
-  $("p-ref").onclick=$("p-ref").onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest("[data-r]");if(!a)return;e.preventDefault();const r=L[+a.dataset.r];
-   abrir({k:[r.tema||"Reflexão",dt(r.data)].filter(Boolean).join(" · "),t:r.titulo,foto:img(r.foto),html:r.texto?fixHtml(r.texto):`<p>${esc(r.resumo)}</p><p style="color:var(--soft);font-style:italic">O texto completo será publicado em breve.</p>`})}}
-
- if(pal){const L=recentes(vivos(pal));
-  $("p-pal").innerHTML=L.length?L.map((p,i)=>`<article class="post${url(p.link)?" open":""}" ${url(p.link)?`tabindex="0" role="button" data-p="${i}"`:""}><div class="media"><span class="play">${playIco}</span><div><span class="k"><em>${esc(p.tipo||"Palestra")}</em>${esc(p.formato||"")}${p.data?" · "+esc(dt(p.data)):""}</span><h3 style="margin-top:8px">${esc(p.titulo)}</h3></div></div><p>${esc(p.descricao)}</p>${url(p.link)?`<span class="more">${yt(p.link)?"Assistir":"Abrir"} <span class="arr">→</span></span>`:""}</article>`).join(""):`<p class="soon">As palestras da Mônica aparecem aqui em breve.</p>`;
-  $("p-pal").onclick=$("p-pal").onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest("[data-p]");if(!a)return;e.preventDefault();const p=L[+a.dataset.p],v=yt(p.link);
-   if(v)abrir({k:[p.tipo,dt(p.data)].filter(Boolean).join(" · "),t:p.titulo,video:v,html:`<p>${esc(p.descricao)}</p>`});else window.open(url(p.link),"_blank","noopener")}}
-
- if(ref||pal){const ex=[...vivos(ref||[]),...vivos(pal||[])].some(x=>x.exemplo);const s=$("soon");if(s&&!ex)s.hidden=true}
-
- const card=(id,html)=>{const a=$(id);if(!a||!html)return;const p=a.querySelector("p");if(p)p.outerHTML=html;a.classList.add("has")};
- if(ag){const L=vivos(ag).filter(e=>!e.data||String(e.data).slice(0,10)>=hoje).sort((x,y)=>String(x.data||"").localeCompare(String(y.data||"")));
-  if(L.length)card("ag-ev",`<ul class="alist">${L.slice(0,4).map(e=>`<li><span class="dt">${esc([dt(e.data),e.horario].filter(Boolean).join(", "))}</span><b>${esc(e.titulo)}</b>${e.local?`<span>${esc(e.local)}</span>`:""}${e.descricao?`<p>${esc(e.descricao)}</p>`:""}${url(e.link)?`<p><a href="${esc(url(e.link))}" target="_blank" rel="noopener">Inscrição e detalhes →</a></p>`:""}</li>`).join("")}</ul>`)}
- if(imp){const L=recentes(vivos(imp));
-  if(L.length)card("ag-im",`<ul class="alist">${L.slice(0,5).map(e=>`<li><span class="dt">${esc([e.veiculo,dt(e.data)].filter(Boolean).join(" · "))}</span><b>${url(e.link)?`<a href="${esc(url(e.link))}" target="_blank" rel="noopener">${esc(e.titulo)}</a>`:esc(e.titulo)}</b></li>`).join("")}</ul>`)}
- if(car){const L=vivos(car);
-  if(L.length)card("ag-ca",`<ul class="alist">${L.slice(-3).reverse().map(e=>`<li><q>${esc(e.texto)}</q><span>${esc([e.nome,e.cidade].filter(Boolean).join(", "))}</span></li>`).join("")}</ul>`)}
-});
-})();
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<nav class="tabbar" aria-label="Navegação rápida"><a href="index.html" aria-current=page><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</a><a href="livros/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/></svg>Livros</a><a href="sobre/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>A Mônica</a><a href="estudar/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/></svg>Estudar</a><a href="contato/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Contato</a></nav>
+<script src="js/site.js" defer></script>
 </body>
 </html>

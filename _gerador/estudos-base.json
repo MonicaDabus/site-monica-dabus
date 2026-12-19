@@ -1,0 +1,265 @@
+{
+ "temas": [
+  {
+   "k": "Primeiros passos",
+   "f": "Para quem está começando a conhecer o Espiritismo.",
+   "l": [
+    [
+     "O Livro dos Espíritos",
+     "Allan Kardec"
+    ],
+    [
+     "O Evangelho Segundo o Espiritismo",
+     "Allan Kardec"
+    ]
+   ]
+  },
+  {
+   "k": "Mediunidade",
+   "f": "Para quem percebe a própria sensibilidade e quer educá-la com segurança.",
+   "l": [
+    [
+     "O Livro dos Médiuns",
+     "Allan Kardec"
+    ],
+    [
+     "Fragmentos da minha mediunidade",
+     "Mônica Dabus"
+    ]
+   ]
+  },
+  {
+   "k": "Luto e saudade",
+   "f": "Para quem perdeu alguém querido e busca consolo e compreensão.",
+   "l": [
+    [
+     "O Céu e o Inferno",
+     "Allan Kardec"
+    ],
+    [
+     "O Evangelho Segundo o Espiritismo",
+     "Allan Kardec"
+    ]
+   ]
+  },
+  {
+   "k": "Reencarnação",
+   "f": "Para entender as vidas sucessivas e a justiça divina.",
+   "l": [
+    [
+     "O Livro dos Espíritos",
+     "Allan Kardec"
+    ],
+    [
+     "Os romances da Liz",
+     "Mônica Dabus, pelo Espírito Liz"
+    ]
+   ]
+  },
+  {
+   "k": "Sofrimento e esperança",
+   "f": "Para atravessar momentos difíceis com fé e serenidade.",
+   "l": [
+    [
+     "O Evangelho Segundo o Espiritismo",
+     "Allan Kardec"
+    ]
+   ]
+  },
+  {
+   "k": "Ciência e fé",
+   "f": "Para quem gosta de unir razão, ciência e espiritualidade.",
+   "l": [
+    [
+     "A Gênese",
+     "Allan Kardec"
+    ]
+   ]
+  }
+ ],
+ "trilhas": [
+  {
+   "k": "Para quem está começando",
+   "f": "Um caminho tranquilo para conhecer as bases da Doutrina Espírita.",
+   "l": [
+    [
+     "O Livro dos Espíritos",
+     "as perguntas sobre Deus, a alma e a vida após a morte"
+    ],
+    [
+     "O Evangelho Segundo o Espiritismo",
+     "a moral do Cristo para o dia a dia"
+    ],
+    [
+     "Um romance da Liz",
+     "para ver esses princípios vividos numa história"
+    ],
+    [
+     "Um grupo de estudo",
+     "como o estudo do CEAC, para seguir acompanhado"
+    ]
+   ]
+  },
+  {
+   "k": "Médiuns em formação",
+   "f": "Para quem percebe a própria sensibilidade e deseja educá-la com segurança.",
+   "l": [
+    [
+     "O Livro dos Médiuns",
+     "o estudo da mediunidade e das comunicações"
+    ],
+    [
+     "Fragmentos da minha mediunidade",
+     "a experiência da Mônica, da infância à psicografia"
+    ],
+    [
+     "Disciplina e prece",
+     "rotina, estudo e conduta moral"
+    ],
+    [
+     "Trabalho na casa espírita",
+     "a mediunidade a serviço do próximo"
+    ]
+   ]
+  },
+  {
+   "k": "Quem passa por uma perda",
+   "f": "Leituras de consolo e esperança para atravessar o luto.",
+   "l": [
+    [
+     "O Céu e o Inferno",
+     "os relatos sobre a vida após a morte"
+    ],
+    [
+     "O Evangelho Segundo o Espiritismo",
+     "as consolações diante das aflições"
+    ],
+    [
+     "Atendimento fraterno",
+     "um espaço de escuta e acolhimento na casa espírita"
+    ]
+   ]
+  }
+ ],
+ "faqs": [
+  [
+   "O que é um médium?",
+   "Para o Espiritismo, médium é toda pessoa que sente a influência dos Espíritos, em qualquer grau.",
+   "Toda pessoa que sente num grau qualquer a influência dos Espíritos é — por isso mesmo — um médium.",
+   "O Livro dos Médiuns, item 159"
+  ],
+  [
+   "Todo mundo é médium?",
+   "Kardec explica que a faculdade é natural do ser humano e quase todos têm algum grau dela. Na prática, porém, só se chama de médium quem tem essa faculdade bem marcada, com efeitos evidentes.",
+   "Pode-se então dizer que quase todo mundo é médium.",
+   "O Livro dos Médiuns, item 159"
+  ],
+  [
+   "O que é psicografia?",
+   "É a comunicação dos Espíritos pela escrita. Quando é feita pela própria mão do médium, Kardec a chama de psicografia direta ou manual. Ele a considerava a forma de comunicação mais completa.",
+   "De todas as formas de comunicação, a escrita manual é a mais simples, a mais cômoda e sobretudo a mais completa.",
+   "O Livro dos Médiuns, itens 157 e 178"
+  ],
+  [
+   "Os Espíritos influenciam nossos pensamentos?",
+   "Sim. Segundo os Espíritos, essa influência é maior do que imaginamos. Por isso, vigiar os próprios pensamentos e cultivar bons sentimentos é tão importante.",
+   "A esse respeito, a influência deles é maior do que vocês imaginam.",
+   "O Livro dos Espíritos, questão 459"
+  ],
+  [
+   "Depois da morte, continuamos sendo nós mesmos?",
+   "Sim. A alma conserva a sua individualidade depois da morte do corpo.",
+   "Sim, ela jamais a perde.",
+   "O Livro dos Espíritos, questão 150"
+  ],
+  [
+   "Por que reencarnamos?",
+   "Para continuar aprendendo. A alma que ainda não alcançou a perfeição se depura passando por novas existências.",
+   "Passando pela prova de uma nova existência.",
+   "O Livro dos Espíritos, questão 166"
+  ]
+ ],
+ "tlData": [
+  [
+   "c. 2890 a.C.",
+   "Os Mistérios Sagrados do Amor",
+   "Egito antigo, II dinastia",
+   4
+  ],
+  [
+   "séc. XIII a.C.",
+   "O Príncipe e o Profeta",
+   "Egito de Ramsés e Moisés",
+   7
+  ],
+  [
+   "c. 600 a.C.",
+   "Grécia",
+   "Corinto, no governo de Periandro",
+   0
+  ],
+  [
+   "séc. I a.C.",
+   "Os Druidas",
+   "Irlanda celta, no tempo de Júlio César",
+   2
+  ],
+  [
+   "séc. X",
+   "Laços de Amor",
+   "Principado de Kiev",
+   3
+  ],
+  [
+   "séc. XII e XIII",
+   "França",
+   "Languedoc, no tempo dos cátaros",
+   1
+  ],
+  [
+   "séc. XV",
+   "O Sol da Verdade",
+   "Praga, no tempo de Jan Hus",
+   6
+  ],
+  [
+   "1837",
+   "Janelas do Infinito",
+   "Brasil Imperial, Petrópolis e Rio",
+   5
+  ],
+  [
+   "China",
+   "Ecos do Rio Li",
+   "Em preparação",
+   -1
+  ]
+ ],
+ "refs": [
+  [
+   "O Livro dos Espíritos",
+   "Allan Kardec, 1857",
+   "Base de toda a Doutrina Espírita. Aqui entram os principais aprendizados e reflexões da Mônica sobre a obra."
+  ],
+  [
+   "O Livro dos Médiuns",
+   "Allan Kardec, 1861",
+   "O estudo da mediunidade e das comunicações espíritas. Espaço para os comentários da Mônica sobre a prática mediúnica."
+  ],
+  [
+   "O Evangelho Segundo o Espiritismo",
+   "Allan Kardec, 1864",
+   "A moral do Cristo à luz do Espiritismo. Espaço para reflexões sobre a vivência do Evangelho."
+  ],
+  [
+   "O Céu e o Inferno",
+   "Allan Kardec, 1865",
+   "A justiça divina e a vida após a morte. Espaço para os aprendizados da Mônica sobre a obra."
+  ],
+  [
+   "A Gênese",
+   "Allan Kardec, 1868",
+   "Ciência, fé e as leis naturais. Espaço para os comentários da Mônica sobre a obra."
+  ]
+ ]
+}
