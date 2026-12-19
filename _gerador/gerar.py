@@ -506,7 +506,9 @@ def capa(titulo, autor, i):
     if f is None and (RAIZ / "img/leituras" / (_slug(titulo) + ".jpg")).exists():
         f = "leituras/" + _slug(titulo) + ".jpg"
     if f:
-        return f'<span class="cover"><img src="../img/{f}" alt="Capa de {e(titulo)}" loading="lazy" width="200" height="300"></span>'
+        import hashlib
+        v = hashlib.md5((RAIZ / "img" / f).read_bytes()).hexdigest()[:8]
+        return f'<span class="cover"><img src="../img/{f}?v={v}" alt="Capa de {e(titulo)}" loading="lazy" width="200" height="300"></span>'
     return f'<span class="cover text t{i % 3}" aria-hidden="true"><b>{e(titulo)}</b><i>{e(autor)}</i></span>'
 def livro(it, i, n=None):
     t, a = it[0], it[1]
