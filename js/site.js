@@ -73,10 +73,3 @@ if(f){const q=new URLSearchParams(location.search).get("assunto");if(q){const s=
  f.addEventListener("submit",e=>{e.preventDefault();if(!f.reportValidity())return;const st=$("status");st.style.display="block";st.focus()})}
 })();
 
-/* fotos de viagem ampliadas */
-(()=>{const d=document.getElementById("ft");if(!d)return;let L=[],i=0;const im=document.getElementById("fti"),cp=document.getElementById("ftc");
-const mostra=k=>{i=(k+L.length)%L.length;const a=L[i],img=a.querySelector("img");im.src=a.getAttribute("href");im.alt=img.alt;cp.textContent=img.alt};
-document.addEventListener("click",e=>{const a=e.target.closest("a[data-foto]");if(!a||!d.showModal)return;e.preventDefault();L=[...a.closest("ul").querySelectorAll("a[data-foto]")];mostra(L.indexOf(a));d.showModal()});
-document.getElementById("ftx").addEventListener("click",()=>d.close());document.getElementById("ftp").addEventListener("click",()=>mostra(i-1));document.getElementById("ftn").addEventListener("click",()=>mostra(i+1));
-d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")mostra(i-1);if(e.key==="ArrowRight")mostra(i+1)});
-let x0=null;d.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)mostra(dx<0?i+1:i-1);x0=null})})();
