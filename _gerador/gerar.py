@@ -15,6 +15,8 @@ AQUI = pathlib.Path(__file__).resolve().parent
 # Endereço público do site (usado só na prévia do WhatsApp/Google). Trocar quando o domínio próprio estiver no ar.
 BASE = "https://monicadabus.github.io/site-monica-dabus/"
 ANO = "2026"
+# Marca: lírio em botão (escolhido pela Mônica em 19/12/2026)
+LIRIO = '<svg class="lirio" viewBox="16 2 68 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M50 6 C 59 20, 61 40, 50 60 C 39 40, 41 20, 50 6 Z"></path><path d="M48 60 C 33 56, 22 42, 20 20 C 30 30, 40 42, 48 60 Z"></path><path d="M52 60 C 67 56, 78 42, 80 20 C 70 30, 60 42, 52 60 Z"></path><path d="M50 84 C 42 82, 36 76, 33 68 C 42 70, 47 76, 50 84 Z"></path><path d="M50 84 C 58 82, 64 76, 67 68 C 58 70, 53 76, 50 84 Z"></path></g><path d="M50 60 V94" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>'
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 
@@ -89,14 +91,14 @@ def page(path, title, desc, body, active, root, og_img="img/og-monica-dabus.jpg"
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top"><div class="wrap">
- <a class="logo" href="{root}index.html"><b>Mônica Dabus</b><span>médium psicógrafa</span></a>
+ <a class="logo" href="{root}index.html">{LIRIO}<b>Mônica Dabus</b><span>médium psicógrafa</span></a>
  <nav class="menu" aria-label="Principal">{menu}</nav>
 </div></header>
 <main id="conteudo">
 {body}
 </main>
 <footer class="foot"><div class="wrap">
- <div><a class="logo" href="{root}index.html"><b>Mônica Dabus</b><span>romances do Espírito Liz</span></a>
+ <div><a class="logo" href="{root}index.html">{LIRIO}<b>Mônica Dabus</b><span>romances do Espírito Liz</span></a>
  <p style="margin:14px 0 0;max-width:46ch">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p></div>
  <nav aria-label="Rodapé">{foot}</nav>
  <small>© {ANO} Mônica Dabus · Editora CEAC · Bauru, SP · Livros à venda na <a href="https://www.candeia.com/" target="_blank" rel="noopener">Candeia</a></small>
