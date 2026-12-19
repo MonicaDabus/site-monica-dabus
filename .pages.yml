@@ -58,6 +58,10 @@ content:
         label: É só um exemplo (desmarque quando for um texto seu)
         type: boolean
         default: false
+      - name: rascunho
+        label: Rascunho (aparece no site com o selo "Rascunho")
+        type: boolean
+        default: false
 
   - name: palestras
     label: Palestras e vídeos

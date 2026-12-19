@@ -55,9 +55,11 @@ ICONS = {
  "sobre": '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
  "estudar": '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>',
  "contato": '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
+ "reflexoes": '<path d="M19 4c-7 1-12 6-13 14"/><path d="M6 18 4 21"/><path d="M8 14c5 0 9-3 11-10"/>',
 }
 MENU = [("inicio", "Início", "index.html"), ("livros", "Livros", "livros/index.html"),
-        ("sobre", "A Mônica e a Liz", "sobre/index.html"), ("estudar", "Sugestões de estudo", "estudar/index.html"),
+        ("sobre", "A Mônica e a Liz", "sobre/index.html"), ("reflexoes", "Reflexões", "reflexoes/index.html"),
+        ("estudar", "Sugestões de estudo", "estudar/index.html"),
         ("contato", "Entre em contato", "contato/index.html")]
 TAB_CURTO = {"sobre": "A Mônica"}
 
@@ -150,6 +152,12 @@ def video_list(lst):
 DIALOG = '''<dialog id="rd" aria-labelledby="rdt"><button class="close" id="rdx" type="button" aria-label="Fechar">×</button>
 <div class="txt"><div id="rdm"></div><span class="label" id="rdk"></span><h2 id="rdt"></h2><div class="body" id="rdb"></div></div></dialog>'''
 
+import unicodedata as _ud
+def slug_tema(k):
+    import re
+    k = _ud.normalize("NFD", k).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", k).strip("-")
+
 def fotos(lst, root, cls="fotos"):
     li = "".join(f'<li><button type="button" class="fz" aria-label="Ampliar a foto: {e(leg)}"><img src="{root}{f}" alt="{e(leg)}" width="{w}" height="{h}" loading="lazy" decoding="async"></button><span>{e(leg)}</span></li>' for f, leg, w, h in lst)
     return f'<ul class="{cls}">{li}</ul>'
@@ -193,12 +201,8 @@ body = f'''
 
 <section class="sec tight paper" aria-labelledby="portas"><div class="wrap">
  <div class="head"><h2 id="portas">Por onde você quer começar?</h2></div>
- <ul class="doors">
-  <li><a href="estudar/index.html#perda"><b>Estou passando por uma perda</b><span>Leituras de consolo e um lugar para ser ouvido.</span></a></li>
-  <li><a href="sobre/index.html#mediunidade"><b>Quero entender a mediunidade</b><span>O que é a psicografia, explicado à luz de Kardec.</span></a></li>
-  <li><a href="estudar/index.html#trilhas"><b>Quero começar a estudar o Espiritismo</b><span>Caminhos de leitura, perguntas frequentes e palestras.</span></a></li>
-  <li><a href="livros/index.html"><b>Quero conhecer os romances da Liz</b><span>Oito livros, da Grécia antiga ao Brasil Imperial.</span></a></li>
- </ul>
+ <ul class="temas-ini">{"".join(f'<li><a href="estudar/index.html#tema-{slug_tema(t["k"])}"><b>{e(t["k"])}</b><span>{e(t["f"])}</span></a></li>' for t in est["temas"])}</ul>
+ <p class="more-l"><a href="estudar/index.html">Ver todas as sugestões de estudo</a> · <a href="livros/index.html">Conhecer os romances da Liz</a></p>
 </div></section>
 
 <section class="sec" aria-labelledby="ultimo"><div class="wrap feature">
@@ -550,7 +554,7 @@ def trail(t, idattr=""):
 faqs = "".join(f'<details{"" if i else " open"}><summary>{e(q)}</summary><div class="ans"><p style="margin:0">{e(a)}</p><q>{e(c)}</q><small>Texto da obra: {e(r)}</small></div></details>' for i, (q, a, c, r) in enumerate(est["faqs"]))
 def tema_q(t):
     return f'<p class="tip"><q>{e(t["q"])}</q> <small>— Mônica</small></p>' if t.get("q") else ""
-temas = "".join(f'<article><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p>{tema_q(t)}{carrossel(t["l"], False, "Livros sobre " + t["k"])}</article>' for t in est["temas"])
+temas = "".join(f'<article id="tema-{slug_tema(t["k"])}"><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p>{tema_q(t)}{carrossel(t["l"], False, "Livros sobre " + t["k"])}</article>' for t in est["temas"])
 refs = "".join(f'<li><span class="meta">{e(a)}</span><div><b>{e(t)}</b><p>{e(d.split(". ")[0])}.</p></div></li>' for t, a, d in est["refs"])
 vids = sorted([p for p in palestras if p.get("titulo") and not p.get("exemplo")], key=lambda p: p.get("data", ""), reverse=True)
 body = f'''
@@ -591,7 +595,7 @@ body = f'''
 <section class="sec tight" aria-labelledby="reflexoes-h"><div class="wrap narrow">
  <h2 id="reflexoes-h">Reflexões</h2>
  <ul class="list" id="reflexoes" hidden></ul>
- <div class="invite" id="reflexoes-convite" style="margin-top:16px"><p>Aqui a Mônica vai publicar reflexões sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os livros. A primeira está sendo preparada.</p><a class="more" href="#palestras-h">Enquanto isso, assista às palestras</a></div>
+ <div class="invite" id="reflexoes-convite" style="margin-top:16px"><p>Aqui a Mônica vai publicar reflexões sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os livros. A primeira está sendo preparada.</p><a class="more" href="../reflexoes/index.html">Conhecer a página de Reflexões</a></div>
 </div></section>
 
 <section class="sec tight paper" id="temas" aria-labelledby="temash"><div class="wrap">
@@ -608,6 +612,20 @@ body = f'''
 page("estudar/index.html", "Estudar o Espiritismo · Mônica Dabus",
      "Trilhas de leitura, consolo para quem perdeu alguém, perguntas frequentes sobre mediunidade com citações de Kardec e palestras de Mônica Dabus.",
      body, "estudar", R)
+
+# Reflexões (blog): conteúdo vem de dados/reflexoes.json, editado no painel
+R = "../"
+body = f'''
+<section class="sec"><div class="wrap">
+ <div id="ref-capa" class="head"><h1>Reflexões</h1><p class="lede">Textos da Mônica sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os livros da Liz.</p></div>
+ <ul class="refs" id="ref-lista" hidden></ul>
+ <div class="invite" id="ref-convite"><h3>A primeira reflexão está sendo preparada</h3><p>Em breve, a Mônica vai publicar aqui textos para ler com calma, sobre os temas que ela estuda e vive no dia a dia do CEAC.</p><a class="more" href="{R}estudar/index.html#palestras-h">Enquanto isso, assista às palestras</a></div>
+ <article class="ref-ler wrap narrow" id="ref-ler" hidden></article>
+</div></section>
+'''
+page("reflexoes/index.html", "Reflexões · Mônica Dabus",
+     "Reflexões de Mônica Dabus sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os romances do Espírito Liz.",
+     body, "reflexoes", R)
 
 # ---------------------------------------------------------------- CONTATO
 body = '''
