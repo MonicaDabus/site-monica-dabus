@@ -73,12 +73,12 @@ content:
         label: Tipo
         type: select
         options:
-          values: [Palestra, Entrevista, Podcast, Live, Estudo]
+          values: [Palestra, Entrevista, Podcast, Programa de TV, Lançamento, Live, Estudo]
       - name: formato
         label: Formato
         type: select
         options:
-          values: [Vídeo, Áudio]
+          values: [Vídeo, Áudio, Vídeo e áudio]
       - name: data
         label: Data
         type: date
