@@ -157,7 +157,9 @@ def fotos(lst, root, cls="fotos"):
 # viagens: (chave, país, livro, slug do livro ou None, fotos de capa do cartão)
 VIAGENS = [("china", "China", "Ecos do Rio Li", None, [0, 4, 5], "Em revisão"),
            ("egito", "Egito", "O Príncipe e o Profeta", "o-principe-e-o-profeta", [5, 0, 2], "Em revisão"),
-           ("praga", "Praga", "O Sol da Verdade", "o-sol-da-verdade", [0, 1, 7], "Publicado em 2025")]
+           ("praga", "Praga", "O Sol da Verdade", "o-sol-da-verdade", [0, 1, 7], "Publicado em 2025"),
+           ("irlanda", "Irlanda", "Os Druidas", "os-druidas", [0, 1, 8], "Publicado em 2015"),
+           ("franca", "Carcassonne, França", "França", "franca", [0, 2, 7], "Publicado em 2014")]
 
 def viagens_cards(root):
     out = []
@@ -167,7 +169,7 @@ def viagens_cards(root):
     return '<ul class="trips">' + "".join(out) + "</ul>"
 
 # viagens ligadas a cada livro (fotos em viagens.json)
-VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito", "o-sol-da-verdade": "praga"}
+VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito", "o-sol-da-verdade": "praga", "os-druidas": "irlanda", "franca": "franca"}
 LANCAMENTO_LIVRO = {"o-sol-da-verdade": [0]}
 
 PESSOA = {"@context": "https://schema.org", "@type": "Person", "name": "Mônica Dabus",
@@ -417,11 +419,25 @@ body = f'''
   {fotos(viag["praga"], R)}
  </div>
 </div></section>
+<section class="sec tight" id="irlanda" aria-labelledby="ir"><div class="wrap trip">
+ <a class="tripbook" href="../livros/os-druidas/index.html">{cover(por_titulo["Os Druidas"], R)}<span class="more">Conhecer o livro</span></a>
+ <div>
+  <span class="label">Os Druidas</span><h2 id="ir">Irlanda</h2><p class="lede">Os túmulos milenares de Brú na Bóinne, a Colina de Tara e o vale de Glendalough, cenários de Os Druidas.</p>
+  {fotos(viag["irlanda"], R)}
+ </div>
+</div></section>
+<section class="sec tight paper" id="franca" aria-labelledby="fr"><div class="wrap trip">
+ <a class="tripbook" href="../livros/franca/index.html">{cover(por_titulo["França"], R)}<span class="more">Conhecer o livro</span></a>
+ <div>
+  <span class="label">França · um romance no tempo dos cátaros</span><h2 id="fr">Carcassonne</h2><p class="lede">A cidade medieval de Carcassonne e as paisagens do sul da França, terra dos cátaros.</p>
+  {fotos(viag["franca"], R)}
+ </div>
+</div></section>
 {ORN}
-<section class="sec tight"><div class="wrap"><p class="muted">Em breve, mais fotos das viagens dos outros livros: Grécia, França, Irlanda, Kiev e Brasil.</p></div></section>
+<section class="sec tight"><div class="wrap"><p class="muted">Em breve, mais fotos das viagens dos outros livros: Grécia, Kiev e Brasil.</p></div></section>
 '''
 page("caminhos/index.html", "Pelos caminhos da Liz: fotos das viagens · Mônica Dabus",
-     "Fotos das viagens de Mônica Dabus aos lugares onde acontecem os romances do Espírito Liz: Egito e China.",
+     "Fotos das viagens de Mônica Dabus aos lugares onde acontecem os romances do Espírito Liz: China, Egito, Praga, Irlanda e França.",
      body, "livros", R, og_img=viag["egito"][5][0])
 
 # ---------------------------------------------------------------- A MÔNICA E A LIZ
