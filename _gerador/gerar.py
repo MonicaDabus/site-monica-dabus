@@ -40,7 +40,7 @@ for b in base["books"] + base["proprio"]:
     b = dict(b)
     b["slug"] = SLUG[b["t"]]
     b["proprio"] = bool(b.get("autor"))
-    b["breve"] = b["y"] == "Em breve"
+    b["breve"] = b["y"] in ("Em breve", "Em revisão")
     livros.append(b)
 romances = [b for b in livros if not b["proprio"]]
 publicados = [b for b in romances if not b["breve"]]
@@ -162,7 +162,7 @@ def viagens_cards(root):
     out = []
     for k, pais, livro, slug, idx in VIAGENS:
         imgs = "".join(f'<img src="{root}{viag[k][i][0]}" alt="" width="{viag[k][i][2]}" height="{viag[k][i][3]}" loading="lazy" decoding="async">' for i in idx)
-        sub = "Em preparação" if not slug else "Livro"
+        sub = "Em revisão"
         out.append(f'<li><a href="{root}caminhos/index.html#{k}"><span class="mos">{imgs}</span><span class="label">{e(pais)}</span><b>{e(livro)}</b><span class="muted small">{sub} · {len(viag[k])} fotos</span></a></li>')
     return '<ul class="trips">' + "".join(out) + "</ul>"
 
@@ -248,8 +248,8 @@ body = f'''
  <div class="split" style="align-items:start">
   <div><h2 id="novos">Novas obras a caminho</h2></div>
   <ul class="list">
-   <li><span class="meta">Em breve</span><div><a class="t" href="livros/o-principe-e-o-profeta/index.html">O Príncipe e o Profeta</a><p>A jornada espiritual de Ramsés e Moisés, dois destinos entrelaçados no Egito dos faraós.</p></div></li>
-   <li><span class="meta">Em preparação</span><div><b>Ecos do Rio Li</b><p>Um novo romance da Liz ambientado na China, entre a cultura milenar e as vidas passadas de seus personagens.</p></div></li>
+   <li><span class="meta">Em revisão</span><div><a class="t" href="livros/o-principe-e-o-profeta/index.html">O Príncipe e o Profeta</a><p>A jornada espiritual de Ramsés e Moisés, dois destinos entrelaçados no Egito dos faraós.</p></div></li>
+   <li><span class="meta">Em revisão</span><div><b>Ecos do Rio Li</b><p>Um novo romance da Liz ambientado na China milenar, entre a cultura antiga e as vidas passadas de seus personagens.</p></div></li>
   </ul>
  </div>
 </div></section>
@@ -327,7 +327,7 @@ for idx, b in enumerate(seq):
         if b["t"] in ESGOTADO:
             buy += '<p class="note">Este livro está esgotado na editora. O botão abre uma busca em sebos na Estante Virtual.</p>'
     elif b["breve"]:
-        buy = '<p class="note">Lançamento previsto pela Editora CEAC. Assim que estiver à venda, o link de compra aparece aqui.</p>'
+        buy = '<p class="note">Este livro está em revisão. Assim que estiver à venda pela Editora CEAC, o link de compra aparece aqui.</p>'
     pager = '<nav class="pager" aria-label="Outros livros">'
     if prev_b:
         pager += f'<a href="../{prev_b["slug"]}/index.html"><small>Livro anterior</small><b>{e(prev_b["t"])}</b></a>'
@@ -404,9 +404,9 @@ body = f'''
  </div>
 </div></section>
 <section class="sec tight" id="china" aria-labelledby="ch"><div class="wrap trip">
- <div class="tripbook"><span class="cover text"><b>Ecos do Rio Li</b><i>Em preparação</i></span></div>
+ <div class="tripbook"><span class="cover text"><b>Ecos do Rio Li</b><i>Em revisão</i></span></div>
  <div>
-  <span class="label">Ecos do Rio Li · em preparação</span><h2 id="ch">China</h2><p class="lede">O Rio Li, os jardins clássicos e a antiga Xi'an, onde nasce o novo romance da Liz.</p>
+  <span class="label">Ecos do Rio Li · em revisão</span><h2 id="ch">China</h2><p class="lede">O Rio Li, os jardins clássicos e a antiga Xi'an, onde nasce o novo romance da Liz.</p>
   {fotos(viag["china"], R)}
  </div>
 </div></section>
