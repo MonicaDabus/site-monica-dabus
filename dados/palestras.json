@@ -1,0 +1,29 @@
+[
+  {
+    "titulo": "A reencarnação nos romances da Liz",
+    "tipo": "Palestra",
+    "formato": "Vídeo",
+    "data": "",
+    "link": "",
+    "descricao": "Como as histórias de vidas sucessivas ajudam a compreender a justiça divina e o progresso do Espírito.",
+    "exemplo": true
+  },
+  {
+    "titulo": "Bastidores de uma psicografia",
+    "tipo": "Podcast",
+    "formato": "Áudio",
+    "data": "",
+    "link": "",
+    "descricao": "Conversa sobre como nasce um romance mediúnico, da primeira página à publicação.",
+    "exemplo": true
+  },
+  {
+    "titulo": "Viagens de pesquisa: do Egito à China",
+    "tipo": "Palestra",
+    "formato": "Vídeo",
+    "data": "",
+    "link": "",
+    "descricao": "Relato das viagens feitas para conhecer os cenários dos livros.",
+    "exemplo": true
+  }
+]
