@@ -196,7 +196,7 @@ body = f'''
   <p class="lede">Da Grécia dos deuses ao Brasil Imperial, cada romance psicografado por Mônica Dabus convida a olhar a vida pela lente da imortalidade, do amor e da reencarnação.</p>
   <div class="actions"><a class="btn" href="livros/index.html">Conhecer os livros</a><a class="btn ghost" href="sobre/index.html">Quem é a Mônica</a></div>
  </div>
- <figure class="fade d2"><img class="livros" src="img/monica-livros.jpg" alt="Mônica Dabus sorrindo e estendendo uma pilha com os seus livros" width="854" height="1280" fetchpriority="high"><figcaption>Mônica Dabus com os livros publicados pela Editora CEAC.</figcaption></figure>
+ <figure class="fade d2"><img class="livros" src="img/monica-manuscrito.jpg" alt="Mônica Dabus folheando um manuscrito, com o livro O Sol da Verdade sobre a mesa" width="853" height="1280" fetchpriority="high"><figcaption>Mônica Dabus revisando um manuscrito.</figcaption></figure>
 </div></section>
 
 <section class="sec tight paper" aria-labelledby="portas"><div class="wrap">
@@ -302,6 +302,13 @@ body = f'''
 <section class="sec tight" aria-labelledby="cam"><div class="wrap">
  <div class="head"><h2 id="cam">Pelos caminhos da Liz</h2><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances. Veja as viagens e os livros que nasceram delas.</p></div>
  {viagens_cards(R)}
+</div></section>
+
+<section class="sec tight paper" aria-labelledby="pub"><div class="wrap split">
+ <figure class="foto-livros"><img src="../img/monica-livros.jpg" alt="Mônica Dabus sorrindo e estendendo uma pilha com os seus livros" width="854" height="1280" loading="lazy"></figure>
+ <div><h2 id="pub">Publicados pela Editora CEAC</h2>
+ <p>Os livros da Liz são editados pela Editora CEAC, a editora do Centro Espírita Amor e Caridade.</p>
+ <p class="give">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p></div>
 </div></section>
 
 <section class="sec tight" aria-labelledby="propria"><div class="wrap feature">
