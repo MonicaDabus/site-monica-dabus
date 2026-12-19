@@ -332,3 +332,5 @@ dialog .body blockquote{border-left:2px solid var(--gold);margin:1em 0;padding:.
 .fotos.solo{grid-template-columns:minmax(0,360px)}
 .fotos.solo img{aspect-ratio:auto}
 @media(max-width:520px){.fotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.fotos li{font-size:12.5px}}
+.split.sobre{align-items:start}
+@media(min-width:821px){.split.sobre .portrait{position:sticky;top:110px}}
