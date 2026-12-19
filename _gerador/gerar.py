@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""Gera as páginas do site da Mônica Dabus a partir dos dados deste diretório.
+
+Uso:  python3 _gerador/gerar.py   (na raiz do repositório)
+
+As páginas ficam escritas em HTML puro (bom para o Google e para a prévia do WhatsApp).
+O que muda com frequência (mensagem da semana, palestras, imprensa, agenda, cartas,
+reflexões) continua vindo de dados/*.json, editado pelo painel, e é lido pelo js/site.js.
+A pasta _gerador não é publicada (o GitHub Pages ignora pastas que começam com "_").
+"""
+import json, html, os, pathlib
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+AQUI = pathlib.Path(__file__).resolve().parent
+# Endereço público do site (usado só na prévia do WhatsApp/Google). Trocar quando o domínio próprio estiver no ar.
+BASE = "https://monicadabus.github.io/site-monica-dabus/"
+ANO = "2026"
+
+e = lambda s: html.escape(str(s or ""), quote=True)
+
+base = json.load(open(AQUI / "livros-base.json", encoding="utf-8"))
+est = json.load(open(AQUI / "estudos-base.json", encoding="utf-8"))
+imprensa = json.load(open(RAIZ / "dados/imprensa.json", encoding="utf-8"))
+palestras = json.load(open(RAIZ / "dados/palestras.json", encoding="utf-8"))
+msg = json.load(open(RAIZ / "dados/mensagem-da-semana.json", encoding="utf-8"))
+
+SLUG = {"Grécia": "grecia", "França": "franca", "Os Druidas": "os-druidas", "Laços de Amor": "lacos-de-amor",
+        "Os Mistérios Sagrados do Amor": "os-misterios-sagrados-do-amor", "Janelas do Infinito": "janelas-do-infinito",
+        "O Sol da Verdade": "o-sol-da-verdade", "O Príncipe e o Profeta": "o-principe-e-o-profeta",
+        "Fragmentos da Minha Mediunidade": "fragmentos-da-minha-mediunidade"}
+ESGOTADO = {"Grécia", "Os Druidas"}
+livros = []
+for b in base["books"] + base["proprio"]:
+    b = dict(b)
+    b["slug"] = SLUG[b["t"]]
+    b["proprio"] = bool(b.get("autor"))
+    b["breve"] = b["y"] == "Em breve"
+    livros.append(b)
+romances = [b for b in livros if not b["proprio"]]
+publicados = [b for b in romances if not b["breve"]]
+por_titulo = {b["t"]: b for b in livros}
+
+ORN = '<p class="orn" aria-hidden="true"><svg viewBox="0 0 84 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 8h30M54 8h30"/><path d="M42 2c-3 3-3 9 0 12 3-3 3-9 0-12z"/><circle cx="35" cy="8" r="1.4" fill="currentColor" stroke="none"/><circle cx="49" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg></p>'
+
+ICONS = {
+ "inicio": '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+ "livros": '<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/>',
+ "sobre": '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ "estudar": '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>',
+ "contato": '<path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>',
+}
+MENU = [("inicio", "Início", "index.html"), ("livros", "Livros", "livros/index.html"),
+        ("sobre", "A Mônica e a Liz", "sobre/index.html"), ("estudar", "Estudar", "estudar/index.html"),
+        ("contato", "Contato", "contato/index.html")]
+TAB_CURTO = {"sobre": "A Mônica"}
+
+
+def page(path, title, desc, body, active, root, og_img="img/og-monica-dabus.jpg", jsonld=None, og_type="website"):
+    url = BASE + path.replace("index.html", "")
+    menu = "".join(f'<a href="{root}{h}"{" aria-current=page" if k == active else ""}>{e(n)}</a>' for k, n, h in MENU[1:])
+    tab = "".join(f'<a href="{root}{h}"{" aria-current=page" if k == active else ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">{ICONS[k]}</svg>{e(TAB_CURTO.get(k, n))}</a>' for k, n, h in MENU)
+    foot = "".join(f'<a href="{root}{h}">{e(n)}</a>' for k, n, h in MENU[1:])
+    ld = f'\n<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    out = f'''<!DOCTYPE html>
+<html lang="pt-BR" data-root="{root}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="theme-color" content="#FCF9F6">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Mônica Dabus">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{e(url)}">
+<meta property="og:image" content="{e(BASE + og_img)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{root}img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="{root}img/icone-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{root}img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}css/site.css">{ld}
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><div class="wrap">
+ <a class="logo" href="{root}index.html"><b>Mônica Dabus</b><span>médium psicógrafa</span></a>
+ <nav class="menu" aria-label="Principal">{menu}</nav>
+</div></header>
+<main id="conteudo">
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+ <div><a class="logo" href="{root}index.html"><b>Mônica Dabus</b><span>romances do Espírito Liz</span></a>
+ <p style="margin:14px 0 0;max-width:46ch">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p></div>
+ <nav aria-label="Rodapé">{foot}</nav>
+ <small>© {ANO} Mônica Dabus · Editora CEAC · Bauru, SP · Livros à venda na <a href="https://www.candeia.com/" target="_blank" rel="noopener">Candeia</a></small>
+</div></footer>
+<nav class="tabbar" aria-label="Navegação rápida">{tab}</nav>
+<script src="{root}js/site.js" defer></script>
+</body>
+</html>
+'''
+    dest = RAIZ / path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(out, encoding="utf-8")
+
+
+def cover(b, root, eager=False, flag=True):
+    tag = ""
+    if flag and b["t"] in ESGOTADO:
+        tag = '<span class="flag">esgotado</span>'
+    if b.get("img"):
+        return f'<span class="cover">{tag}<img src="{root}img/capa-{b["img"]}.jpg" alt="Capa do livro {e(b["t"])}" width="600" height="900"{"" if eager else " loading=lazy"}></span>'
+    return f'<span class="cover text"><b>{e(b["t"])}</b><i>{e(b["s"])}</i></span>'
+
+
+def shelf(lst, root):
+    items = []
+    for b in lst:
+        items.append(f'<li><a href="{root}livros/{b["slug"]}/index.html">{cover(b, root)}<span class="yr">{e(b["y"])}</span><h3>{e(b["t"])}</h3><span class="sub">{e(b["s"])}</span></a></li>')
+    return '<ul class="shelf">' + "".join(items) + "</ul>"
+
+
+ano = lambda d: (d or "")[:4]
+MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+
+def press_list(root):
+    L = sorted([x for x in imprensa if x.get("titulo")], key=lambda x: x.get("data", ""), reverse=True)
+    return "".join(f'<li><span class="meta">{e(x["veiculo"])} · {ano(x.get("data"))}</span><div><a class="t" href="{e(x["link"])}" target="_blank" rel="noopener">{e(x["titulo"])}</a></div></li>' for x in L)
+
+
+def video_list(lst):
+    return "".join(f'<li><span class="meta">{e(p.get("tipo"))} · {ano(p.get("data"))}</span><div><a class="t" href="{e(p["link"])}" target="_blank" rel="noopener">{e(p["titulo"])}</a>{"<p>" + e(p["descricao"]) + "</p>" if p.get("descricao") else ""}</div></li>' for p in lst)
+
+
+DIALOG = '''<dialog id="rd" aria-labelledby="rdt"><button class="close" id="rdx" type="button" aria-label="Fechar">×</button>
+<div class="txt"><div id="rdm"></div><span class="label" id="rdk"></span><h2 id="rdt"></h2><div class="body" id="rdb"></div></div></dialog>'''
+
+PESSOA = {"@context": "https://schema.org", "@type": "Person", "name": "Mônica Dabus",
+          "description": "Médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP). Psicografou os romances do Espírito Liz.",
+          "url": BASE, "image": BASE + "img/monica-sobre.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Bauru", "addressRegion": "SP", "addressCountry": "BR"}}
+
+# ---------------------------------------------------------------- INÍCIO
+R = ""
+destaque = por_titulo["O Sol da Verdade"]
+msg_t = "“" + msg["texto"].strip().strip('"“”') + "”"
+body = f'''
+<section class="hero"><div class="wrap split">
+ <div class="fade">
+  <span class="label">Romances espíritas históricos pelo Espírito Liz</span>
+  <h1>Histórias que atravessam <em>o tempo</em> para falar à alma</h1>
+  <p class="lede">Da Grécia dos deuses ao Brasil Imperial, cada romance psicografado por Mônica Dabus convida a olhar a vida pela lente da imortalidade, do amor e da reencarnação.</p>
+  <div class="actions"><a class="btn" href="livros/index.html">Conhecer os livros</a><a class="btn ghost" href="sobre/index.html">Quem é a Mônica</a></div>
+ </div>
+ <figure class="fade d2"><img src="img/monica-contato.jpg" alt="Mônica Dabus sorrindo, sentada ao lado de uma pilha com os livros da Liz" width="1100" height="733" fetchpriority="high"><figcaption>Mônica Dabus com os romances da Liz, publicados pela Editora CEAC.</figcaption></figure>
+</div></section>
+
+<section class="sec tight paper" aria-labelledby="portas"><div class="wrap">
+ <div class="head"><h2 id="portas">Por onde você quer começar?</h2></div>
+ <ul class="doors">
+  <li><a href="estudar/index.html#perda"><b>Estou passando por uma perda</b><span>Leituras de consolo e um lugar para ser ouvido.</span></a></li>
+  <li><a href="sobre/index.html#mediunidade"><b>Quero entender a mediunidade</b><span>O que é a psicografia, explicado à luz de Kardec.</span></a></li>
+  <li><a href="estudar/index.html#trilhas"><b>Quero começar a estudar o Espiritismo</b><span>Caminhos de leitura, perguntas frequentes e palestras.</span></a></li>
+  <li><a href="livros/index.html"><b>Quero conhecer os romances da Liz</b><span>Oito livros, da Grécia antiga ao Brasil Imperial.</span></a></li>
+ </ul>
+</div></section>
+
+<section class="sec" aria-labelledby="ultimo"><div class="wrap feature">
+ <a href="livros/{destaque["slug"]}/index.html" aria-hidden="true" tabindex="-1">{cover(destaque, R)}</a>
+ <div>
+  <span class="label">Romance mais recente · {destaque["y"]}</span>
+  <h2 id="ultimo">{e(destaque["t"])}</h2>
+  <p class="muted" style="font-style:italic;font-size:20px;margin-top:-6px">{e(destaque["s"])}</p>
+  <p>{e(destaque["d"][:330].rsplit(" ",1)[0])}…</p>
+  <div class="actions"><a class="btn" href="livros/{destaque["slug"]}/index.html">Ler sobre o livro</a><a class="btn ghost" href="{e(destaque["buy"][0])}" target="_blank" rel="noopener">Comprar na Candeia</a></div>
+ </div>
+</div></section>
+
+<section class="sec tight" aria-labelledby="todos"><div class="wrap">
+ <div class="head"><h2 id="todos">Os livros da Liz</h2><p class="lede">Romances psicografados por Mônica Dabus, publicados pela Editora CEAC.</p></div>
+ {shelf(romances + [por_titulo["Fragmentos da Minha Mediunidade"]], R)}
+</div></section>
+
+{ORN}
+
+<section class="sec tight" aria-labelledby="mon"><div class="wrap split">
+ <figure class="portrait" style="max-width:440px"><img src="img/monica-sobre.jpg" alt="Mônica Dabus segurando o livro O Sol da Verdade" width="1100" height="733" loading="lazy"></figure>
+ <div>
+  <h2 id="mon">A médium e a autora espiritual</h2>
+  <p>Mônica Dabus é médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP). Há mais de uma década recebe os romances do Espírito Liz, que conduzem o leitor por diferentes épocas para mostrar que a alma é imortal e que cada existência é uma oportunidade de aprender a amar.</p>
+  <p class="give">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p>
+  <div class="actions"><a class="more" href="sobre/index.html">Conhecer a Mônica e a Liz</a></div>
+ </div>
+</div></section>
+
+<section class="sec paper" aria-labelledby="imp"><div class="wrap">
+ <div class="head"><h2 id="imp">Na imprensa</h2><p class="lede">Entrevistas e matérias sobre a Mônica e os livros da Liz.</p></div>
+ <ul class="list" id="imprensa">{press_list(R)}</ul>
+</div></section>
+
+<section class="sec blush center" aria-labelledby="msgh"><div class="wrap">
+ <h2 class="label" id="msgh" style="font-size:16px">Mensagem da semana</h2>
+ <p class="quote" id="msg-t">{e(msg_t)}</p>
+ <span class="cite" id="msg-f">{e(msg.get("fonte"))}</span>
+</div></section>
+
+<section class="sec tight" aria-labelledby="novos"><div class="wrap">
+ <div class="split" style="align-items:start">
+  <div><h2 id="novos">Novas obras a caminho</h2></div>
+  <ul class="list">
+   <li><span class="meta">Em breve</span><div><a class="t" href="livros/o-principe-e-o-profeta/index.html">O Príncipe e o Profeta</a><p>A jornada espiritual de Ramsés e Moisés, dois destinos entrelaçados no Egito dos faraós.</p></div></li>
+   <li><span class="meta">Em preparação</span><div><b>Ecos do Rio Li</b><p>Um novo romance da Liz ambientado na China, entre a cultura milenar e as vidas passadas de seus personagens.</p></div></li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="sec wine" aria-labelledby="fale"><div class="wrap split">
+ <div><h2 id="fale">Fale com a Mônica</h2><p class="lede">Convites para palestras em centros espíritas, mensagens de leitores e pedidos de livros.</p></div>
+ <div><a class="btn light" href="contato/index.html">Escrever para a Mônica</a></div>
+</div></section>
+'''
+page("index.html", "Mônica Dabus, médium psicógrafa: romances espíritas do Espírito Liz",
+     "Mônica Dabus, médium psicógrafa do CEAC de Bauru (SP). Romances espíritas históricos do Espírito Liz, publicados pela Editora CEAC.",
+     body, "inicio", "", jsonld=PESSOA)
+
+# ---------------------------------------------------------------- LIVROS
+R = "../"
+ordem = sorted(publicados, key=lambda b: b["y"])
+tl = []
+for w, t, l, i in est["tlData"]:
+    if i >= 0:
+        b = por_titulo[t]
+        tl.append(f'<li><span class="when">{e(w)}</span><a href="{b["slug"]}/index.html">{e(t)}</a><span class="where">{e(l)}</span></li>')
+    else:
+        tl.append(f'<li><span class="when">{e(w)}</span><b>{e(t)}</b><span class="where">{e(l)}</span></li>')
+body = f'''
+<section class="sec"><div class="wrap">
+ <div class="head"><h1>Os livros da Liz</h1><p class="lede">Romances espíritas históricos psicografados por Mônica Dabus e publicados pela Editora CEAC. Toque em um livro para ler a sinopse e saber onde comprar.</p></div>
+ {shelf(romances, R)}
+ <p class="muted small" style="margin-top:30px">Grécia e Os Druidas estão esgotados na editora e podem ser encontrados em sebos.</p>
+</div></section>
+
+<section class="sec tight paper" aria-labelledby="comecar"><div class="wrap split" style="align-items:start">
+ <div>
+  <h2 id="comecar">Por qual livro começar?</h2>
+  <p>A Mônica recomenda que o leitor novo comece por <a href="grecia/index.html"><i>Grécia</i></a> e siga a ordem histórica das histórias, mostrada ao lado.</p>
+  <p class="muted">Grécia e Os Druidas estão esgotados na editora. Os botões desses livros abrem uma busca em sebos.</p>
+ </div>
+ <div>
+  <h2 class="h3" style="font-size:clamp(28px,3vw,36px)">Uma família de Espíritos através dos séculos</h2>
+  <p class="muted">Os romances acompanham Espíritos que se reencontram em diferentes épocas para aprender, reparar e amar. Na ordem em que as histórias acontecem:</p>
+  <ol class="time">{"".join(tl)}</ol>
+ </div>
+</div></section>
+
+<section class="sec tight" aria-labelledby="propria"><div class="wrap feature">
+ <a href="fragmentos-da-minha-mediunidade/index.html" aria-hidden="true" tabindex="-1">{cover(por_titulo["Fragmentos da Minha Mediunidade"], R)}</a>
+ <div><span class="label">Da própria Mônica · 2022</span><h2 id="propria">Fragmentos da Minha Mediunidade</h2>
+ <p>Um relato sincero de como a mediunidade se desenvolveu em sua vida, das primeiras visões na infância à psicografia dos romances da Liz.</p>
+ <div class="actions"><a class="btn" href="fragmentos-da-minha-mediunidade/index.html">Ler sobre o livro</a></div></div>
+</div></section>
+'''
+page("livros/index.html", "Os livros da Liz · Mônica Dabus",
+     "Os romances espíritas históricos do Espírito Liz, psicografados por Mônica Dabus: Grécia, França, Os Druidas, Laços de Amor, Os Mistérios Sagrados do Amor, Janelas do Infinito e O Sol da Verdade.",
+     body, "livros", R)
+
+# ---------------------------------------------------------------- PÁGINA DE CADA LIVRO
+R = "../../"
+seq = [b for b in livros]
+for idx, b in enumerate(seq):
+    prev_b = seq[idx - 1] if idx > 0 else None
+    next_b = seq[idx + 1] if idx + 1 < len(seq) else None
+    autoria = [("Autora", "Mônica Dabus")] if b["proprio"] else [("Autora espiritual", "Liz"), ("Psicografia", "Mônica Dabus")]
+    facts = autoria + [("Editora", "Editora CEAC")]
+    if not b["breve"]:
+        facts.append(("Publicado em", b["y"]))
+    facts.append(("Época e lugar" if not b["proprio"] else "Gênero", b["lugar"]))
+    dl = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in facts)
+    buy = ""
+    if b.get("buy"):
+        buy = f'<div class="buy"><a class="btn" href="{e(b["buy"][0])}" target="_blank" rel="noopener">{e(b["buy"][1])}</a></div>'
+        if b["t"] in ESGOTADO:
+            buy += '<p class="note">Este livro está esgotado na editora. O botão abre uma busca em sebos na Estante Virtual.</p>'
+    elif b["breve"]:
+        buy = '<p class="note">Lançamento previsto pela Editora CEAC. Assim que estiver à venda, o link de compra aparece aqui.</p>'
+    pager = '<nav class="pager" aria-label="Outros livros">'
+    if prev_b:
+        pager += f'<a href="../{prev_b["slug"]}/index.html"><small>Livro anterior</small><b>{e(prev_b["t"])}</b></a>'
+    if next_b:
+        pager += f'<a class="nx" href="../{next_b["slug"]}/index.html"><small>Próximo livro</small><b>{e(next_b["t"])}</b></a>'
+    pager += "</nav>"
+    ld = {"@context": "https://schema.org", "@type": "Book", "name": b["t"] + ": " + b["s"], "inLanguage": "pt-BR",
+          "publisher": {"@type": "Organization", "name": "Editora CEAC"}, "description": b["d"],
+          "url": BASE + f"livros/{b['slug']}/"}
+    if b["proprio"]:
+        ld["author"] = {"@type": "Person", "name": "Mônica Dabus"}
+    else:
+        ld["author"] = {"@type": "Person", "name": "Liz (Espírito)"}
+        ld["contributor"] = {"@type": "Person", "name": "Mônica Dabus", "description": "médium psicógrafa"}
+    if not b["breve"]:
+        ld["datePublished"] = b["y"]
+    if b.get("img"):
+        ld["image"] = BASE + f"img/capa-{b['img']}.jpg"
+    nome_busca = b["t"].split(" Minha")[0] if b["proprio"] else b["t"]
+    body = f'''
+<section class="sec"><div class="wrap">
+ <p class="crumb"><a href="../index.html">Livros</a> › {e(b["t"])}</p>
+ <article class="book">
+  <div>{cover(b, R, eager=True)}</div>
+  <div>
+   <h1>{e(b["t"])}</h1>
+   <p class="subt">{e(b["s"])}</p>
+   <dl class="facts">{dl}</dl>
+   <h2 class="label" style="font-size:16px">Sinopse</h2>
+   <p>{e(b["d"])}</p>
+   {buy}
+   <p class="muted small" style="margin-top:22px">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p>
+  </div>
+ </article>
+</div></section>
+<section class="sec tight paper" id="book-media" data-book="{e(nome_busca)}" hidden aria-labelledby="bm"><div class="wrap">
+ <div class="head"><h2 id="bm">Lançamento e entrevistas</h2><p class="lede">Vídeos e matérias sobre este livro.</p></div>
+ <ul class="list" id="book-media-list"></ul>
+</div></section>
+<section class="sec tight"><div class="wrap">{pager}</div></section>
+{DIALOG}
+'''
+    og = f"img/capa-{b['img']}.jpg" if b.get("img") else "img/og-monica-dabus.jpg"
+    titulo = f"{b['t']}: {b['s']}" if not b["proprio"] else b["t"]
+    page(f"livros/{b['slug']}/index.html", f"{titulo} · Mônica Dabus",
+         (b["d"][:155].rsplit(" ", 1)[0] + "…"), body, "livros", R, og_img=og, jsonld=ld, og_type="book")
+
+# ---------------------------------------------------------------- A MÔNICA E A LIZ
+R = "../"
+body = f'''
+<section class="sec"><div class="wrap split">
+ <figure class="portrait"><img src="../img/monica-sobre.jpg" alt="Mônica Dabus segurando o livro O Sol da Verdade" width="1100" height="733" fetchpriority="high"></figure>
+ <div>
+  <h1>Mônica Dabus</h1>
+  <p class="lede">Médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP), onde se dedica ao estudo da Doutrina Espírita, ao passe e ao atendimento fraterno.</p>
+  <p>Há mais de uma década ela recebe os romances históricos do Espírito Liz. Para dar vida às obras, viaja aos lugares onde as histórias se passam, da Grécia ao Egito, da França à China, e caminha pelas ruas, templos e paisagens que inspiram as páginas.</p>
+  <p>É também autora de <a href="../livros/fragmentos-da-minha-mediunidade/index.html"><i>Fragmentos da minha mediunidade</i></a>, em que conta, com simplicidade, como a mediunidade se desenvolveu em sua vida.</p>
+  <div class="stats"><div><b>2013</b>primeiro romance</div><div><b>7</b>romances da Liz</div><div><b>8</b>livros publicados</div></div>
+  <p class="give">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p>
+ </div>
+</div></section>
+
+<section class="sec wine" aria-labelledby="liz"><div class="wrap liz">
+ <div class="mark" aria-hidden="true">Liz</div>
+ <div>
+  <h2 id="liz">A autora espiritual</h2>
+  <p>Liz é o Espírito que assina os romances. Por meio da psicografia, ela conduz o leitor a diferentes épocas e civilizações, mostrando que a alma é imortal e que cada existência é uma oportunidade de aprender a amar.</p>
+  <p>Suas histórias unem pesquisa histórica, emoção e os princípios da Codificação de Allan Kardec.</p>
+  <p style="margin-top:18px"><a href="../livros/index.html">Conhecer os livros da Liz</a></p>
+ </div>
+</div></section>
+
+<section class="sec" id="mediunidade" aria-labelledby="medh"><div class="wrap split" style="align-items:start">
+ <div>
+  <h2 id="medh">A psicografia</h2>
+  <p>Para o Espiritismo, a mediunidade é uma faculdade natural do ser humano, que permite perceber a influência dos Espíritos e servir de intermediário para suas comunicações.</p>
+  <p>A psicografia é a forma de mediunidade em que o Espírito se comunica pela escrita, usando a mão do médium. Allan Kardec estudou esse fenômeno em <i>O Livro dos Médiuns</i>, mostrando que ele acontece segundo leis naturais, sem nada de sobrenatural ou milagroso.</p>
+  <p>O médium não é autor das ideias, mas também não é uma máquina: seu preparo, seu estudo e sua conduta moral influenciam a qualidade da comunicação. Por isso, a psicografia séria pede disciplina, humildade e estudo constante.</p>
+  <blockquote class="kardec">“Toda pessoa que sente num grau qualquer a influência dos Espíritos é — por isso mesmo — um médium. Esta faculdade é inerente ao homem e, por conseguinte, não é um privilégio exclusivo.”<cite>Texto da obra: Allan Kardec, <i>O Livro dos Médiuns</i>, item 159</cite></blockquote>
+ </div>
+ <div>
+  <h3 style="margin-bottom:22px">Como o trabalho acontece</h3>
+  <ol class="steps">
+   <li><div><h3>Preparação</h3><p>Prece, harmonização e um ambiente sereno abrem cada momento de escrita.</p></div></li>
+   <li><div><h3>A escrita</h3><p>Liz transmite a narrativa e Mônica escreve, em sessões regulares, ao longo de meses.</p></div></li>
+   <li><div><h3>Pesquisa e viagem</h3><p>Mônica visita os lugares das histórias e estuda a cultura de cada época.</p></div></li>
+   <li><div><h3>Revisão e estudo</h3><p>O texto é revisado com cuidado e confrontado com os princípios da Codificação.</p></div></li>
+   <li><div><h3>Publicação</h3><p>A obra é editada pela Editora CEAC, e 100% da renda é revertida para o CEAC e para as obras assistenciais.</p></div></li>
+  </ol>
+  <p><a class="more" href="../estudar/index.html#perguntas">Dúvidas sobre mediunidade</a></p>
+ </div>
+</div></section>
+
+<section class="sec paper" id="agenda-imprensa" aria-labelledby="agh"><div class="wrap">
+ <div class="head"><h2 id="agh">Agenda e imprensa</h2></div>
+ <div class="split" style="align-items:start">
+  <div>
+   <h3>Próximos encontros</h3>
+   <ul class="list" id="agenda" hidden></ul>
+   <div class="invite" id="agenda-convite"><p>Palestras, lançamentos e encontros da Mônica aparecem aqui assim que forem marcados. Quer levar a Mônica ao seu centro espírita?</p><a class="btn ghost" href="../contato/index.html?assunto=Convite%20para%20palestra">Convidar a Mônica</a></div>
+  </div>
+  <div>
+   <h3>Na imprensa</h3>
+   <ul class="list" id="imprensa">{press_list(R)}</ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" aria-labelledby="cartash"><div class="wrap narrow">
+ <h2 id="cartash">Cartas de leitores</h2>
+ <ul class="list" id="cartas" hidden></ul>
+ <div class="invite" style="margin-top:20px"><p>Algum livro da Liz tocou a sua vida? Escreva para a Mônica. Com a sua autorização, seu primeiro nome, sua cidade e a sua carta podem aparecer aqui.</p><a class="btn ghost" href="../contato/index.html?assunto=Carta%20de%20leitor">Enviar minha carta</a></div>
+</div></section>
+'''
+page("sobre/index.html", "A Mônica e a Liz · Mônica Dabus",
+     "Quem é Mônica Dabus, médium psicógrafa do CEAC de Bauru (SP), e quem é Liz, o Espírito que assina os romances. Como acontece a psicografia.",
+     body, "sobre", R, jsonld=PESSOA)
+
+# ---------------------------------------------------------------- ESTUDAR
+tri = {t["k"]: t for t in est["trilhas"]}
+def trail(t, idattr=""):
+    lis = "".join(f'<li><b>{e(a)}</b><span>{e(c)}</span></li>' for a, c in t["l"])
+    return f'<article class="trail"{idattr}><h3>{e(t["k"])}</h3><p class="for">{e(t["f"])}</p><ol>{lis}</ol></article>'
+faqs = "".join(f'<details{"" if i else " open"}><summary>{e(q)}</summary><div class="ans"><p style="margin:0">{e(a)}</p><q>{e(c)}</q><small>Texto da obra: {e(r)}</small></div></details>' for i, (q, a, c, r) in enumerate(est["faqs"]))
+temas = "".join(f'<article><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p><ul>{"".join(f"<li><i>{e(x)}</i>, {e(y)}</li>" for x, y in t["l"])}</ul></article>' for t in est["temas"])
+refs = "".join(f'<li><span class="meta">{e(a)}</span><div><b>{e(t)}</b><p>{e(d.split(". ")[0])}.</p></div></li>' for t, a, d in est["refs"])
+vids = sorted([p for p in palestras if p.get("titulo") and not p.get("exemplo")], key=lambda p: p.get("data", ""), reverse=True)
+body = f'''
+<section class="sec"><div class="wrap">
+ <div class="head" style="margin-bottom:0"><h1>Estudar</h1><p class="lede">Caminhos de leitura, perguntas frequentes e palestras, para quem deseja conhecer a Doutrina Espírita ou aprofundar o estudo.</p>
+ <nav class="subnav" aria-label="Nesta página"><a href="#perda">Para quem perdeu alguém</a><a href="#trilhas">Trilhas de estudo</a><a href="#perguntas">Perguntas frequentes</a><a href="#palestras-h">Palestras e vídeos</a><a href="#reflexoes-h">Reflexões</a><a href="#temas">Leituras por tema</a></nav></div>
+</div></section>
+
+<section class="sec tight paper" id="perda" aria-labelledby="perdah"><div class="wrap split" style="align-items:start">
+ <div>
+  <h2 id="perdah">Para quem está passando por uma perda</h2>
+  <p>A saudade de quem partiu é uma das dores mais fundas. O Espiritismo ensina que a vida continua, que os laços de amor não se rompem com a morte do corpo e que o reencontro é uma certeza.</p>
+  <div class="care">
+   <p><b>Ninguém precisa atravessar isso sem apoio.</b> O atendimento fraterno do CEAC e das casas espíritas é um espaço gratuito de escuta e acolhimento.</p>
+   <p>Se a dor estiver pesada demais, ligue para o <b>CVV, no 188</b>. A ligação é gratuita e o atendimento funciona 24 horas, todos os dias.</p>
+  </div>
+ </div>
+ {trail(tri["Quem passa por uma perda"])}
+</div></section>
+
+<section class="sec tight" id="trilhas" aria-labelledby="trilhash"><div class="wrap">
+ <div class="head"><h2 id="trilhash">Trilhas de estudo</h2><p class="lede">Caminhos de leitura para seguir no seu ritmo.</p></div>
+ <div class="trails">{trail(tri["Para quem está começando"])}{trail(tri["Médiuns em formação"])}</div>
+</div></section>
+
+{ORN}
+
+<section class="sec tight" id="perguntas" aria-labelledby="faqh"><div class="wrap split" style="align-items:start">
+ <div><h2 id="faqh">Dúvidas sobre mediunidade</h2><p class="muted">Respostas simples, com a indicação de onde o tema aparece nas obras de Allan Kardec, para quem quiser aprofundar. Citações da tradução de Ery Lopes.</p></div>
+ <div>{faqs}</div>
+</div></section>
+
+<section class="sec paper" aria-labelledby="palestras-h"><div class="wrap">
+ <div class="head"><h2 id="palestras-h">Palestras e vídeos</h2><p class="lede">Palestras da Mônica, noites de lançamento e entrevistas.</p></div>
+ <ul class="list" id="palestras">{video_list(vids)}</ul>
+</div></section>
+
+<section class="sec tight" aria-labelledby="reflexoes-h"><div class="wrap narrow">
+ <h2 id="reflexoes-h">Reflexões</h2>
+ <ul class="list" id="reflexoes" hidden></ul>
+ <div class="invite" id="reflexoes-convite" style="margin-top:16px"><p>Aqui a Mônica vai publicar reflexões sobre mediunidade, atendimento fraterno, o Evangelho e as viagens que inspiram os livros. A primeira está sendo preparada.</p><a class="more" href="#palestras-h">Enquanto isso, assista às palestras</a></div>
+</div></section>
+
+<section class="sec tight paper" id="temas" aria-labelledby="temash"><div class="wrap">
+ <div class="head"><h2 id="temash">Leituras por tema</h2><p class="lede">As Obras Básicas de Allan Kardec organizadas pelos temas que mais trazem as pessoas ao Espiritismo. As indicações comentadas da Mônica serão acrescentadas aos poucos.</p></div>
+ <div class="themes">{temas}</div>
+</div></section>
+
+<section class="sec tight" aria-labelledby="refh"><div class="wrap">
+ <div class="head"><h2 id="refh">As Obras Básicas</h2></div>
+ <ul class="list">{refs}</ul>
+</div></section>
+{DIALOG}
+'''
+page("estudar/index.html", "Estudar o Espiritismo · Mônica Dabus",
+     "Trilhas de leitura, consolo para quem perdeu alguém, perguntas frequentes sobre mediunidade com citações de Kardec e palestras de Mônica Dabus.",
+     body, "estudar", R)
+
+# ---------------------------------------------------------------- CONTATO
+body = '''
+<section class="sec"><div class="wrap split" style="align-items:start">
+ <div>
+  <h1>Fale com a Mônica</h1>
+  <p class="lede">Envie sua mensagem, convide a Mônica para uma palestra ou peça informações sobre os livros.</p>
+  <ul class="list" style="margin-top:26px">
+   <li><span class="meta">Palestras</span><div><p style="margin:0">Convites de centros espíritas e eventos.</p></div></li>
+   <li><span class="meta">Livros</span><div><p style="margin:0">Pedidos, lançamentos e informações. Os livros estão à venda na <a href="https://www.candeia.com/" target="_blank" rel="noopener">Candeia</a>.</p></div></li>
+   <li><span class="meta">Leitores</span><div><p style="margin:0">Cartas e mensagens sobre os livros da Liz.</p></div></li>
+  </ul>
+ </div>
+ <form class="form" id="contato-form" novalidate>
+  <div class="two">
+   <div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
+   <div class="field"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+  </div>
+  <div class="field"><label for="assunto">Assunto</label><select id="assunto" name="assunto"><option>Mensagem para a Mônica</option><option>Convite para palestra</option><option>Pedido de livros</option><option>Carta de leitor</option></select></div>
+  <div class="field"><label for="mensagem">Sua mensagem</label><textarea id="mensagem" name="mensagem" required></textarea></div>
+  <div><button class="btn" type="submit">Enviar mensagem</button></div>
+  <p class="status" id="status" role="status" tabindex="-1">O envio pelo site ainda está sendo ligado ao e-mail da Mônica, e esta mensagem não foi enviada. Por favor, tente novamente em alguns dias.</p>
+ </form>
+</div></section>
+'''
+page("contato/index.html", "Contato · Mônica Dabus",
+     "Fale com Mônica Dabus: convites para palestras em centros espíritas, mensagens de leitores e pedidos de livros.",
+     body, "contato", R)
+
+print("Páginas geradas.")
