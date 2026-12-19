@@ -312,23 +312,25 @@ dialog .body blockquote{border-left:2px solid var(--gold);margin:1em 0;padding:.
 .carrossel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .carrossel li>em{margin-top:0}
 
-/* Pelos caminhos da Liz: fotos de viagem */
-.fotos{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px}
-.fotos li{margin:0;font-size:15.5px;line-height:1.4;color:var(--soft)}
-.fotos a{display:block;overflow:hidden;background:var(--blush);aspect-ratio:3/4;margin-bottom:10px}
-.fotos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-.fotos a:hover img{transform:scale(1.03)}
-.fotos a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.fotos.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}
-.fotos.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fotos.solo{grid-template-columns:minmax(0,560px)}
-.fotos.solo a{aspect-ratio:auto}
-@media(max-width:820px){.fotos.quatro{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.fotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.fotos li{font-size:14px}}
-dialog.ft{width:min(1100px,calc(100vw - 16px));background:#1f1818;color:#f3e9e6;overflow:visible}
-dialog.ft figure{margin:0;padding:14px 14px 16px;text-align:center}
-dialog.ft img{max-width:100%;max-height:78vh;width:auto;height:auto;margin:0 auto;display:block}
-dialog.ft figcaption{margin-top:12px;font-size:16px;color:#e8d9d5}
-dialog.ft .close{z-index:2}
-dialog.ft .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(252,249,246,.9);color:var(--ink);font-size:30px;line-height:1;cursor:pointer}
-dialog.ft .pv{left:8px}dialog.ft .nx{right:8px}
+/* Pelos caminhos da Liz: viagens ligadas aos livros */
+.trips{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,340px));gap:28px}
+.trips li{margin:0}
+.trips a{display:block;color:var(--ink);text-decoration:none}
+.trips .mos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:3/2;overflow:hidden;margin-bottom:12px;background:var(--blush)}
+.trips .mos img{width:100%;height:100%;object-fit:cover;display:block}
+.trips .mos img:first-child{grid-row:1/3}
+.trips .label{display:block;margin-bottom:2px}
+.trips b{display:block;font:500 24px/1.2 var(--display);margin-bottom:2px}
+.trips a:hover b{color:var(--rose)}
+.trip{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;align-items:start}
+.tripbook{display:block;text-decoration:none}
+.tripbook .cover{margin-bottom:10px}
+@media(max-width:620px){.trip{grid-template-columns:minmax(0,1fr);gap:0}.tripbook{order:2;margin-top:18px}.tripbook .cover{display:none}.trips{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.trips b{font-size:19px}.trips .mos{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr}.trips .mos img:not(:first-child){display:none}.trips .mos img:first-child{grid-row:auto}.trips .mos{aspect-ratio:4/5}}
+.fotos{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,170px));gap:18px 14px}
+.fotos li{margin:0;font-size:14px;line-height:1.35;color:var(--soft)}
+.fotos img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;margin-bottom:6px;background:var(--blush)}
+.fotos.solo{grid-template-columns:minmax(0,360px)}
+.fotos.solo img{aspect-ratio:auto}
+@media(max-width:520px){.fotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.fotos li{font-size:12.5px}}
+.split.sobre{align-items:start}
+@media(min-width:821px){.split.sobre .portrait{position:sticky;top:110px}}

@@ -24,6 +24,9 @@ base = json.load(open(AQUI / "livros-base.json", encoding="utf-8"))
 est = json.load(open(AQUI / "estudos-base.json", encoding="utf-8"))
 imprensa = json.load(open(RAIZ / "dados/imprensa.json", encoding="utf-8"))
 palestras = json.load(open(RAIZ / "dados/palestras.json", encoding="utf-8"))
+import hashlib
+VER_CSS = hashlib.md5((RAIZ / "css/site.css").read_bytes()).hexdigest()[:8]
+VER_JS = hashlib.md5((RAIZ / "js/site.js").read_bytes()).hexdigest()[:8]
 viag = json.load(open(AQUI / "viagens.json", encoding="utf-8"))
 msg = json.load(open(RAIZ / "dados/mensagem-da-semana.json", encoding="utf-8"))
 
@@ -37,7 +40,7 @@ for b in base["books"] + base["proprio"]:
     b = dict(b)
     b["slug"] = SLUG[b["t"]]
     b["proprio"] = bool(b.get("autor"))
-    b["breve"] = b["y"] == "Em breve"
+    b["breve"] = b["y"] in ("Em breve", "Em revisão")
     livros.append(b)
 romances = [b for b in livros if not b["proprio"]]
 publicados = [b for b in romances if not b["breve"]]
@@ -88,7 +91,7 @@ def page(path, title, desc, body, active, root, og_img="img/og-monica-dabus.jpg"
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}css/site.css?v=lirio2">{ld}
+<link rel="stylesheet" href="{root}css/site.css?v={VER_CSS}">{ld}
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -106,7 +109,7 @@ def page(path, title, desc, body, active, root, og_img="img/og-monica-dabus.jpg"
  <small>© {ANO} Mônica Dabus · Editora CEAC · Bauru, SP · Livros à venda na <a href="https://www.candeia.com/" target="_blank" rel="noopener">Candeia</a></small>
 </div></footer>
 <nav class="tabbar" aria-label="Navegação rápida">{tab}</nav>
-<script src="{root}js/site.js" defer></script>
+<script src="{root}js/site.js?v={VER_JS}" defer></script>
 </body>
 </html>
 '''
@@ -147,13 +150,21 @@ def video_list(lst):
 DIALOG = '''<dialog id="rd" aria-labelledby="rdt"><button class="close" id="rdx" type="button" aria-label="Fechar">×</button>
 <div class="txt"><div id="rdm"></div><span class="label" id="rdk"></span><h2 id="rdt"></h2><div class="body" id="rdb"></div></div></dialog>'''
 
-FOTO_DLG = '''<dialog id="ft" class="ft" aria-label="Foto ampliada"><button class="close" id="ftx" type="button" aria-label="Fechar">×</button>
-<figure><img id="fti" alt=""><figcaption id="ftc"></figcaption></figure>
-<button class="nav pv" id="ftp" type="button" aria-label="Foto anterior">‹</button><button class="nav nx" id="ftn" type="button" aria-label="Próxima foto">›</button></dialog>'''
-
 def fotos(lst, root, cls="fotos"):
-    li = "".join(f'<li><a href="{root}{f}" data-foto><img src="{root}{f}" alt="{e(leg)}" width="{w}" height="{h}" loading="lazy" decoding="async"></a><span>{e(leg)}</span></li>' for f, leg, w, h in lst)
+    li = "".join(f'<li><img src="{root}{f}" alt="{e(leg)}" width="{w}" height="{h}" loading="lazy" decoding="async"><span>{e(leg)}</span></li>' for f, leg, w, h in lst)
     return f'<ul class="{cls}">{li}</ul>'
+
+# viagens: (chave, país, livro, slug do livro ou None, fotos de capa do cartão)
+VIAGENS = [("egito", "Egito", "O Príncipe e o Profeta", "o-principe-e-o-profeta", [5, 0, 2]),
+           ("china", "China", "Ecos do Rio Li", None, [0, 4, 5])]
+
+def viagens_cards(root):
+    out = []
+    for k, pais, livro, slug, idx in VIAGENS:
+        imgs = "".join(f'<img src="{root}{viag[k][i][0]}" alt="" width="{viag[k][i][2]}" height="{viag[k][i][3]}" loading="lazy" decoding="async">' for i in idx)
+        sub = "Em revisão"
+        out.append(f'<li><a href="{root}caminhos/index.html#{k}"><span class="mos">{imgs}</span><span class="label">{e(pais)}</span><b>{e(livro)}</b><span class="muted small">{sub} · {len(viag[k])} fotos</span></a></li>')
+    return '<ul class="trips">' + "".join(out) + "</ul>"
 
 # viagens ligadas a cada livro (fotos em viagens.json)
 VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito"}
@@ -205,9 +216,8 @@ body = f'''
 </div></section>
 
 <section class="sec tight paper" aria-labelledby="cam"><div class="wrap">
- <div class="head"><h2 id="cam">Pelos caminhos da Liz</h2><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances da Liz. Algumas paisagens do Egito e da China, cenários dos livros mais novos.</p></div>
- {fotos([viag["egito"][5], viag["china"][0], viag["egito"][2], viag["china"][4]], R, "fotos quatro")}
- <p style="margin-top:26px"><a class="more" href="caminhos/index.html">Ver as fotos das viagens</a></p>
+ <div class="head"><h2 id="cam">Pelos caminhos da Liz</h2><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances da Liz. Veja as viagens e os livros que nasceram delas.</p></div>
+ {viagens_cards(R)}
 </div></section>
 
 {ORN}
@@ -238,13 +248,12 @@ body = f'''
  <div class="split" style="align-items:start">
   <div><h2 id="novos">Novas obras a caminho</h2></div>
   <ul class="list">
-   <li><span class="meta">Em breve</span><div><a class="t" href="livros/o-principe-e-o-profeta/index.html">O Príncipe e o Profeta</a><p>A jornada espiritual de Ramsés e Moisés, dois destinos entrelaçados no Egito dos faraós.</p></div></li>
-   <li><span class="meta">Em preparação</span><div><b>Ecos do Rio Li</b><p>Um novo romance da Liz ambientado na China, entre a cultura milenar e as vidas passadas de seus personagens.</p></div></li>
+   <li><span class="meta">Em revisão</span><div><a class="t" href="livros/o-principe-e-o-profeta/index.html">O Príncipe e o Profeta</a><p>A jornada espiritual de Ramsés e Moisés, dois destinos entrelaçados no Egito dos faraós.</p></div></li>
+   <li><span class="meta">Em revisão</span><div><b>Ecos do Rio Li</b><p>Um novo romance da Liz ambientado na China milenar, entre a cultura antiga e as vidas passadas de seus personagens.</p></div></li>
   </ul>
  </div>
 </div></section>
 
-{FOTO_DLG}
 <section class="sec wine" aria-labelledby="fale"><div class="wrap split">
  <div><h2 id="fale">Fale com a Mônica</h2><p class="lede">Convites para palestras em centros espíritas, mensagens de leitores e pedidos de livros.</p></div>
  <div><a class="btn light" href="contato/index.html">Escrever para a Mônica</a></div>
@@ -284,11 +293,10 @@ body = f'''
  </div>
 </div></section>
 
-<section class="sec tight" aria-labelledby="cam"><div class="wrap split">
- <div><h2 id="cam">Pelos caminhos da Liz</h2><p>A Mônica viajou aos lugares onde acontecem quase todos os romances. Veja as fotos das viagens ao Egito e à China.</p><p><a class="more" href="../caminhos/index.html">Ver as fotos das viagens</a></p></div>
- {fotos([viag["egito"][5], viag["china"][1]], R, "fotos dois")}
+<section class="sec tight" aria-labelledby="cam"><div class="wrap">
+ <div class="head"><h2 id="cam">Pelos caminhos da Liz</h2><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances. Veja as viagens e os livros que nasceram delas.</p></div>
+ {viagens_cards(R)}
 </div></section>
-{FOTO_DLG}
 
 <section class="sec tight" aria-labelledby="propria"><div class="wrap feature">
  <a href="fragmentos-da-minha-mediunidade/index.html" aria-hidden="true" tabindex="-1">{cover(por_titulo["Fragmentos da Minha Mediunidade"], R)}</a>
@@ -319,7 +327,7 @@ for idx, b in enumerate(seq):
         if b["t"] in ESGOTADO:
             buy += '<p class="note">Este livro está esgotado na editora. O botão abre uma busca em sebos na Estante Virtual.</p>'
     elif b["breve"]:
-        buy = '<p class="note">Lançamento previsto pela Editora CEAC. Assim que estiver à venda, o link de compra aparece aqui.</p>'
+        buy = '<p class="note">Este livro está em revisão. Assim que estiver à venda pela Editora CEAC, o link de compra aparece aqui.</p>'
     pager = '<nav class="pager" aria-label="Outros livros">'
     if prev_b:
         pager += f'<a href="../{prev_b["slug"]}/index.html"><small>Livro anterior</small><b>{e(prev_b["t"])}</b></a>'
@@ -375,7 +383,6 @@ for idx, b in enumerate(seq):
 {ORN}
 <section class="sec tight"><div class="wrap">{pager}</div></section>
 {DIALOG}
-{FOTO_DLG if extra else ""}
 '''
     og = f"img/capa-{b['img']}.jpg" if b.get("img") else "img/og-monica-dabus.jpg"
     titulo = f"{b['t']}: {b['s']}" if not b["proprio"] else b["t"]
@@ -386,19 +393,25 @@ for idx, b in enumerate(seq):
 R = "../"
 body = f'''
 <section class="sec"><div class="wrap">
- <div class="head"><h1>Pelos caminhos da Liz</h1><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances da Liz. Aqui estão algumas fotos dessas viagens, começando pelas mais recentes.</p></div>
- <div class="head" style="margin-top:56px"><span class="label">O Príncipe e o Profeta</span><h2 id="eg">Egito</h2><p class="lede">Os templos de Ramsés II, o Vale dos Reis e o Nilo, cenários da jornada de Ramsés e Moisés.</p></div>
- {fotos(viag["egito"], R)}
- <p style="margin-top:26px"><a class="more" href="../livros/o-principe-e-o-profeta/index.html">Conhecer O Príncipe e o Profeta</a></p>
+ <div class="head"><h1>Pelos caminhos da Liz</h1><p class="lede">A Mônica viajou aos lugares onde acontecem quase todos os romances da Liz. Cada viagem está ligada ao livro que ela inspirou, começando pelas mais recentes.</p></div>
+ {viagens_cards(R)}
 </div></section>
-{ORN}
-<section class="sec tight" aria-labelledby="ch"><div class="wrap">
- <div class="head"><span class="label">Ecos do Rio Li · em preparação</span><h2 id="ch">China</h2><p class="lede">O Rio Li, os jardins clássicos e a antiga Xi'an, onde nasce o novo romance da Liz.</p></div>
- {fotos(viag["china"], R)}
+<section class="sec tight paper" id="egito" aria-labelledby="eg"><div class="wrap trip">
+ <a class="tripbook" href="../livros/o-principe-e-o-profeta/index.html">{cover(por_titulo["O Príncipe e o Profeta"], R)}<span class="more">Conhecer o livro</span></a>
+ <div>
+  <span class="label">O Príncipe e o Profeta</span><h2 id="eg">Egito</h2><p class="lede">Os templos de Ramsés II, o Vale dos Reis e o Nilo, cenários da jornada de Ramsés e Moisés.</p>
+  {fotos(viag["egito"], R)}
+ </div>
+</div></section>
+<section class="sec tight" id="china" aria-labelledby="ch"><div class="wrap trip">
+ <div class="tripbook"><span class="cover text"><b>Ecos do Rio Li</b><i>Em revisão</i></span></div>
+ <div>
+  <span class="label">Ecos do Rio Li · em revisão</span><h2 id="ch">China</h2><p class="lede">O Rio Li, os jardins clássicos e a antiga Xi'an, onde nasce o novo romance da Liz.</p>
+  {fotos(viag["china"], R)}
+ </div>
 </div></section>
 {ORN}
 <section class="sec tight"><div class="wrap"><p class="muted">Em breve, mais fotos das viagens dos outros livros: Grécia, França, Irlanda, Kiev, Praga e Brasil.</p></div></section>
-{FOTO_DLG}
 '''
 page("caminhos/index.html", "Pelos caminhos da Liz: fotos das viagens · Mônica Dabus",
      "Fotos das viagens de Mônica Dabus aos lugares onde acontecem os romances do Espírito Liz: Egito e China.",
@@ -407,13 +420,16 @@ page("caminhos/index.html", "Pelos caminhos da Liz: fotos das viagens · Mônica
 # ---------------------------------------------------------------- A MÔNICA E A LIZ
 R = "../"
 body = f'''
-<section class="sec"><div class="wrap split">
+<section class="sec"><div class="wrap split sobre">
  <figure class="portrait"><img src="../img/monica-sobre.jpg" alt="Mônica Dabus segurando o livro O Sol da Verdade" width="1100" height="733" fetchpriority="high"></figure>
  <div>
   <h1>Mônica Dabus</h1>
-  <p class="lede">Médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP), onde se dedica ao estudo da Doutrina Espírita, ao passe e ao atendimento fraterno.</p>
-  <p>Há mais de uma década ela recebe os romances históricos do Espírito Liz. Para dar vida às obras, viaja aos lugares onde as histórias se passam, da Grécia ao Egito, da França à China, e caminha pelas ruas, templos e paisagens que inspiram as páginas.</p>
-  <p>É também autora de <a href="../livros/fragmentos-da-minha-mediunidade/index.html"><i>Fragmentos da minha mediunidade</i></a>, em que conta, com simplicidade, como a mediunidade se desenvolveu em sua vida.</p>
+  <p class="lede">Mônica Dabus é médium psicógrafa e dedica sua vida ao estudo e à vivência da Doutrina Espírita.</p>
+  <p>Formada em Desenho Industrial pela Unesp, chegou ao CEAC, Centro Espírita Amor e Caridade, em Bauru (SP), no ano 2000, e logo passou a integrar a diretoria da casa. Hoje é diretora de doutrina e atua também como passista e atendente fraterna, acolhendo quem chega à casa em busca de consolo e esclarecimento.</p>
+  <p>Em 2003, após concluir um curso de Espiritismo e Mediunidade, passou a desenvolver atividades mediúnicas, especialmente a psicografia. Foram dez anos de exercícios com a Liz, sob a orientação de Richard Simonetti e do professor Carlos Eduardo Noronha Luz, até a publicação do primeiro romance, em 2013. Desde então, ela recebe pela psicografia os romances históricos do Espírito Liz. São histórias que atravessam o tempo, da Grécia antiga ao Egito dos faraós, da França dos cátaros à Boêmia de Jan Hus, e que convidam o leitor a olhar a vida pela lente da imortalidade da alma, da reencarnação e do amor que nunca se perde.</p>
+  <p>Para cada obra, Mônica faz questão de ir até os lugares onde as histórias aconteceram. Caminha pelos templos, ruas e paisagens que aparecem nas páginas, estuda a cultura de cada época e volta com o coração cheio de imagens que ajudam a dar vida aos livros. Suas viagens mais recentes foram ao Egito e à China, cenários das próximas obras da Liz. <a href="../caminhos/index.html">Veja as fotos das viagens.</a></p>
+  <p>Também é autora de <a href="../livros/fragmentos-da-minha-mediunidade/index.html"><i>Fragmentos da minha mediunidade</i></a>, em que conta, com simplicidade e sinceridade, como a mediunidade foi se desenvolvendo em sua vida, sob a orientação da Liz.</p>
+  <p>Mãe de Daniele, Mariana e Gabriel e avó de Laura e Lívia, Mônica criou este espaço para que os livros da Liz cheguem a mais pessoas e para que cada leitor encontre, nessas histórias, um convite a estudar, refletir e amar mais.</p>
   <div class="stats"><div><b>2013</b>primeiro romance</div><div><b>7</b>romances da Liz</div><div><b>8</b>livros publicados</div></div>
   <p class="give">100% da renda dos livros é revertida para o CEAC e para as obras assistenciais.</p>
  </div>
@@ -423,8 +439,9 @@ body = f'''
  <div class="mark" aria-hidden="true">Liz</div>
  <div>
   <h2 id="liz">A autora espiritual</h2>
-  <p>Liz é o Espírito que assina os romances. Por meio da psicografia, ela conduz o leitor a diferentes épocas e civilizações, mostrando que a alma é imortal e que cada existência é uma oportunidade de aprender a amar.</p>
-  <p>Suas histórias unem pesquisa histórica, emoção e os princípios da Codificação de Allan Kardec.</p>
+  <p>Liz é o Espírito que assina os romances psicografados por Mônica Dabus. Quando se deixa perceber pela médium, apresenta-se com uma vestimenta hindu. Com delicadeza e profundidade, ela conduz o leitor por diferentes épocas e civilizações, revelando que a vida não começa no berço nem termina no túmulo, e que cada existência é uma nova oportunidade de aprender e de amar.</p>
+  <p>Em seus livros, personagens se reencontram através dos séculos para reparar erros, fortalecer laços e seguir crescendo. A pesquisa histórica dá cenário às histórias; os princípios da Codificação de Allan Kardec dão a elas o seu sentido mais profundo.</p>
+  <p>Desde 2013, são sete romances da Liz publicados pela Editora CEAC. Outros dois estão em revisão: <i>O Príncipe e o Profeta</i>, um romance no Egito Antigo, e <i>Ecos do Rio Li</i>, ambientado na China milenar.</p>
   <p style="margin-top:18px"><a href="../livros/index.html">Conhecer os livros da Liz</a></p>
  </div>
 </div></section>
