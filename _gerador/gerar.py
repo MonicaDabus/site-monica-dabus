@@ -188,7 +188,7 @@ body = f'''
   <p class="lede">Da Grécia dos deuses ao Brasil Imperial, cada romance psicografado por Mônica Dabus convida a olhar a vida pela lente da imortalidade, do amor e da reencarnação.</p>
   <div class="actions"><a class="btn" href="livros/index.html">Conhecer os livros</a><a class="btn ghost" href="sobre/index.html">Quem é a Mônica</a></div>
  </div>
- <figure class="fade d2"><img src="img/monica-contato.jpg" alt="Mônica Dabus sorrindo, sentada ao lado de uma pilha com os livros da Liz" width="1100" height="733" fetchpriority="high"><figcaption>Mônica Dabus com os romances da Liz, publicados pela Editora CEAC.</figcaption></figure>
+ <figure class="fade d2"><img class="livros" src="img/monica-livros.jpg" alt="Mônica Dabus sorrindo e estendendo uma pilha com os seus livros" width="854" height="1280" fetchpriority="high"><figcaption>Mônica Dabus com os livros publicados pela Editora CEAC.</figcaption></figure>
 </div></section>
 
 <section class="sec tight paper" aria-labelledby="portas"><div class="wrap">
