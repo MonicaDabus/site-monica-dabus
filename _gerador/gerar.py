@@ -410,17 +410,36 @@ page("sobre/index.html", "A Mônica e a Liz · Mônica Dabus",
 
 # ---------------------------------------------------------------- ESTUDAR
 tri = {t["k"]: t for t in est["trilhas"]}
+import re as _re, unicodedata as _ud
+def _slug(t):
+    t = _ud.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return _re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+CAPAS_FIXAS = {"Fragmentos da minha mediunidade": "capa-fragmentos.jpg"}
+def capa(titulo, autor, i):
+    f = CAPAS_FIXAS.get(titulo)
+    if f is None and (RAIZ / "img/leituras" / (_slug(titulo) + ".jpg")).exists():
+        f = "leituras/" + _slug(titulo) + ".jpg"
+    if f:
+        return f'<span class="cover"><img src="../img/{f}" alt="Capa de {e(titulo)}" loading="lazy" width="200" height="300"></span>'
+    return f'<span class="cover text t{i % 3}" aria-hidden="true"><b>{e(titulo)}</b><i>{e(autor)}</i></span>'
+def livro(it, i, n=None):
+    t, a = it[0], it[1]
+    c = f'<em>{e(it[2])}</em>' if len(it) > 2 and it[2] else ""
+    num = f'<span class="n">{n}</span>' if n else ""
+    cp = capa(t, a, i)
+    if 'cover text' in cp:
+        return f'<li>{num}{cp}<b class="sr">{e(t)}</b><span class="sr">{e(a)}</span>{c}</li>'
+    return f'<li>{num}{cp}<b>{e(t)}</b><span>{e(a)}</span>{c}</li>'
+def carrossel(itens, numerar=False, rotulo=""):
+    lis = "".join(livro(it, i, i + 1 if numerar else None) for i, it in enumerate(itens))
+    tag = "ol" if numerar else "ul"
+    return f'<{tag} class="carrossel" tabindex="0" aria-label="{e(rotulo)}">{lis}</{tag}>'
 def trail(t, idattr=""):
-    lis = "".join(f'<li><b>{e(a)}</b><span>{e(c)}</span></li>' for a, c in t["l"])
-    return f'<article class="trail"{idattr}><h3>{e(t["k"])}</h3><p class="for">{e(t["f"])}</p><ol>{lis}</ol></article>'
+    return f'<article class="trail"{idattr}><h3>{e(t["k"])}</h3><p class="for">{e(t["f"])}</p>{carrossel(t["l"], True, "Livros da trilha " + t["k"])}</article>'
 faqs = "".join(f'<details{"" if i else " open"}><summary>{e(q)}</summary><div class="ans"><p style="margin:0">{e(a)}</p><q>{e(c)}</q><small>Texto da obra: {e(r)}</small></div></details>' for i, (q, a, c, r) in enumerate(est["faqs"]))
-def tema_li(it):
-    x, y = it[0], it[1]
-    c = f' <span class="muted">— {e(it[2])}</span>' if len(it) > 2 else ""
-    return f"<li><i>{e(x)}</i>, {e(y)}{c}</li>"
 def tema_q(t):
     return f'<p class="tip"><q>{e(t["q"])}</q> <small>— Mônica</small></p>' if t.get("q") else ""
-temas = "".join(f'<article><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p>{tema_q(t)}<ul>{"".join(tema_li(it) for it in t["l"])}</ul></article>' for t in est["temas"])
+temas = "".join(f'<article><h3>{e(t["k"])}</h3><p>{e(t["f"])}</p>{tema_q(t)}{carrossel(t["l"], False, "Livros sobre " + t["k"])}</article>' for t in est["temas"])
 refs = "".join(f'<li><span class="meta">{e(a)}</span><div><b>{e(t)}</b><p>{e(d.split(". ")[0])}.</p></div></li>' for t, a, d in est["refs"])
 vids = sorted([p for p in palestras if p.get("titulo") and not p.get("exemplo")], key=lambda p: p.get("data", ""), reverse=True)
 body = f'''
