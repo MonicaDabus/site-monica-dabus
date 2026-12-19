@@ -199,12 +199,6 @@ body = f'''
  <figure class="fade d2"><img class="livros" src="img/monica-manuscrito.jpg" alt="Mônica Dabus folheando um manuscrito, com o livro O Sol da Verdade sobre a mesa" width="853" height="1280" fetchpriority="high"><figcaption>Mônica Dabus revisando um manuscrito.</figcaption></figure>
 </div></section>
 
-<section class="sec tight paper" aria-labelledby="portas"><div class="wrap">
- <div class="head"><h2 id="portas">Por onde você quer começar?</h2></div>
- <ul class="temas-ini">{"".join(f'<li><a href="estudar/index.html#tema-{slug_tema(t["k"])}"><b>{e(t["k"])}</b><span>{e(t["f"])}</span></a></li>' for t in est["temas"])}</ul>
- <p class="more-l"><a href="estudar/index.html">Ver todas as sugestões de estudo</a> · <a href="livros/index.html">Conhecer os romances da Liz</a></p>
-</div></section>
-
 <section class="sec" aria-labelledby="ultimo"><div class="wrap feature">
  <a href="livros/{destaque["slug"]}/index.html" aria-hidden="true" tabindex="-1">{cover(destaque, R)}</a>
  <div>
@@ -216,7 +210,7 @@ body = f'''
  </div>
 </div></section>
 
-<section class="sec tight" aria-labelledby="todos"><div class="wrap">
+<section class="sec tight blush-g" aria-labelledby="todos"><div class="wrap">
  <div class="head"><h2 id="todos">Os livros da Liz</h2><p class="lede">Romances psicografados por Mônica Dabus, publicados pela Editora CEAC.</p></div>
  {shelf(romances + [por_titulo["Fragmentos da Minha Mediunidade"]], R)}
 </div></section>
@@ -228,7 +222,7 @@ body = f'''
 
 {ORN}
 
-<section class="sec tight" aria-labelledby="mon"><div class="wrap split">
+<section class="sec wine-g" aria-labelledby="mon"><div class="wrap split">
  <figure class="portrait" style="max-width:440px"><img src="img/monica-sobre.jpg" alt="Mônica Dabus segurando o livro O Sol da Verdade" width="1100" height="733" loading="lazy"></figure>
  <div>
   <h2 id="mon">A médium e a autora espiritual</h2>
@@ -238,12 +232,18 @@ body = f'''
  </div>
 </div></section>
 
-<section class="sec paper" aria-labelledby="imp"><div class="wrap">
+<section class="sec temas-sec" aria-labelledby="portas"><div class="wrap">
+ <div class="head center-h"><span class="label">Sugestões de estudo</span><h2 id="portas">Temas para estudar</h2><p class="lede">Escolha um assunto e veja as leituras que a Mônica indica.</p></div>
+ <ul class="temas-ini">{"".join(f'<li><a href="estudar/index.html#tema-{slug_tema(t["k"])}" title="{e(t["f"])}">{e(t["k"])}</a></li>' for t in est["temas"])}</ul>
+ <p class="more-l"><a href="estudar/index.html">Ver todas as sugestões de estudo</a></p>
+</div></section>
+
+<section class="sec" aria-labelledby="imp"><div class="wrap">
  <div class="head"><h2 id="imp">Na imprensa</h2><p class="lede">Entrevistas e matérias sobre a Mônica e os livros da Liz.</p></div>
  <ul class="list" id="imprensa">{press_list(R)}</ul>
 </div></section>
 
-<section class="sec blush center" aria-labelledby="msgh"><div class="wrap">
+<section class="sec blush-g center" aria-labelledby="msgh"><div class="wrap">
  {LIRIO_P}
  <h2 class="label" id="msgh" style="font-size:16px">Mensagem da semana</h2>
  <p class="quote" id="msg-t">{e(msg_t)}</p>
