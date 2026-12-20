@@ -179,7 +179,7 @@ def viagens_cards(root):
 
 # viagens ligadas a cada livro (fotos em viagens.json)
 VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito", "o-sol-da-verdade": "praga", "os-druidas": "irlanda", "franca": "franca", "lacos-de-amor": "budapeste"}
-LANCAMENTO_LIVRO = {"o-sol-da-verdade": [0]}
+LANCAMENTO_LIVRO = {"o-sol-da-verdade": [0], "janelas-do-infinito": [1]}
 
 PESSOA = {"@context": "https://schema.org", "@type": "Person", "name": "Mônica Dabus",
           "description": "Médium psicógrafa e trabalhadora do CEAC, Centro Espírita Amor e Caridade, em Bauru (SP). Psicografou os romances do Espírito Liz.",
