@@ -168,7 +168,7 @@ VIAGENS = [("china", "China", "Ecos do Rio Li", None, [0, 4, 5], "Em revisão"),
            ("praga", "Praga", "O Sol da Verdade", "o-sol-da-verdade", [0, 1, 7], "Publicado em 2025"),
            ("budapeste", "Budapeste", "Laços de Amor", "lacos-de-amor", [0, 1], "Publicado em 2017"),
            ("irlanda", "Irlanda", "Os Druidas", "os-druidas", [0, 1, 2], "Publicado em 2015"),
-           ("franca", "Carcassonne, França", "França", "franca", [0, 2, 7], "Publicado em 2014")]
+           ("franca", "Carcassonne, França", "França", "franca", [0, 4, 8], "Publicado em 2014")]
 
 def viagens_cards(root):
     out = []
