@@ -135,6 +135,18 @@
    "Mônica autografando O Sol da Verdade",
    1179,
    782
+  ],
+  [
+   "img/viagens/lancamentos/lancamentos-02.jpg",
+   "Mônica no lançamento de Janelas do Infinito, com o marido, André, e os filhos Gabriel, Daniele e Mariana",
+   899,
+   492
+  ],
+  [
+   "img/viagens/lancamentos/lancamentos-03.jpg",
+   "Janelas do Infinito, publicado pela Editora CEAC",
+   509,
+   820
   ]
  ],
  "praga": [
@@ -201,6 +213,18 @@
  ],
  "franca": [
   [
+   "img/viagens/franca/franca-15.jpg",
+   "Mônica diante do Château Comtal, em Carcassonne",
+   1280,
+   960
+  ],
+  [
+   "img/viagens/franca/franca-16.jpg",
+   "Mapa da Cité de Carcassonne, com o castelo dos Trencavel e as muralhas",
+   1280,
+   960
+  ],
+  [
    "img/viagens/franca/franca-01.jpg",
    "O Château Comtal, na Cité de Carcassonne",
    1280,
@@ -209,6 +233,12 @@
   [
    "img/viagens/franca/franca-02.jpg",
    "Torres e muralhas da Cité de Carcassonne",
+   1280,
+   960
+  ],
+  [
+   "img/viagens/franca/franca-13.jpg",
+   "O fosso e as torres do Château Comtal, dentro das muralhas da Cité, onde a Mônica se hospedou",
    1280,
    960
   ],
@@ -239,6 +269,24 @@
   [
    "img/viagens/franca/franca-07.jpg",
    "Rua da cidade medieval, dentro das muralhas",
+   1280,
+   960
+  ],
+  [
+   "img/viagens/franca/franca-14.jpg",
+   "Mônica num café sob as arcadas, na viagem a Carcassonne",
+   1280,
+   960
+  ],
+  [
+   "img/viagens/franca/franca-17.jpg",
+   "Escudos e espadas medievais numa vitrine da Cité, entre eles o escudo dos Templários",
+   1280,
+   960
+  ],
+  [
+   "img/viagens/franca/franca-18.jpg",
+   "Elmos e manoplas de cavaleiros medievais, na mesma vitrine da Cité",
    1280,
    960
   ],
@@ -275,6 +323,30 @@
  ],
  "irlanda": [
   [
+   "img/viagens/irlanda/irlanda-13.jpg",
+   "Mônica em Dublin, diante de uma janela com espiral",
+   1280,
+   960
+  ],
+  [
+   "img/viagens/irlanda/irlanda-14.jpg",
+   "Mônica e o marido, André Dabus, diante da pedra de entrada com espirais, em Newgrange (Brú na Bóinne)",
+   1280,
+   960
+  ],
+  [
+   "img/viagens/irlanda/irlanda-16.jpg",
+   "Mônica diante da pedra erguida na entrada do túmulo de Knowth, em Brú na Bóinne",
+   960,
+   1280
+  ],
+  [
+   "img/viagens/irlanda/irlanda-17.jpg",
+   "Pedra milenar gravada com raios e espirais, em Knowth (Brú na Bóinne)",
+   1280,
+   960
+  ],
+  [
    "img/viagens/irlanda/irlanda-01.jpg",
    "Grande túmulo de Brú na Bóinne, no vale do Boyne",
    1280,
@@ -291,6 +363,12 @@
    "Cruz celta na Colina de Tara",
    960,
    1280
+  ],
+  [
+   "img/viagens/irlanda/irlanda-18.jpg",
+   "Mônica e o marido, André Dabus, diante do Castelo de Trim",
+   1280,
+   960
   ],
   [
    "img/viagens/irlanda/irlanda-04.jpg",
@@ -341,10 +419,30 @@
    960
   ],
   [
+   "img/viagens/irlanda/irlanda-15.jpg",
+   "Mônica em Stonehenge, na Inglaterra, também visitado na pesquisa para Os Druidas",
+   1280,
+   960
+  ],
+  [
    "img/viagens/irlanda/irlanda-12.jpg",
    "Stonehenge, na Inglaterra, visitado na mesma viagem",
    1280,
    960
+  ]
+ ],
+ "budapeste": [
+  [
+   "img/viagens/budapeste/budapeste-01.jpg",
+   "Mônica em Budapeste, com o Danúbio e o Parlamento ao fundo",
+   1280,
+   960
+  ],
+  [
+   "img/viagens/budapeste/budapeste-02.jpg",
+   "Apresentação de música e dança folclórica húngara",
+   1280,
+   720
   ]
  ]
 }
