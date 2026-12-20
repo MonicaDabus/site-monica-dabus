@@ -28,6 +28,7 @@ import hashlib
 VER_CSS = hashlib.md5((RAIZ / "css/site.css").read_bytes()).hexdigest()[:8]
 VER_JS = hashlib.md5((RAIZ / "js/site.js").read_bytes()).hexdigest()[:8]
 viag = json.load(open(AQUI / "viagens.json", encoding="utf-8"))
+viag["janelas"] = [viag["lancamentos"][1]]
 msg = json.load(open(RAIZ / "dados/mensagem-da-semana.json", encoding="utf-8"))
 
 SLUG = {"Grécia": "grecia", "França": "franca", "Os Druidas": "os-druidas", "Laços de Amor": "lacos-de-amor",
@@ -166,6 +167,7 @@ def fotos(lst, root, cls="fotos"):
 VIAGENS = [("china", "China", "Ecos do Rio Li", None, [0, 4, 5], "Em revisão"),
            ("egito", "Egito", "O Príncipe e o Profeta", "o-principe-e-o-profeta", [5, 0, 2], "Em revisão"),
            ("praga", "Praga", "O Sol da Verdade", "o-sol-da-verdade", [0, 1, 7], "Publicado em 2025"),
+           ("janelas", "Rio de Janeiro", "Janelas do Infinito", "janelas-do-infinito", [0], "Publicado em 2019"),
            ("budapeste", "Budapeste", "Laços de Amor", "lacos-de-amor", [0, 1], "Publicado em 2017"),
            ("irlanda", "Irlanda", "Os Druidas", "os-druidas", [0, 1, 2], "Publicado em 2015"),
            ("franca", "Carcassonne, França", "França", "franca", [0, 5, 9], "Publicado em 2014")]
@@ -431,32 +433,37 @@ body = f'''
   {fotos(viag["praga"], R)}
  </div>
 </div></section>
-<section class="sec tight" id="budapeste" aria-labelledby="bu"><div class="wrap trip">
+<section class="sec tight" id="janelas" aria-labelledby="ja"><div class="wrap trip">
+ <a class="tripbook" href="../livros/janelas-do-infinito/index.html">{cover(por_titulo["Janelas do Infinito"], R)}<span class="more">Conhecer o livro</span></a>
+ <div>
+  <span class="label">Janelas do Infinito · um romance no Brasil Imperial</span><h2 id="ja">Rio de Janeiro</h2><p class="lede">Janelas do Infinito se passa no Rio de Janeiro do tempo do Império. Aqui, a noite de lançamento do livro, com a família.</p>
+  {fotos(viag["janelas"], R, "fotos solo")}
+ </div>
+</div></section>
+<section class="sec tight paper" id="budapeste" aria-labelledby="bu"><div class="wrap trip">
  <a class="tripbook" href="../livros/lacos-de-amor/index.html">{cover(por_titulo["Laços de Amor"], R)}<span class="more">Conhecer o livro</span></a>
  <div>
   <span class="label">Laços de Amor · um romance no Principado de Kiev</span><h2 id="bu">Budapeste</h2><p class="lede">Budapeste, às margens do Danúbio, é um dos lugares por onde passa a história de Laços de Amor.</p>
   {fotos(viag["budapeste"], R)}
  </div>
 </div></section>
-<section class="sec tight paper" id="irlanda" aria-labelledby="ir"><div class="wrap trip">
+<section class="sec tight" id="irlanda" aria-labelledby="ir"><div class="wrap trip">
  <a class="tripbook" href="../livros/os-druidas/index.html">{cover(por_titulo["Os Druidas"], R)}<span class="more">Conhecer o livro</span></a>
  <div>
   <span class="label">Os Druidas</span><h2 id="ir">Irlanda</h2><p class="lede">Os túmulos milenares de Brú na Bóinne, a Colina de Tara e o vale de Glendalough, cenários de Os Druidas.</p>
   {fotos(viag["irlanda"], R)}
  </div>
 </div></section>
-<section class="sec tight" id="franca" aria-labelledby="fr"><div class="wrap trip">
+<section class="sec tight paper" id="franca" aria-labelledby="fr"><div class="wrap trip">
  <a class="tripbook" href="../livros/franca/index.html">{cover(por_titulo["França"], R)}<span class="more">Conhecer o livro</span></a>
  <div>
   <span class="label">França · um romance no tempo dos cátaros</span><h2 id="fr">Carcassonne</h2><p class="lede">A cidade medieval de Carcassonne e as paisagens do sul da França, terra dos cátaros.</p>
   {fotos(viag["franca"], R)}
  </div>
 </div></section>
-{ORN}
-<section class="sec tight"><div class="wrap"><p class="muted">Em breve, mais fotos das viagens dos outros livros: Grécia, Kiev e Brasil.</p></div></section>
 '''
 page("caminhos/index.html", "Pelos caminhos da Liz: fotos das viagens · Mônica Dabus",
-     "Fotos das viagens de Mônica Dabus aos lugares onde acontecem os romances do Espírito Liz: China, Egito, Praga, Irlanda e França.",
+     "Fotos das viagens de Mônica Dabus aos lugares onde acontecem os romances do Espírito Liz: China, Egito, Praga, Rio de Janeiro, Budapeste, Irlanda e França.",
      body, "livros", R, og_img=viag["egito"][5][0])
 
 # ---------------------------------------------------------------- A MÔNICA E A LIZ
