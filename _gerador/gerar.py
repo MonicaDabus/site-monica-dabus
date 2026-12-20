@@ -166,6 +166,7 @@ def fotos(lst, root, cls="fotos"):
 VIAGENS = [("china", "China", "Ecos do Rio Li", None, [0, 4, 5], "Em revisão"),
            ("egito", "Egito", "O Príncipe e o Profeta", "o-principe-e-o-profeta", [5, 0, 2], "Em revisão"),
            ("praga", "Praga", "O Sol da Verdade", "o-sol-da-verdade", [0, 1, 7], "Publicado em 2025"),
+           ("budapeste", "Budapeste", "Laços de Amor", "lacos-de-amor", [0], "Publicado em 2017"),
            ("irlanda", "Irlanda", "Os Druidas", "os-druidas", [0, 1, 8], "Publicado em 2015"),
            ("franca", "Carcassonne, França", "França", "franca", [0, 2, 7], "Publicado em 2014")]
 
@@ -173,11 +174,11 @@ def viagens_cards(root):
     out = []
     for k, pais, livro, slug, idx, sub in VIAGENS:
         imgs = "".join(f'<img src="{root}{viag[k][i][0]}" alt="" width="{viag[k][i][2]}" height="{viag[k][i][3]}" loading="lazy" decoding="async">' for i in idx)
-        out.append(f'<li><a href="{root}caminhos/index.html#{k}"><span class="mos">{imgs}</span><span class="label">{e(pais)}</span><b>{e(livro)}</b><span class="muted small">{sub} · {len(viag[k])} fotos</span></a></li>')
+        out.append(f'<li><a href="{root}caminhos/index.html#{k}"><span class="mos">{imgs}</span><span class="label">{e(pais)}</span><b>{e(livro)}</b><span class="muted small">{sub} · {len(viag[k])} {"foto" if len(viag[k])==1 else "fotos"}</span></a></li>')
     return '<ul class="trips">' + "".join(out) + "</ul>"
 
 # viagens ligadas a cada livro (fotos em viagens.json)
-VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito", "o-sol-da-verdade": "praga", "os-druidas": "irlanda", "franca": "franca"}
+VIAGEM_LIVRO = {"o-principe-e-o-profeta": "egito", "o-sol-da-verdade": "praga", "os-druidas": "irlanda", "franca": "franca", "lacos-de-amor": "budapeste"}
 LANCAMENTO_LIVRO = {"o-sol-da-verdade": [0]}
 
 PESSOA = {"@context": "https://schema.org", "@type": "Person", "name": "Mônica Dabus",
@@ -430,14 +431,21 @@ body = f'''
   {fotos(viag["praga"], R)}
  </div>
 </div></section>
-<section class="sec tight" id="irlanda" aria-labelledby="ir"><div class="wrap trip">
+<section class="sec tight" id="budapeste" aria-labelledby="bu"><div class="wrap trip">
+ <a class="tripbook" href="../livros/lacos-de-amor/index.html">{cover(por_titulo["Laços de Amor"], R)}<span class="more">Conhecer o livro</span></a>
+ <div>
+  <span class="label">Laços de Amor · um romance no Principado de Kiev</span><h2 id="bu">Budapeste</h2><p class="lede">Budapeste, às margens do Danúbio, é um dos lugares por onde passa a história de Laços de Amor.</p>
+  {fotos(viag["budapeste"], R)}
+ </div>
+</div></section>
+<section class="sec tight paper" id="irlanda" aria-labelledby="ir"><div class="wrap trip">
  <a class="tripbook" href="../livros/os-druidas/index.html">{cover(por_titulo["Os Druidas"], R)}<span class="more">Conhecer o livro</span></a>
  <div>
   <span class="label">Os Druidas</span><h2 id="ir">Irlanda</h2><p class="lede">Os túmulos milenares de Brú na Bóinne, a Colina de Tara e o vale de Glendalough, cenários de Os Druidas.</p>
   {fotos(viag["irlanda"], R)}
  </div>
 </div></section>
-<section class="sec tight paper" id="franca" aria-labelledby="fr"><div class="wrap trip">
+<section class="sec tight" id="franca" aria-labelledby="fr"><div class="wrap trip">
  <a class="tripbook" href="../livros/franca/index.html">{cover(por_titulo["França"], R)}<span class="more">Conhecer o livro</span></a>
  <div>
   <span class="label">França · um romance no tempo dos cátaros</span><h2 id="fr">Carcassonne</h2><p class="lede">A cidade medieval de Carcassonne e as paisagens do sul da França, terra dos cátaros.</p>

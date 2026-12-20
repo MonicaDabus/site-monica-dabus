@@ -327,6 +327,7 @@ dialog .body blockquote{border-left:2px solid var(--gold);margin:1em 0;padding:.
 .trips .mos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:3/2;overflow:hidden;margin-bottom:12px;background:var(--blush)}
 .trips .mos img{width:100%;height:100%;object-fit:cover;display:block}
 .trips .mos img:first-child{grid-row:1/3}
+.trips .mos img:only-child{grid-column:1/3}
 .trips .label{display:block;margin-bottom:2px}
 .trips b{display:block;font:500 24px/1.2 var(--display);margin-bottom:2px}
 .trips a:hover b{color:var(--rose)}
